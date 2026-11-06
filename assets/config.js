@@ -7,6 +7,8 @@ window.CL_CONFIG = {
   /* FLAG UNICA DO FORMULARIO /orcamento. false = formulario fora do ar (aviso "em preparacao" no lugar, faixa MODO TESTE oculta).
      true = formulario volta igual a antes. Passos em REATIVAR-FORMULARIO.md (pasta MAESTRO/dev-site-form-off-1103). */
   FORM_ATIVO: false,
+  /* 06/11 (form v2): true = formulario ligado SO em host de previa (localhost, 127.0.0.1, *.vercel.app). Producao segue FORM_ATIVO. */
+  FORM_ATIVO_PREVIA: true,
   /* WEBHOOK_URL continua [A CARREGAR] (modo demonstração) até os workflows serem ativados com aprovo;
      para ligar, copie WEBHOOK_URL_PRODUCAO para WEBHOOK_URL. As duas chaves abaixo são só referência (o form.js não as lê). */
   WEBHOOK_URL: "[A CARREGAR]",

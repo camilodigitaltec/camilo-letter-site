@@ -6,6 +6,7 @@
       "ombro",
       "braco",
       "costas",
+      "rosto",
       "tronco",
       "perna"
     ],
@@ -171,6 +172,42 @@
       "estilo": "dark-ornamental",
       "confirmar": true,
       "origem": "Camilo Letter - Pessoal/MAESTRO/insumos/fotos-europa-jpg/IMG_8799.jpg"
+    },
+    {
+      "id": "p14",
+      "src": "/img/portfolio/p14.webp",
+      "src600": "/img/portfolio/p14-600.webp",
+      "alt_pt": "Dark Ornamental no rosto, atrás da orelha",
+      "alt_en": "Dark Ornamental on the face, behind the ear",
+      "sessoes": null,
+      "corpo": "rosto",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/01 - Instagram Agenda Europa/_build/img/novo-01-orelha-ornamental.jpg"
+    },
+    {
+      "id": "p15",
+      "src": "/img/portfolio/p15.webp",
+      "src600": "/img/portfolio/p15-600.webp",
+      "alt_pt": "Dark Ornamental no peito",
+      "alt_en": "Dark Ornamental on the chest",
+      "sessoes": null,
+      "corpo": "tronco",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/01 - Instagram Agenda Europa/_build/img/novo-02-peito-ornamental.jpg"
+    },
+    {
+      "id": "p16",
+      "src": "/img/portfolio/p16.webp",
+      "src600": "/img/portfolio/p16-600.webp",
+      "alt_pt": "Dark Ornamental no rosto, de perfil",
+      "alt_en": "Dark Ornamental on the face, in profile",
+      "sessoes": null,
+      "corpo": "rosto",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/01 - Instagram Agenda Europa/_build/img/novo-03-rosto-perfil-ornamental.jpg"
     }
   ]
 }

@@ -7,249 +7,124 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Orçamento · Camilo Letter</title>
-<link rel="stylesheet" href="/assets/tokens.css">
-<link rel="stylesheet" href="/assets/form.css">
+<link rel="stylesheet" href="/assets/orcamento-v2.css">
 </head>
 <body>
-
+<!-- Identidade nova 06/11/2026. Backup da versão anterior: _backup/20261106-form-nova-id/ -->
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
   <symbol id="estrela" viewBox="-50 -50 100 100"><path d="M0-48C3-14 14-3 48 0 14 3 3 14 0 48-3 14-14 3-48 0-14-3-3-14 0-48Z" fill="currentColor"/></symbol>
   <symbol id="cruz" viewBox="-50 -50 100 100"><path d="M-5-48h10v30h30v10h-30v54h-10v-54h-30v-10h30z" fill="currentColor"/></symbol>
 </svg>
 
-<div class="tela" id="tela">
+<div class="tela">
   <div class="faixa" id="faixa" role="status" hidden></div>
-  <div class="moldura" aria-hidden="true"></div>
   <span class="canto c1" aria-hidden="true"><svg><use href="#cruz"/></svg></span>
   <span class="canto c2" aria-hidden="true"><svg><use href="#cruz"/></svg></span>
   <span class="canto c3" aria-hidden="true"><svg><use href="#cruz"/></svg></span>
   <span class="canto c4" aria-hidden="true"><svg><use href="#cruz"/></svg></span>
 
   <header class="topo">
-    <span class="marca">Camilo Letter</span>
+    <a class="voltar" id="voltar" href="/" data-t="voltar">← Camilo Letter</a>
     <div class="idioma" role="group" id="idioma" aria-label="Idioma">
       <button type="button" data-lang="pt" aria-pressed="true">PT</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
   </header>
 
-  <div class="progresso" id="progresso" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-label="Progresso" hidden><span id="progresso-barra"></span></div>
+  <main id="palco">
+    <div class="cab">
+      <p class="kicker"><span aria-hidden="true">✦</span><span data-t="kicker">Peça seu orçamento</span></p>
+      <h1 class="marca">Camilo Letter</h1>
+      <p class="sub">Dark Ornamental × Dark Letter</p>
+      <svg class="filete" viewBox="0 0 400 30" aria-hidden="true"><path d="M0 15H178M222 15H400" stroke="currentColor" stroke-width="1.5"/><path d="M0-48C3-14 14-3 48 0 14 3 3 14 0 48-3 14-14 3-48 0-14-3-3-14 0-48Z" transform="translate(200 15) scale(.28)" fill="currentColor"/></svg>
+      <p class="intro" data-t="intro">Conte a ideia, escolha a cidade do guest spot e eu respondo com o orçamento.</p>
+    </div>
 
-  <main class="palco" id="palco">
-    <!-- AVISO "formulario em preparacao": visivel no HTML estatico; form.js oculta quando CL_CONFIG.FORM_ATIVO = true -->
-    <section class="passo passo--fim" id="aviso-off">
-      <div class="fim">
-        <img class="arco" src="/assets/img/arco-gotico-660.webp" alt="" aria-hidden="true">
-        <div lang="pt-BR" data-aviso="pt">
-          <p class="marca-fim"><span class="marca">Camilo Letter</span><span class="marca-sub">Dark Ornamental × Dark Letter</span></p>
-          <h1 class="gotico" tabindex="-1">Em preparação</h1>
-          <svg class="filete" viewBox="0 0 400 30" aria-hidden="true"><path d="M0 15H178M222 15H400" stroke="currentColor" stroke-width="1.5"/><path d="M0-48C3-14 14-3 48 0 14 3 3 14 0 48-3 14-14 3-48 0-14-3-3-14 0-48Z" transform="translate(200 15) scale(.28)" fill="currentColor"/></svg>
-          <p class="fim-texto">O formulário de orçamento está em preparação e volta em breve.</p>
-          <p class="nota">Enquanto isso, fale comigo pelo Instagram: <a href="https://instagram.com/camilo.letter" target="_blank" rel="noopener">@camilo.letter</a></p>
-          <p class="nota">WhatsApp: [A CARREGAR]</p>
-        </div>
-        <div lang="en" data-aviso="en">
-          <p class="marca-fim"><span class="marca">Camilo Letter</span><span class="marca-sub">Dark Ornamental × Dark Letter</span></p>
-          <h1 class="gotico" tabindex="-1">Coming soon</h1>
-          <svg class="filete" viewBox="0 0 400 30" aria-hidden="true"><path d="M0 15H178M222 15H400" stroke="currentColor" stroke-width="1.5"/><path d="M0-48C3-14 14-3 48 0 14 3 3 14 0 48-3 14-14 3-48 0-14-3-3-14 0-48Z" transform="translate(200 15) scale(.28)" fill="currentColor"/></svg>
-          <p class="fim-texto">The quote form is being prepared and will be back soon.</p>
-          <p class="nota">In the meantime, reach me on Instagram: <a href="https://instagram.com/camilo.letter" target="_blank" rel="noopener">@camilo.letter</a></p>
-          <p class="nota">WhatsApp: [A CARREGAR]</p>
-        </div>
-      </div>
+    <section class="aviso-off" id="aviso-off">
+      <h2 data-t="offTitulo">Em preparação</h2>
+      <p data-t="offTexto">O formulário de orçamento volta em breve. Enquanto isso, fale comigo pelo Instagram.</p>
+      <p><a href="https://instagram.com/camilo.letter" target="_blank" rel="noopener">@camilo.letter</a></p>
     </section>
 
     <form id="form" novalidate autocomplete="on" hidden>
-      <noscript><p class="semjs">Este formulário precisa de JavaScript para funcionar. / This form needs JavaScript to work.</p></noscript>
+      <noscript><p class="semjs">Este formulário precisa de JavaScript. / This form needs JavaScript.</p></noscript>
 
-      <!-- 0 · boas-vindas -->
-      <section class="passo passo--fim" data-step="0" hidden>
-        <div class="fim">
-          <img class="arco" src="/assets/img/arco-gotico-660.webp" alt="" aria-hidden="true">
-          <p class="marca-fim"><span class="marca">Camilo Letter</span><span class="marca-sub" data-i18n="marcaSub"></span></p>
-          <h1 class="gotico" tabindex="-1" data-i18n="bemVindoTitulo"></h1>
-          <svg class="filete" viewBox="0 0 400 30" aria-hidden="true"><path d="M0 15H178M222 15H400" stroke="currentColor" stroke-width="1.5"/><path d="M0-48C3-14 14-3 48 0 14 3 3 14 0 48-3 14-14 3-48 0-14-3-3-14 0-48Z" transform="translate(200 15) scale(.28)" fill="currentColor"/></svg>
-          <p class="fim-texto" data-i18n="bemVindoTexto"></p>
-          <p class="fim-desc"><svg class="est" aria-hidden="true"><use href="#estrela"/></svg><span data-i18n="bemVindoDesc"></span></p>
-          <div class="acoes acoes--centro"><button type="button" class="cl-button" data-act="comecar"><span class="cl-button__icon"><svg aria-hidden="true"><use href="#estrela"/></svg></span><span class="cl-button__text"><span data-i18n="comecar"></span> →</span></button></div>
-        </div>
-      </section>
+      <div class="cartao">
+        <label class="rot" for="f-nome" data-t="nome">Nome</label>
+        <input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="140" required aria-describedby="e-nome">
+        <p class="erro" id="e-nome" aria-live="polite"></p>
+      </div>
 
-      <!-- 1 · nome -->
-      <section class="passo" data-step="1" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="obrig"></span></p>
-        <h1 class="pergunta" tabindex="-1" id="h-1" data-i18n="p1"></h1>
-        <div class="campo"><input class="texto" id="f-nome" name="name" type="text" autocomplete="name" maxlength="140" data-i18n-ph="ph1" data-i18n-aria="p1" aria-describedby="e-1"></div>
-        <div class="erro-box" id="e-1" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
+      <div class="cartao">
+        <label class="rot" for="f-contato" data-t="contato">Instagram ou e-mail</label>
+        <input id="f-contato" name="contato" type="text" autocomplete="email" maxlength="254" required aria-describedby="d-contato e-contato" placeholder="@seu.perfil · voce@email.com">
+        <p class="dica" id="d-contato" data-t="contatoDica">É por aqui que eu respondo.</p>
+        <p class="erro" id="e-contato" aria-live="polite"></p>
+      </div>
 
-      <!-- 2 · whatsapp -->
-      <section class="passo" data-step="2" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="obrig"></span></p>
-        <p class="ola" id="ola"></p>
-        <h1 class="pergunta" tabindex="-1" id="h-2" data-i18n="p2"></h1>
-        <p class="desc" data-i18n="d2"></p>
-        <div class="campo">
-          <div class="tel">
-            <div class="ddi-caixa"><select class="ddi" id="f-ddi" data-i18n-aria="ddiAria"></select><span class="ddi-seta" aria-hidden="true">▾</span></div>
-            <input class="texto" id="f-num" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" data-i18n-ph="ph2" data-i18n-aria="numAria" aria-describedby="e-2">
-          </div>
-        </div>
-        <div class="erro-box" id="e-2" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
+      <div class="cartao largo">
+        <label class="rot" for="f-cidade" data-t="cidade">Cidade do guest spot</label>
+        <select id="f-cidade" name="cidade" required aria-describedby="e-cidade"></select>
+        <p class="erro" id="e-cidade" aria-live="polite"></p>
+      </div>
 
-      <!-- 3 · confirmar número -->
-      <section class="passo" data-step="3" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="obrig"></span></p>
-        <h1 class="pergunta" tabindex="-1" id="h-3"><span class="fone" id="fone-conf"></span><span class="sr-only"> - </span><span data-i18n="p3"></span></h1>
-        <p class="desc" data-i18n="d3"></p>
-        <div class="opcoes" role="radiogroup" id="g-conf" aria-labelledby="h-3"></div>
-        <div class="erro-box" id="e-3" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
+      <div class="cartao">
+        <label class="rot" for="f-parte" data-t="parte">Parte do corpo</label>
+        <select id="f-parte" name="parte" required aria-describedby="e-parte"></select>
+        <p class="erro" id="e-parte" aria-live="polite"></p>
+      </div>
 
-      <!-- 4 · e-mail -->
-      <section class="passo" data-step="4" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="obrig"></span></p>
-        <h1 class="pergunta" tabindex="-1" id="h-4" data-i18n="p4"></h1>
-        <p class="desc" data-i18n="d4"></p>
-        <div class="campo"><input class="texto" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" data-i18n-ph="ph4" data-i18n-aria="p4" aria-describedby="e-4"></div>
-        <div class="erro-box" id="e-4" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
+      <fieldset class="cartao" id="g-tamanho" aria-describedby="e-tamanho">
+        <legend data-t="tamanho">Tamanho aproximado</legend>
+        <div class="ops" id="ops-tamanho"></div>
+        <p class="erro" id="e-tamanho" aria-live="polite"></p>
+      </fieldset>
 
-      <!-- 5 · parte do corpo -->
-      <section class="passo" data-step="5" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="obrig"></span></p>
-        <h1 class="pergunta" tabindex="-1" id="h-5" data-i18n="p5"></h1>
-        <div class="opcoes" role="radiogroup" id="g-parte" aria-labelledby="h-5"></div>
-        <div class="erro-box" id="e-5" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
+      <fieldset class="cartao largo" id="g-estilo" aria-describedby="e-estilo">
+        <legend data-t="estilo">Estilo</legend>
+        <div class="ops" id="ops-estilo"></div>
+        <p class="erro" id="e-estilo" aria-live="polite"></p>
+      </fieldset>
 
-      <!-- 6 · tatuagem ou cobertura -->
-      <section class="passo" data-step="6" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="obrig"></span></p>
-        <h1 class="pergunta" tabindex="-1" id="h-6" data-i18n="p6"></h1>
-        <div class="opcoes" role="radiogroup" id="g-tipo" aria-labelledby="h-6"></div>
-        <div class="erro-box" id="e-6" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
+      <div class="cartao largo">
+        <label class="rot" for="f-refs"><span data-t="refs">Referências</span> <span class="opc" data-t="opcional">(opcional)</span></label>
+        <input id="f-refs" name="referencias" type="url" inputmode="url" maxlength="500" placeholder="https://" aria-describedby="d-refs e-refs">
+        <p class="dica" id="d-refs" data-t="refsDica">Link de Pinterest, Drive ou post do Instagram.</p>
+        <p class="erro" id="e-refs" aria-live="polite"></p>
+      </div>
 
-      <!-- 7 · ideia -->
-      <section class="passo" data-step="7" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="obrig"></span></p>
-        <h1 class="pergunta" tabindex="-1" id="h-7" data-i18n="p7"></h1>
-        <div class="campo"><textarea class="texto texto--longo" id="f-ideia" name="ideia" maxlength="2000" rows="6" data-i18n-ph="ph7" data-i18n-aria="p7" aria-describedby="e-7"></textarea></div>
-        <div class="erro-box" id="e-7" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
+      <div class="cartao largo">
+        <label class="rot" for="f-msg" data-t="mensagem">Sua ideia</label>
+        <textarea id="f-msg" name="mensagem" maxlength="2000" rows="6" required aria-describedby="e-msg"></textarea>
+        <p class="erro" id="e-msg" aria-live="polite"></p>
+      </div>
 
-      <!-- 8 · referências -->
-      <section class="passo" data-step="8" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="opc"></span></p>
-        <h1 class="pergunta" tabindex="-1" id="h-8" data-i18n="p8"></h1>
-        <div class="upload" data-upload="refs"></div>
-        <div class="erro-box" id="e-8" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
-
-      <!-- 9 · fotos do local -->
-      <section class="passo" data-step="9" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="opc"></span></p>
-        <h1 class="pergunta" tabindex="-1" id="h-9" data-i18n="p9"></h1>
-        <div class="upload" data-upload="local"></div>
-        <div class="erro-box" id="e-9" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
-
-      <!-- 10 · onde quer tatuar -->
-      <section class="passo" data-step="10" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="opc"></span></p>
-        <h1 class="pergunta" tabindex="-1" id="h-10" data-i18n="p10"></h1>
-        <div class="opcoes" role="radiogroup" id="g-pais" aria-labelledby="h-10"></div>
-        <div class="campo campo--cidade" id="campo-cidade" hidden>
-          <label class="rotulo rotulo--campo" for="f-cidade" data-i18n="cidade"></label>
-          <input class="texto" id="f-cidade" name="cidade" type="text" maxlength="80" autocomplete="off">
-        </div>
-        <div class="erro-box" id="e-10" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
-
-      <!-- 11 · mapa do corpo -->
-      <section class="passo passo--mapa" data-step="11" hidden>
-        <div class="mapa">
-          <div class="p-pergunta">
-            <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="opc"></span></p>
-            <h1 class="pergunta" tabindex="-1" id="h-11" data-i18n="p11"></h1>
-            <p class="desc" data-i18n="d11"></p>
-            <div class="vistas" role="tablist" id="vistas" data-i18n-aria="abasAria">
-              <button type="button" role="tab" id="aba-frente" data-vista="frente" aria-selected="true"></button>
-              <button type="button" role="tab" id="aba-costas" data-vista="costas" aria-selected="false"></button>
-            </div>
-          </div>
-          <div class="p-figuras">
-            <div class="figuras" id="figuras"></div>
-            <div class="lista" id="lista"></div>
-            <div class="centro"><button type="button" class="link lista-cel" id="btn-lista"></button></div>
-          </div>
-          <div class="p-painel">
-            <p class="rotulo" data-i18n="suasAreas"></p>
-            <div class="chips" id="chips"></div>
-            <p class="rotulo" id="rot-tamanho" data-i18n="tamanho"></p>
-            <div class="tamanhos" role="radiogroup" id="g-tamanho" aria-labelledby="rot-tamanho"></div>
-            <p class="tam-dica" id="tam-dica"></p>
-            <div class="estimativa" id="estimativa" hidden><p class="rotulo" data-i18n="previa"></p><p id="estimativa-txt"></p></div>
-            <div class="erro-box" id="e-11" aria-live="assertive"></div>
-            <div class="acoes" data-acoes></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 12 · revisão -->
-      <section class="passo" data-step="12" hidden>
-        <p class="kicker"><svg aria-hidden="true"><use href="#estrela"/></svg><span data-kicker="rev"></span></p>
-        <h1 class="pergunta" tabindex="-1" id="h-12" data-i18n="pRev"></h1>
-        <p class="desc" data-i18n="dRev"></p>
-        <dl class="revisao" id="revisao"></dl>
+      <div class="cartao largo">
         <label class="aceite" for="f-consent">
-          <input class="sr-only-input" type="checkbox" id="f-consent" aria-describedby="e-12">
-          <span class="caixa" aria-hidden="true"><svg><use href="#estrela"/></svg></span>
-          <span id="consent-txt"></span>
+          <input type="checkbox" id="f-consent" required aria-describedby="e-consent">
+          <span><span data-t="consent">Autorizo o uso destes dados só para responder ao meu orçamento.</span> <a href="/privacidade" target="_blank" rel="noopener" data-t="privacidade">Privacidade</a></span>
         </label>
-        <a class="aceite-link" id="consent-link" href="/privacidade" target="_blank" rel="noopener"></a>
-        <div class="erro-box" id="e-12" aria-live="assertive"></div>
-        <div class="acoes" data-acoes></div>
-      </section>
+        <p class="erro" id="e-consent" aria-live="polite"></p>
+      </div>
 
-      <!-- 13 · obrigado -->
-      <section class="passo passo--fim" data-step="13" hidden>
-        <div class="fim">
-          <img class="arco" src="/assets/img/arco-gotico-660.webp" alt="" aria-hidden="true">
-          <h1 class="gotico" tabindex="-1" id="h-13" data-i18n="obrigadoTitulo"></h1>
-          <svg class="filete" viewBox="0 0 400 30" aria-hidden="true"><path d="M0 15H178M222 15H400" stroke="currentColor" stroke-width="1.5"/><path d="M0-48C3-14 14-3 48 0 14 3 3 14 0 48-3 14-14 3-48 0-14-3-3-14 0-48Z" transform="translate(200 15) scale(.28)" fill="currentColor"/></svg>
-          <p class="fim-texto" data-i18n="obrigadoTexto"></p>
-          <p class="nota" id="nota-email"></p>
-          <p class="nota" id="nota-insta" hidden><a id="link-insta" rel="noopener" target="_blank"></a></p>
-          <pre class="payload" id="payload-box" hidden tabindex="0"></pre>
-        </div>
-      </section>
-
-      <!-- honeypot: invisível para pessoas, preenchido só por robôs -->
       <div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" id="f-hp" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="acoes largo">
+        <button type="submit" class="cl-button" id="enviar"><span class="cl-button__text" data-t="enviar">Enviar pedido</span><span class="cl-button__icon" aria-hidden="true"></span></button>
+      </div>
+      <p class="erro largo" id="e-envio" role="alert"></p>
     </form>
+
+    <section class="fim" id="fim" hidden>
+      <h2 tabindex="-1" id="h-fim" data-t="obrigado">Pedido recebido</h2>
+      <p data-t="obrigadoTexto">Obrigado. Eu respondo pelo contato que você deixou.</p>
+      <pre class="payload" id="payload-box" hidden tabindex="0"></pre>
+    </section>
   </main>
 </div>
-
 <div class="sr-only" id="anuncio" aria-live="polite"></div>
 
 <script src="/assets/config.js"></script>
-<script src="/assets/i18n.js"></script>
-<script src="/assets/estimativa.js"></script>
-<script src="/assets/payload.js"></script>
-<script src="/assets/upload.js"></script>
-<script src="/assets/form.js"></script>
+<script src="/assets/orcamento-v2.js"></script>
 </body>
 </html>
