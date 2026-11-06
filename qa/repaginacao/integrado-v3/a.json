@@ -1,0 +1,155 @@
+{
+ "erros": {
+  "/pt-1440": [],
+  "/pt-390": [],
+  "/en-1440": [],
+  "/en-390": [],
+  "/shop/pt-1440": [],
+  "/shop/pt-390": [],
+  "/shop/en-1440": [],
+  "/shop/en-390": []
+ },
+ "estrutura": {
+  "/pt-1440": {
+   "secoes": [
+    "topo:828",
+    "datas:1975",
+    "orcamento:1191",
+    "quem-sou:996",
+    "sessoes:2632",
+    "portfolio:3560",
+    "shop:1362"
+   ],
+   "temetNosce": false,
+   "sw": 1440,
+   "cw": 1440,
+   "bsw": 1440,
+   "loaderDone": true
+  },
+  "/pt-390": {
+   "secoes": [
+    "topo:545",
+    "datas:1923",
+    "orcamento:1085",
+    "quem-sou:1412",
+    "sessoes:2789",
+    "portfolio:2661",
+    "shop:1258"
+   ],
+   "temetNosce": false,
+   "sw": 390,
+   "cw": 390,
+   "bsw": 390,
+   "loaderDone": true
+  },
+  "/en-1440": {
+   "secoes": [
+    "topo:828",
+    "datas:1945",
+    "orcamento:1191",
+    "quem-sou:996",
+    "sessoes:2632",
+    "portfolio:3560",
+    "shop:1362"
+   ],
+   "temetNosce": false,
+   "sw": 1440,
+   "cw": 1440,
+   "bsw": 1440,
+   "loaderDone": true
+  },
+  "/en-390": {
+   "secoes": [
+    "topo:545",
+    "datas:1940",
+    "orcamento:1057",
+    "quem-sou:1458",
+    "sessoes:2710",
+    "portfolio:2645",
+    "shop:1258"
+   ],
+   "temetNosce": false,
+   "sw": 390,
+   "cw": 390,
+   "bsw": 390,
+   "loaderDone": true
+  },
+  "/shop/pt-1440": {
+   "secoes": [
+    "shop:1775"
+   ],
+   "temetNosce": false,
+   "sw": 1440,
+   "cw": 1440,
+   "bsw": 1440
+  },
+  "/shop/pt-390": {
+   "secoes": [
+    "shop:5395"
+   ],
+   "temetNosce": false,
+   "sw": 390,
+   "cw": 390,
+   "bsw": 390
+  },
+  "/shop/en-1440": {
+   "secoes": [
+    "shop:1775"
+   ],
+   "temetNosce": false,
+   "sw": 1440,
+   "cw": 1440,
+   "bsw": 1440
+  },
+  "/shop/en-390": {
+   "secoes": [
+    "shop:5425"
+   ],
+   "temetNosce": false,
+   "sw": 390,
+   "cw": 390,
+   "bsw": 390
+  }
+ },
+ "loader": {
+  "tempos": [
+   {
+    "ms": 3273,
+    "done": true,
+    "noDom": false
+   },
+   {
+    "ms": 3252,
+    "done": true,
+    "noDom": false
+   },
+   {
+    "ms": 3141,
+    "done": true,
+    "noDom": false
+   }
+  ]
+ },
+ "fps": {
+  "normal": {
+   "topo": 79.3,
+   "datas": 79.3,
+   "orcamento": 143.7,
+   "quem-sou": 144.2,
+   "sessoes": 144.2,
+   "portfolio": 140.7,
+   "shop": 72.1,
+   "paginaInteira": 123.9
+  },
+  "semGuiaEspiral": {
+   "topo": 144.2,
+   "datas": 144.1,
+   "orcamento": 144.1,
+   "quem-sou": 144.2,
+   "sessoes": 143.7,
+   "portfolio": 144.1,
+   "shop": 78.8,
+   "paginaInteira": 137.5
+  }
+ }
+}

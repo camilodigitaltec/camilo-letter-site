@@ -1,0 +1,77 @@
+@import "./botao.css";
+@import "./editorial.css";
+@import "./textura.css"; /* fatia G: faixas, vinheta e grão assados */
+/* Tema escuro "Chrome Gothic" · repaginação 03/11/2026 · design/REPAGINACAO-2026-11-03.md §2
+   Carregado DEPOIS de tokens.css (DS) e ANTES de base.css. Não altera os tokens do DS: acrescenta os de tema
+   e remapeia só o que a home usa como "papel/tinta". Uma cor de destaque: --cl-blood. */
+:root {
+  --cl-bg: #141315;
+  --cl-bg-2: #0B0B0C;
+  --cl-bg-3: #1C1B1E;
+  --cl-fg: #F6F3EC;
+  --cl-fg-60: rgba(246, 243, 236, .62);
+  --cl-line: rgba(246, 243, 236, .22);
+  --cl-line-strong: rgba(246, 243, 236, .55);
+  --cl-blood: #E0261C;
+  --cl-blood-deep: #8E1A1A;
+  --cl-blood-grad: linear-gradient(180deg, #E0261C 0%, #8E1A1A 100%);
+  --cl-chumbo: #141315;
+  --cl-blood-glow: rgba(224, 38, 28, .45);
+  --cl-chrome-hi: #DADADA;
+  --cl-chrome-mid: #9A9A9A;
+  --cl-chrome-lo: #5B5B5B;
+  --cl-chrome-grad: linear-gradient(135deg, var(--cl-chrome-hi) 0%, var(--cl-chrome-lo) 38%, var(--cl-chrome-hi) 52%, var(--cl-chrome-mid) 70%, var(--cl-chrome-lo) 100%);
+  --cl-shadow-card: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 18px 40px rgba(0, 0, 0, .55);
+  --cl-shadow-lift: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 28px 60px rgba(0, 0, 0, .65);
+
+  /* Remapeia os nomes que as seções já usam: a home passa a ler "papel" como void e "tinta" como bone. */
+  --cl-paper: var(--cl-bg);
+  --cl-paper-2: var(--cl-bg-2);
+  --cl-paper-3: var(--cl-bg-3);
+  --cl-bone: #F6F3EC;
+  --cl-ink: var(--cl-fg);
+  --cl-void: #0B0B0C;
+  --cl-ink-60: var(--cl-fg-60);
+  --cl-rule: var(--cl-line);
+  --cl-shadow-photo: 0 24px 48px rgba(0, 0, 0, .6);
+  --cl-shadow-seal: 0 4px 10px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+
+/* Fundo v2: chumbo com grão, arranhões e vinheta ASSADOS em fundo-chumbo.webp (sem blend, sem scanline em CSS). */
+html { background: var(--cl-chumbo); }
+body { color: var(--cl-fg); }
+body::before { background: var(--cl-chumbo) url(/img/fundo-chumbo.webp) center / cover no-repeat; opacity: 1; }
+/* Faixa void: seções alternam com a textura void assada (aplicar a classe na <section>). */
+.faixa-void { position: relative; background: var(--cl-void) url(/img/fundo-void.webp) center / cover no-repeat; }
+
+/* Blocos que já eram "void" sobre papel claro agora precisam de borda para existir. */
+.on-void { outline: 1px solid var(--cl-line); outline-offset: -1px; }
+
+/* Destaque: uma palavra por seção, no máximo. */
+.blood { color: var(--cl-blood); }
+.chrome-text { background: var(--cl-chrome-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Botão v2: ver src/styles/botao.css (pílula chanfrada). */
+
+/* Moldura de foto: passe-partout escuro, filete claro. */
+.cl-photo-frame { background: var(--cl-bg-2); border-color: var(--cl-line-strong); }
+.cl-photo-frame img { outline-color: var(--cl-line); }
+.cl-dropcap { border-color: var(--cl-chrome-mid); }
+.cl-rule, .cl-rule--double { border-color: var(--cl-line-strong); }
+
+/* Estrela-4 vermelha como marcador (par) */
+.kicker .orn { color: var(--cl-blood); }
+
+body::after { content: none; }
+#app { position: relative; z-index: 1; }
+
+
+/* QA integrado v2 (03/11): contraste de texto PEQUENO em vermelho sobre void ficava em 3,9–4,2:1.
+   --cl-blood-text é o mesmo vermelho, só mais claro, para texto < 24 px; títulos e destaques grandes seguem --cl-blood.
+   Sobre fundo vermelho, texto em preto puro (4,8:1). */
+:root { --cl-blood-text: #FF5A50; }
+.nav__brand span, .nav__links a[aria-current="true"], .hero__kicker, .orc__pt, .verbete__termo, .verbete__fon { color: var(--cl-blood-text); }
+.lang button[aria-pressed="true"], .lang button[aria-pressed="true"]:focus-visible { color: #000; outline-color: #000; }
+.pf__chip[aria-pressed="true"], .pf__chip[aria-pressed="true"] .pf__chip-t, .pf__chip[aria-pressed="true"] .pf__chip-n { color: #000 !important; }
+.pcard__marca { color: #000; background: linear-gradient(135deg, #E6E6E6 0%, #B8B8B8 50%, #E0E0E0 100%); }

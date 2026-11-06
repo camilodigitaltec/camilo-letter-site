@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 8 180 508" width="180" height="508" fill="none" class="corpo corpo--costas" role="group" aria-label="Corpo, vista de costas">
+  <!-- Camilo Letter · mapa do corpo · COSTAS · desenho próprio (dev-designer EKKO, 25/10/2026), traço simples.
+       Vista de costas: o lado ESQUERDO da pessoa fica à ESQUERDA de quem olha.
+       Grupo sem transform = lado "e" (esquerdo da pessoa); grupo espelhado = lado "d".
+       Mãos e pés têm o mesmo data-area da vista de frente (seleção sincronizada). -->
+  <style>
+    .corpo { color: #0D0C0B; }
+    .corpo .zona { fill: transparent; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; cursor: pointer; }
+    .corpo .zona:hover { fill: rgba(13,12,11,.12); }
+    .corpo .zona[aria-checked="true"] { fill: #0D0C0B; }
+    .corpo .zona:focus { outline: none; }
+    .corpo .zona:focus-visible { stroke-width: 3; stroke-dasharray: 4 3; }
+    .corpo .fixo { fill: transparent; stroke: currentColor; stroke-width: 1.5; pointer-events: none; }
+  </style>
+  <ellipse class="fixo" cx="120" cy="40" rx="19" ry="25"/>
+  <path class="zona" data-area="nuca" data-lado="" tabindex="0" role="checkbox" aria-checked="false" aria-label="Nuca" d="M111 62 Q120 68 129 62 L132 90 L108 90 Z"/>
+  <g class="lado lado--e">
+    <path class="zona" data-area="costas-superiores" data-lado="e" tabindex="0" role="checkbox" aria-checked="false" aria-label="Costas superiores, lado esquerdo" d="M108 90 L120 90 L120 190 L85 190 L82 128 L84 93 Q96 90 108 90 Z"/>
+    <path class="zona" data-area="lombar" data-lado="e" tabindex="0" role="checkbox" aria-checked="false" aria-label="Lombar, lado esquerdo" d="M85 190 L120 190 L120 270 L86 270 Q87 248 90 228 Q87 210 85 190 Z"/>
+    <path class="zona" data-area="braco-tras" data-lado="e" tabindex="0" role="checkbox" aria-checked="false" aria-label="Parte de trás do braço superior, esquerdo" d="M84 93 Q66 95 62 112 L54 198 L73 198 L82 128 Z"/>
+    <path class="zona" data-area="antebraco-externo" data-lado="e" tabindex="0" role="checkbox" aria-checked="false" aria-label="Antebraço, parte externa, esquerdo" d="M54 198 L73 198 L61 286 L43 286 Q46 240 54 198 Z"/>
+    <path class="zona" data-area="mao" data-lado="e" tabindex="0" role="checkbox" aria-checked="false" aria-label="Mão esquerda" d="M43 286 L61 286 Q65 308 57 328 Q47 336 40 326 Q36 306 43 286 Z"/>
+    <path class="zona" data-area="coxa-tras" data-lado="e" tabindex="0" role="checkbox" aria-checked="false" aria-label="Coxa, parte de trás, esquerda" d="M86 270 L120 270 L120 300 L113 394 L92 394 Q82 336 86 270 Z"/>
+    <path class="zona" data-area="panturrilha" data-lado="e" tabindex="0" role="checkbox" aria-checked="false" aria-label="Panturrilha esquerda" d="M92 394 L113 394 L110 486 L96 486 Q90 440 92 394 Z"/>
+    <path class="zona" data-area="pe" data-lado="e" tabindex="0" role="checkbox" aria-checked="false" aria-label="Pé esquerdo" d="M96 486 L110 486 L113 504 Q102 512 88 506 Q92 496 96 486 Z"/>
+  </g>
+  <g class="lado lado--d" transform="translate(240 0) scale(-1 1)">
+    <path class="zona" data-area="costas-superiores" data-lado="d" tabindex="0" role="checkbox" aria-checked="false" aria-label="Costas superiores, lado direito" d="M108 90 L120 90 L120 190 L85 190 L82 128 L84 93 Q96 90 108 90 Z"/>
+    <path class="zona" data-area="lombar" data-lado="d" tabindex="0" role="checkbox" aria-checked="false" aria-label="Lombar, lado direito" d="M85 190 L120 190 L120 270 L86 270 Q87 248 90 228 Q87 210 85 190 Z"/>
+    <path class="zona" data-area="braco-tras" data-lado="d" tabindex="0" role="checkbox" aria-checked="false" aria-label="Parte de trás do braço superior, direito" d="M84 93 Q66 95 62 112 L54 198 L73 198 L82 128 Z"/>
+    <path class="zona" data-area="antebraco-externo" data-lado="d" tabindex="0" role="checkbox" aria-checked="false" aria-label="Antebraço, parte externa, direito" d="M54 198 L73 198 L61 286 L43 286 Q46 240 54 198 Z"/>
+    <path class="zona" data-area="mao" data-lado="d" tabindex="0" role="checkbox" aria-checked="false" aria-label="Mão direita" d="M43 286 L61 286 Q65 308 57 328 Q47 336 40 326 Q36 306 43 286 Z"/>
+    <path class="zona" data-area="coxa-tras" data-lado="d" tabindex="0" role="checkbox" aria-checked="false" aria-label="Coxa, parte de trás, direita" d="M86 270 L120 270 L120 300 L113 394 L92 394 Q82 336 86 270 Z"/>
+    <path class="zona" data-area="panturrilha" data-lado="d" tabindex="0" role="checkbox" aria-checked="false" aria-label="Panturrilha direita" d="M92 394 L113 394 L110 486 L96 486 Q90 440 92 394 Z"/>
+    <path class="zona" data-area="pe" data-lado="d" tabindex="0" role="checkbox" aria-checked="false" aria-label="Pé direito" d="M96 486 L110 486 L113 504 Q102 512 88 506 Q92 496 96 486 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+/* Fatia E · versões MÍNIMAS locais do kit editorial (a fatia D é dona de lib/editorial.css).
+   Especificidade zero (:where) para a versão da fatia D prevalecer quando existir. */
+:where(.datas, .orc, .qs, .ses, .pf) :where(.vazada) {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 0; pointer-events: none; user-select: none;
+  font-family: var(--cl-font-gothic); font-size: 30vw; line-height: .8; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1px rgba(246, 243, 236, .16);
+}
+:where(.datas, .orc, .qs, .ses, .pf) :where(.filete-blood) { display: block; width: 100%; height: 1px; background: var(--cl-blood); }
+:where(.datas, .orc, .qs, .ses, .pf) :where(.verbete) {
+  font-family: var(--cl-font-display); color: var(--cl-blood); font-size: 13px; line-height: 1.45; letter-spacing: .04em;
+}
+:where(.datas, .orc, .qs, .ses, .pf) :where(.verbete b) { font-size: 22px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; margin-right: 8px; }
+/* Título de seção v2 (≥ 12vw, vermelho degradê com bevel por text-shadow). */
+.e-h2 {
+  font-family: var(--cl-font-gothic); font-weight: 400; line-height: .9; font-size: clamp(72px, 12vw, 200px);
+  background: linear-gradient(0deg, #8E1A1A 0%, #E0261C 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.e-h2 > span { background: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Recorte Cyber: sombra já vem assada no WebP; nada de filter. */
+.e-obj { position: absolute; pointer-events: none; user-select: none; height: auto; will-change: transform; }
+@media (max-width: 1023px) { .e-h2 { font-size: clamp(56px, 17vw, 96px); } }
+/* respiro entre sobretítulo e o título gigante (Maguntia sobe acima da caixa) */
+.kicker + .e-h2, .cap + .e-h2, [data-reveal-item] + .e-h2 { margin-top: 48px; }

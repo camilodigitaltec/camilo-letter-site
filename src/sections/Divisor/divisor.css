@@ -1,0 +1,35 @@
+/* Divisores de página (04/11): faixa em void com filetes vermelhos e um vídeo alpha centrado. Sem filter/blend. */
+.divisor { position: relative; overflow: hidden; background: #0B0B0C; padding: 5vh 0; display: flex; align-items: center; justify-content: center; }
+.divisor__rule { position: absolute; left: 50%; translate: -50% 0; width: min(1200px, 100% - 48px); height: 1px; opacity: .75; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--cl-blood) 14%, var(--cl-blood) 86%, transparent 100%); }
+.divisor__rule--t { top: 0; }
+.divisor__rule--b { bottom: 0; }
+.divisor__in { position: relative; z-index: 1; display: flex; justify-content: center; width: 100%; }
+.divisor__video { display: block; object-fit: contain; background: transparent; pointer-events: none; }
+.divisor--anel .divisor__video { width: min(72vw, 1240px); height: auto; aspect-ratio: 1080 / 608; margin: -4vw 0; }
+/* 05/11 (Camilo, voz): o lettering giratório do divisor ocupa mais largura da página. */
+.divisor--anel .divisor__video { width: min(94vw, 1660px); }
+.divisor--logo .divisor__video { height: min(62vh, 600px); width: auto; aspect-ratio: 1280 / 720; margin: -2vh 0; }
+@media (max-width: 1023px) {
+  .divisor { padding: 3vh 0; }
+  .divisor--anel .divisor__video { width: 100vw; margin: -6vw 0; }
+  .divisor--logo .divisor__video { height: 38vh; }
+}
+
+/* 04/11 03h (Camilo): "a página deve ser contínua; o lettering fica flutuando no meio das duas seções". Sem faixa, sem
+   filetes, sem vinheta: fundo transparente, margens negativas para o vídeo invadir o fim da seção anterior e o começo da
+   seguinte, e z acima das vizinhas. */
+.divisor { background: transparent; padding: 0; overflow: visible; z-index: 3; }
+.divisor::after { display: none; }
+.divisor__rule { display: none; }
+.divisor--anel { margin: -9vh 0 -10vh; }
+.divisor--logo { margin: -8vh 0 -9vh; }
+.divisor--anel .divisor__video { margin: 0; }
+.divisor--logo .divisor__video { margin: 0; }
+@media (max-width: 1023px) { .divisor--anel { margin: -5vh 0 -6vh; } .divisor--logo { margin: -4vh 0 -5vh; } }
+/* 04/11 03h10: a costura. Sem faixa, mas as seções vizinhas têm fundos diferentes (Agenda #141315 + void, Orçamento #0B0B0C):
+   o divisor faz o degradê entre os dois, e o vídeo flutua por cima. Mesma coisa no divisor da logo (Sessões → Portfólio). */
+/* 03h20: o degradê no próprio divisor ainda deixava a costura (o void da Agenda é texturizado). Agora o divisor é 100 %
+   transparente e quem faz a transição são as seções: a Agenda esmaece para #0B0B0C na base (.datas::before) e o Portfólio
+   nasce de #0B0B0C no topo (.pf::before). */
+.divisor--anel, .divisor--logo { background: #09090A; } /* 04h: tom flat = média do fundo-chumbo; as seções vizinhas esmaecem para/deste tom (o chumbo fixo do body puxava para o azul) */ /* 03h50: a costura era o PRÓPRIO divisor (fundo opaco + margem negativa cobrindo a base esmaecida da seção anterior). Transparente, o body (chumbo) aparece e a base da Agenda/Sessões esmaece até ele. */

@@ -1,0 +1,144 @@
+/* Quem sou · DESIGN §5.5: foto à esquerda (col. 1–5), texto à direita (col. 7–12). Sem filter/blend/mask. */
+.qs { position: relative; padding: 80px 0; }
+.qs__in { display: grid; grid-template-columns: 486px 1fr; gap: 48px; align-items: center; }
+
+/* Moldura B: borda 1.5 ink + passe-partout paper 10 + contorno 2 ink da imagem */
+.qs__fig { position: relative; z-index: 3; width: 486px; }
+.qs__frame { position: relative; padding: 10px; background: var(--cl-bg-2); border: 1px solid var(--cl-line-strong); box-shadow: var(--cl-shadow-photo); }
+.qs__pic { position: relative; aspect-ratio: 1000 / 1486; outline: 1px solid var(--cl-line); background: var(--cl-bg); }
+.qs__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Lâminas do retrato (JS mede e posiciona): wrapper 45°, cada lâmina contragira a foto. Sem clip-path. */
+.qs__shards { position: absolute; display: none; transform: rotate(45deg); pointer-events: none; }
+.qs__sh { position: absolute; top: 0; overflow: hidden; will-change: transform, opacity; }
+.qs__shi { position: absolute; background: var(--cl-bg) url(/img/story-retrato.webp) center / 100% 100% no-repeat; transform: rotate(-45deg); }
+.qs__pic.is-shards .qs__shards { display: block; }
+.qs__pic.is-shards .qs__img { opacity: 0; }
+/* Selo FREEHAND em vermelho sangue (sobrescreve as cores do SVG do DS) */
+.qs__seal circle:first-of-type { fill: var(--cl-bg); stroke: var(--cl-blood); }
+.qs__seal circle { stroke: var(--cl-blood); }
+.qs__seal text { fill: var(--cl-blood); }
+.qs__seal image { opacity: 0; }
+.qs__st { position: absolute; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--cl-fg); }
+.qs__st .orn { width: 20px; height: 20px; }
+.qs__st--l { left: -35.5px; } .qs__st--r { right: -35.5px; }
+.qs__seal { position: absolute; z-index: 4; width: 120px; height: 120px; right: -60px; bottom: -60px; transform: rotate(-9deg); }
+
+/* Texto + arco preto .10 atrás, alinhado à direita */
+.qs__txt { position: relative; z-index: 2; padding-left: 24px; }
+.qs__arch { position: absolute; z-index: 0; right: 0; top: 50%; width: 360px; height: auto; margin-top: -311px; opacity: .10; pointer-events: none; }
+.qs__body { position: relative; z-index: 2; max-width: 600px; }
+.qs__h2 { margin-top: 28px; }
+.qs__p { margin-top: 24px; font-size: 20px; line-height: 1.5; max-width: 60ch; }
+.qs__h2 + .qs__p { margin-top: 40px; }
+.qs__p:has(.dropcap)::after { content: ''; display: block; clear: both; }
+.qs__ph { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 28px; font-size: 17px; font-style: italic; color: var(--cl-fg-60); line-height: 1.45; }
+.qs .ph { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border: 1px dashed var(--cl-line-strong); border-radius: 12px; font-family: var(--cl-font-display); font-style: normal; font-weight: 700; font-size: 12px; letter-spacing: .14em; color: var(--cl-fg); background: var(--cl-bg-3); }
+
+@media (max-width: 1023px) {
+  .qs { padding: 48px 0; }
+  .qs__in { display: block; }
+  .qs__fig { width: 100%; max-width: 342px; margin: 0 auto; }
+  .qs__frame { padding: 8px; }
+  .qs__st { width: 14px; height: 14px; margin-top: -7px; }
+  .qs__st .orn { width: 14px; height: 14px; }
+  .qs__st--l { left: -21px; } .qs__st--r { right: -21px; }
+  .qs__seal { width: 88px; height: 88px; right: -10px; bottom: -40px; }
+  .qs__txt { padding-left: 0; margin-top: 72px; }
+  .qs__arch { width: 240px; margin-top: -207px; right: -24px; }
+  .qs__h2 { margin-top: 20px; }
+  .qs__p { font-size: 18px; }
+  .qs__h2 + .qs__p { margin-top: 32px; }
+  .qs__ph { font-size: 16px; }
+}
+
+/* Selo A CONFIRMAR (mesmo selo do [A CARREGAR]) ao fim da frase, dentro do parágrafo */
+.qs .ph--inline { vertical-align: middle; margin-left: 2px; height: 24px; font-size: 11px; }
+
+/* ===== Repaginação v2 · fatia E: retrato 80vh + texto passando por trás do espinho (modelo SINNER) ===== */
+.qs { overflow: hidden; padding: 120px 0; background: #141315 url(/img/fundo-void.webp) center / cover; }
+.qs__in { position: relative; width: auto; max-width: none; margin: 0; padding-right: max(24px, calc((100vw - 1200px) / 2)); grid-template-columns: auto minmax(0, 1fr); gap: 0; align-items: center; }
+.qs__fig { width: auto; z-index: 1; }
+.qs__frame { padding: 0; border: 0; background: none; box-shadow: none; }
+.qs__pic { height: 80vh; width: calc(80vh * 1200 / 1500); max-width: 58vw; aspect-ratio: 1200 / 1500; outline: 0; }
+.qs__shi { background-image: url(/img/story-retrato.webp); }
+.qs__st { display: none; }
+.qs__seal { right: 24px; bottom: -40px; }
+/* Espinho chrome entre as colunas, ACIMA do texto (z 4 > texto z 2): cobre a borda esquerda do parágrafo. */
+.qs__espinho { z-index: 4; height: 55vh; width: auto; top: 50%; margin-top: -27.5vh; left: calc(min(80vh * 1200 / 1500, 58vw) - 13vh); }
+.qs__txt { padding-left: 64px; }
+.qs__arch { display: none; }
+.qs__body { max-width: 60ch; }
+.qs__vb { margin-bottom: 8px; }
+.qs__vb i { margin-right: 6px; }
+.qs__h2 { margin-top: 8px; font-size: clamp(72px, 12vw, 200px); white-space: nowrap; }
+.qs__h2 > span { transform: none; }
+.qs__p { font-size: 21px; }
+@media (max-width: 1023px) {
+  .qs { padding: 72px 0; }
+  .qs__in { display: block; padding: 0; }
+  .qs__fig { max-width: none; }
+  .qs__pic { width: 100%; max-width: none; height: auto; }
+  .qs__seal { right: 16px; bottom: -36px; }
+  .qs__espinho { height: 34vh; margin-top: 0; top: auto; left: auto; right: -12vw; transform: none; bottom: 38%; }
+  .qs__txt { padding: 0 24px; margin-top: 64px; }
+  .qs__h2 { font-size: clamp(56px, 17vw, 96px); white-space: normal; }
+  .qs__p { font-size: 18px; }
+}
+.qs__vb { color: var(--cl-blood-text); font-family: var(--cl-font-display); font-size: 13px; }
+/* Ajuste do maestro (03/11): espinho 60vh na divisa foto/texto (40% sobre a foto, 60% sobre o texto), verbete no topo da foto, título 14vw em 2 linhas */
+.qs__in { align-items: start; }
+.qs__txt { padding-left: 72px; }
+.qs__body { padding-top: 0; }
+.qs__vb { margin-top: 0; }
+.qs__h2 { font-size: 14vw; line-height: .82; white-space: normal; }
+.qs__tl { display: block; }
+.qs__espinho { height: 60vh; top: auto; margin-top: 0; bottom: 0; left: calc(min(80vh * 1200 / 1500, 58vw) - 60vh * 638 / 970 * .4); }
+@media (max-width: 1023px) {
+  .qs__h2 { font-size: 22vw; }
+  .qs__espinho { height: 36vh; left: auto; right: -14vw; bottom: 0; top: auto; }
+  .qs__txt { padding-right: 30vw; }
+}
+.qs__espinho { bottom: -12vh; }
+@media (max-width: 1023px) { .qs__txt { padding: 0 24px; } .qs__espinho { bottom: -6vh; } }
+/* Ajuste 2 do maestro: texto 100% livre; o espinho cobre o TÍTULO (modelo coroa do SINNER) */
+.qs { position: relative; }
+.qs__in { position: static; }
+.qs__h2 { font-size: 16vw; line-height: .85; white-space: nowrap; position: relative; z-index: 1; }
+.qs__espinho { z-index: 5; height: 75vh; width: auto; top: -8%; bottom: auto; left: auto; right: -15%; margin: 0; }
+@media (max-width: 1023px) {
+  .qs__h2 { font-size: clamp(56px, 17vw, 96px); white-space: nowrap; }
+  .qs__espinho { z-index: 0; height: 40vh; top: 0; right: -18vw; bottom: auto; }
+  .qs__txt { position: relative; z-index: 1; }
+}
+@media (min-width: 1024px) { .qs__espinho { right: -3%; top: -14%; } }
+@media (min-width: 1024px) { .qs__h2 { font-size: min(13vw, calc((100vw - min(64vh, 58vw) - 104px) / 4.2)); white-space: nowrap; } }
+@media (min-width: 1024px) { .qs__h2 + .qs__p { margin-top: 72px; } }
+
+/* ===== Fatia I (03/11): régua do Orçamento. Retrato com lâminas 42% à esquerda; verbete acima do título 11–13vw em 1 linha;
+   texto ≤ 60ch em 20px; espinho 75vh na frente da cauda do título (mantido) + flutuação. ===== */
+@media (min-width: 1024px) {
+  .qs__in { grid-template-columns: 42% minmax(0, 1fr); }
+  .qs__fig { width: 100%; }
+  .qs__pic { width: 100%; max-width: none; height: auto; max-height: 90vh; }
+  .qs__h2 { font-size: max(min(13vw, calc((58vw - 136px) / 4.2)), 11vw); white-space: nowrap; }
+}
+.qs__body { max-width: none; }
+.qs__p { font-size: 20px; max-width: 60ch; }
+.qs__vb b { text-transform: uppercase; letter-spacing: .12em; }
+@media (max-width: 1023px) { .qs__p { font-size: 18px; } }
+
+/* ===== Fatia M (03/11): uma foto só no site = story-moldura 9:16 inteira (contain), coluna 42%, altura <= 84vh ===== */
+.qs__pic { aspect-ratio: 1080 / 1920; background: transparent; }
+.qs__img { object-fit: contain; }
+@media (min-width: 1024px) {
+  .qs__fig { display: flex; justify-content: center; }
+  .qs__frame { width: min(100%, calc(84vh * 1080 / 1920)); }
+  .qs__pic { width: 100%; height: auto; max-height: 84vh; }
+}
+@media (max-width: 1023px) { .qs__frame { width: min(100%, calc(84vh * 1080 / 1920)); margin: 0 auto; } }
+
+/* 04/11 (Camilo): o espinho antigo (recorte de 638 px, embaçado em 75vh) deu lugar à escultura de espinhos 2K
+   (espinhos-2k.webp, 1600x918, recorte BiRefNet). Formato horizontal: ancorada à direita, sangrando, atrás do texto. */
+.qs__espinho { z-index: 1; height: auto; width: 46vw; max-width: 900px; top: auto; bottom: -6vh; right: -10vw; left: auto; margin: 0; opacity: .95; }
+@media (min-width: 1024px) { .qs__espinho { right: -8vw; top: auto; bottom: -4vh; } }
+@media (max-width: 1023px) { .qs__espinho { width: 80vw; right: -24vw; bottom: -2vh; top: auto; opacity: .7; } }

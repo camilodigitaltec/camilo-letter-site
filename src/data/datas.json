@@ -1,0 +1,6 @@
+[
+  { "id": "alemanha", "pais_pt": "Alemanha", "pais_en": "Germany", "cidade_pt": "Frankenberg", "cidade_en": "Frankenberg", "estudio": "schwarzmaler_tattoo", "inicio": "2026-10-29", "fim": "2026-11-05" },
+  { "id": "belgica", "pais_pt": "Bélgica", "pais_en": "Belgium", "cidade_pt": "Bruxelas", "cidade_en": "Brussels", "estudio": "n13supply", "inicio": "2026-11-06", "fim": "2026-11-17" },
+  { "id": "holanda", "pais_pt": "Holanda", "pais_en": "Netherlands", "cidade_pt": "Amsterdã", "cidade_en": "Amsterdam", "estudio": "thefoxdenamsterdam", "inicio": "2026-11-18", "fim": "2026-11-23" },
+  { "id": "espanha", "pais_pt": "Espanha", "pais_en": "Spain", "cidade_pt": "Barcelona", "cidade_en": "Barcelona", "estudio": "bhorn.tattoo", "inicio": "2026-11-24", "fim": "[A CARREGAR]" }
+]

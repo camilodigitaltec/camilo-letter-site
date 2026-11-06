@@ -1,0 +1,115 @@
+/* Shop (página /shop/ e cartão compartilhado) · tema "Chrome Gothic". Hover só transform/box-shadow/border.
+   Sem filter/backdrop-filter/mix-blend-mode/mask/clip-path. */
+.shop { position: relative; padding: 152px 0 96px; color: var(--cl-fg); }
+.shop__head { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+.shop__h1 { position: relative; z-index: 1; margin-top: 24px; font-size: 19vw; line-height: .82; letter-spacing: -.02em; }
+.shop__h1 > span { background: var(--cl-blood-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.shop__word { position: absolute; z-index: 0; right: -4vw; top: 96px; font-family: var(--cl-font-display); font-weight: 700; font-size: 30vw; line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--cl-line); white-space: nowrap; pointer-events: none; user-select: none; }
+.shop { overflow: hidden; }
+.shop > .container { position: relative; z-index: 1; }
+.shop__h1 > span { display: inline-block; transform: scaleY(1.24); transform-origin: 0 100%; }
+.shop__lead { margin-top: 28px; font-size: 20px; line-height: 1.5; color: var(--cl-fg-60); }
+.shop__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 48px; padding-bottom: 24px; border-bottom: 1px solid var(--cl-line); }
+/* pílula chanfrada (clip-path só no chip, elemento pequeno): fundo = cor da borda, ::before = miolo 1px para dentro */
+.shop__chip { --ch: 8px; --bd: var(--cl-line); --mi: var(--cl-bg-2); position: relative; isolation: isolate; height: 40px; padding: 0 20px; border: 0; border-radius: 0; background: var(--bd); color: var(--cl-fg-60); font-size: 12px; cursor: pointer; clip-path: polygon(var(--ch) 0, calc(100% - var(--ch)) 0, 100% var(--ch), 100% calc(100% - var(--ch)), calc(100% - var(--ch)) 100%, var(--ch) 100%, 0 calc(100% - var(--ch)), 0 var(--ch)); transition: color .2s ease; }
+.shop__chip::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--mi); clip-path: polygon(calc(var(--ch) - .5px) 0, calc(100% - var(--ch) + .5px) 0, 100% calc(var(--ch) - .5px), 100% calc(100% - var(--ch) + .5px), calc(100% - var(--ch) + .5px) 100%, calc(var(--ch) - .5px) 100%, 0 calc(100% - var(--ch) + .5px), 0 calc(var(--ch) - .5px)); }
+.shop__chips .shop__chip[aria-pressed="true"] { --bd: var(--cl-blood); --mi: var(--cl-blood); color: var(--cl-bg); box-shadow: 0 0 24px var(--cl-blood-glow); }
+.shop__count { margin-left: auto; font-size: 15px; color: var(--cl-fg-60); }
+.shop__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; margin-top: 40px; }
+.shop__empty, .shop__nota { margin-top: 32px; font-size: 16px; color: var(--cl-fg-60); }
+
+/* Cartão (compartilhado com ShopTeaser) */
+.pcard { position: relative; }
+.pcard[hidden] { display: none; }
+.pcard__in { position: relative; display: flex; flex-direction: column; height: 100%; border: 1px solid transparent; background: linear-gradient(var(--cl-bg-2), var(--cl-bg-2)) padding-box, var(--cl-chrome-grad) border-box; box-shadow: var(--cl-shadow-lift); transition: transform .35s cubic-bezier(.22, 1, .36, 1), border-color .35s ease, box-shadow .35s ease; }
+.pcard__pic { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--cl-bg-3) url(/img/papel-fundo-dark.webp) center / cover; border-bottom: 1px solid var(--cl-line); }
+.pcard__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pcard__vazio { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.pcard__mark { position: absolute; left: 50%; top: 50%; width: 55%; aspect-ratio: 1; margin: -27.5% 0 0 -27.5%; opacity: .14; color: var(--cl-fg); }
+.pcard__mark .seal__sh { display: none; }
+.pcard__mark svg { width: 100%; height: 100%; }
+.pcard__soon { position: relative; font-family: var(--cl-font-text); font-weight: 700; font-size: 14px; letter-spacing: .30em; text-transform: uppercase; color: var(--cl-fg-60); }
+.pcard__orn { position: absolute; right: -24px; bottom: -24px; width: 120px; height: 120px; object-fit: contain; opacity: .4; pointer-events: none; }
+.pcard__marca { position: absolute; z-index: 5; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; background: var(--cl-chrome-grad); color: #0B0B0C; font-family: var(--cl-font-text); font-weight: 700; font-size: 10px; letter-spacing: .26em; line-height: 1.3; pointer-events: none; }
+.pcard .ex-seal, .pdlg .ex-seal { background: var(--cl-bg); border-color: var(--cl-fg); color: var(--cl-fg); }
+.pcard__body { display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 20px; }
+.pcard__cat { font-size: 11px; color: var(--cl-fg-60); }
+.pcard__name { font-family: var(--cl-font-text); font-weight: 500; font-size: 20px; line-height: 1.25; }
+.pcard__price { font-family: var(--cl-font-display); font-weight: 600; font-size: 16px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.pcard__open { align-self: flex-start; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--cl-fg); font-family: var(--cl-font-text); font-weight: 700; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+.pcard__open::after { content: ""; position: absolute; inset: 0; z-index: 6; }
+.pcard__open > span:first-child { border-bottom: 1px solid var(--cl-line-strong); padding-bottom: 2px; }
+.pcard:focus-within .pcard__in { border-color: var(--cl-line-strong); }
+.pcard__open:focus-visible { outline: none; }
+.pcard__open:focus-visible::after { outline: 2px solid var(--cl-blood); outline-offset: 3px; }
+.shop :focus-visible, .pdlg :focus-visible { outline: 2px solid var(--cl-blood); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover .pcard__in { transform: scale(1.04); box-shadow: var(--cl-shadow-lift), 0 0 0 1px var(--cl-blood); }
+  .pcard:hover .pcard__open > span:first-child { border-color: var(--cl-blood); }
+  .shop__chip:hover { --bd: var(--cl-line-strong); color: var(--cl-fg); }
+}
+
+/* Diálogo do produto */
+.pdlg { width: min(960px, 100% - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--cl-line-strong); background: var(--cl-bg-2); color: var(--cl-fg); box-shadow: var(--cl-shadow-lift); }
+.pdlg::backdrop { background: rgba(0, 0, 0, .78); }
+.pdlg__in { position: relative; display: grid; grid-template-columns: 55fr 45fr; }
+.pdlg__pic { position: relative; aspect-ratio: 4 / 5; background: var(--cl-bg-3) url(/img/papel-fundo-dark.webp) center / cover; }
+.pdlg__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pdlg__pic .ex-seal { left: 12px; right: auto; }
+.pdlg__pic .pcard__marca { top: 12px; bottom: auto; left: auto; right: 64px; }
+.pdlg__body { display: flex; flex-direction: column; gap: 10px; padding: 56px 40px 40px; max-width: 30em; }
+.pdlg__dl dd + dt { margin-top: 32px; }
+.pdlg__cat { font-size: 12px; color: var(--cl-fg-60); }
+.pdlg__name { font-family: var(--cl-font-display); font-weight: 700; font-size: 36px; line-height: 1.1; }
+.pdlg__name::before { content: ''; display: block; width: 48px; height: 1px; margin-bottom: 16px; background: var(--cl-blood); }
+.pdlg__price { font-family: var(--cl-font-display); font-weight: 600; font-size: 20px; }
+.pdlg__dl { margin: 16px 0 8px; display: grid; gap: 6px; }
+.pdlg__dl dt { font-size: 11px; color: var(--cl-fg-60); margin-top: 8px; }
+.pdlg__dl dd { margin: 0; font-size: 17px; }
+.pdlg__cta { align-self: flex-start; margin-top: 24px; border-radius: 999px; overflow: hidden; }
+.pdlg__nota { font-size: 14px; color: var(--cl-fg-60); }
+.pdlg__x { position: absolute; z-index: 7; top: 10px; right: 10px; width: 44px; height: 44px; border: 1px solid var(--cl-line-strong); border-radius: 50%; background: var(--cl-bg); color: var(--cl-fg); font-size: 24px; line-height: 1; cursor: pointer; }
+
+/* Moeda (só montado com preço real) */
+.shop__cur { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.shop__lbl { font-weight: 700; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; }
+.shop__seg { position: relative; display: flex; border: 1px solid var(--cl-line-strong); border-radius: 12px; overflow: hidden; --i: 0; }
+.shop__ind { position: absolute; left: 0; top: 0; width: 64px; height: 100%; background: var(--cl-fg); transform: translateX(calc(var(--i) * 64px)); transition: transform .28s ease; }
+.shop__opt { position: relative; z-index: 1; width: 64px; height: 48px; border: 0; background: none; font-family: var(--cl-font-display); font-weight: 700; font-size: 14px; color: var(--cl-fg); }
+.shop__opt[aria-checked="true"] { color: var(--cl-bg); }
+
+@media (max-width: 1279px) { .shop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) {
+  .shop { padding: 112px 0 64px; }
+  .shop__head { grid-template-columns: 1fr; }
+  .shop__h1 { font-size: 26vw; }
+  .shop__word { top: 80px; font-size: 40vw; }
+  .pcard__orn { width: 88px; height: 88px; right: -16px; bottom: -16px; }
+  .shop__cur { justify-self: start; align-items: flex-start; }
+  .pdlg__in { grid-template-columns: 1fr; }
+  .pdlg__pic { aspect-ratio: 16 / 10; }
+  .pdlg__body { padding: 24px 20px 28px; }
+  .pdlg__name { font-size: 26px; }
+  .pdlg__cta { align-self: stretch; }
+  .pdlg__cta .cl-button__text { white-space: normal; padding: 0 14px; font-size: 14px; }
+}
+@media (max-width: 599px) {
+  .shop__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .shop__count { width: 100%; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcard__in, .shop__ind, .shop__chip { transition: none; }
+  .pcard:hover .pcard__in { transform: none; }
+}
+
+/* ===== Fatia J (03/11): chips (secundário escuro, hover vermelho), botão do diálogo = botão novo,
+   cards com o hover do Orçamento (sobe + glow vermelho, só transform/box-shadow). ===== */
+@media (hover: hover) and (pointer: fine) {
+  .shop__chip:hover { --bd: #FF6A5E; --mi: var(--cl-blood); color: #0B0B0C; box-shadow: 0 0 18px rgba(224, 38, 28, .45); }
+  .pcard:hover .pcard__in { transform: translateY(-6px) scale(1.02); border-color: #E0261C;
+    box-shadow: 0 0 0 1px #E0261C, 0 0 32px rgba(224, 38, 28, .55), 0 24px 60px rgba(0, 0, 0, .6); }
+}
+.pcard:focus-within .pcard__in { box-shadow: 0 0 0 1px #E0261C, 0 0 32px rgba(224, 38, 28, .55); }
+.pcard__name { font-family: var(--cl-font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 16px; }
+.pdlg__cta { border-radius: 0; overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .pcard:hover .pcard__in { transform: none; } }

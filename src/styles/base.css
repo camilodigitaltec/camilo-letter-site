@@ -1,0 +1,93 @@
+/* Base da home · DESIGN.md §1, §2, §7. Só cores do DS; sem filter/blend/mask/clip-path. */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { background: var(--cl-paper); -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  position: relative; min-height: 100vh;
+  font-family: var(--cl-font-text); font-weight: 500; font-size: 20px; line-height: 1.5;
+  color: var(--cl-ink); text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+}
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--cl-paper) url(/img/papel-fundo-dark.webp) center / cover no-repeat; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+ol, ul { list-style: none; }
+
+:focus-visible { outline: 3px solid var(--cl-ink); outline-offset: 3px; }
+.on-void :focus-visible, .on-void:focus-visible { outline-color: var(--cl-bone); }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.skip {
+  position: fixed; left: 16px; top: 8px; z-index: 100; padding: 12px 18px;
+  background: var(--cl-paper-3); border: 1.5px solid var(--cl-ink); border-radius: 12px;
+  font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+  transform: translateY(-250%);
+}
+.skip:focus { transform: none; }
+
+.container { width: min(1200px, 100% - 48px); margin-inline: auto; }
+
+/* Ornamento inline (sprite em main.js) */
+.orn { display: inline-block; flex: none; color: currentColor; }
+.orn svg { width: 100%; height: 100%; display: block; }
+
+/* Traço de datas desenhado (§1) */
+.cl-dash { display: inline-block; width: .62em; height: .11em; background: currentColor; vertical-align: .3em; margin: 0 .22em; }
+
+/* Kicker: EB Garamond 700 caixa-alta com par de estrelas */
+.kicker { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-weight: 700; font-size: 13px; letter-spacing: .30em; text-transform: uppercase; line-height: 1.2; }
+.kicker .orn { width: 10px; height: 10px; }
+.cap { font-family: var(--cl-font-display); font-weight: 700; font-variation-settings: 'opsz' 14; text-transform: uppercase; letter-spacing: .14em; }
+.gothic { font-family: var(--cl-font-gothic); font-weight: 400; line-height: 1; }
+
+/* Título gótico de seção (h2): 96 / 56 px, scaleY 1.24 */
+.h2 { font-size: 96px; line-height: .95; }
+.h2 > span { display: inline-block; transform: scaleY(1.24); transform-origin: 0 100%; }
+/* Botão: sistema v2 em styles/botao.css (fatia D v2, 03/11). */
+
+/* Link de texto com sublinhado em scaleX */
+.tlink { position: relative; display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; text-decoration: none; }
+.tlink::after { content: ''; position: absolute; left: 0; right: .26em; bottom: 12px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+@media (hover: hover) and (pointer: fine) { .tlink:hover::after { transform: scaleX(1); } }
+.tlink:focus-visible::after { transform: scaleX(1); }
+
+/* Capitular */
+.dropcap { float: left; font-family: var(--cl-font-display); font-weight: 600; font-size: 64px; line-height: .82; border: 1.5px solid var(--cl-ink); padding: 4px 6px 0; margin: 6px 12px 0 0; }
+
+/* Filete duplo */
+.rule2 { display: block; height: 5px; border-top: 2px solid var(--cl-ink); border-bottom: 1px solid var(--cl-ink); }
+
+@media (max-width: 1023px) {
+  body { font-size: 18px; padding-bottom: 88px; }
+  .h2 { font-size: 56px; }
+  .kicker { font-size: 12px; letter-spacing: .28em; }
+  .cl-button__text { font-size: 14px; }
+  .dropcap { font-size: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  .cl-button:hover, .cl-button:active { transform: none !important; }
+}
+
+/* Selo EXEMPLO (Etapa 2 · DESIGN §4): chip no canto superior direito do bloco, raio 12, EB Garamond 700 12 px ls .30em */
+.has-ex { position: relative; }
+.ex-seal { position: absolute; z-index: 5; top: 12px; right: 12px; display: inline-flex; align-items: center; padding: 4px 10px; border: 1.5px solid var(--cl-ink); border-radius: 12px; background: var(--cl-paper-3); color: var(--cl-ink); font-family: var(--cl-font-text); font-weight: 700; font-size: 12px; letter-spacing: .30em; line-height: 1.2; text-transform: uppercase; pointer-events: none; }
+.on-void .ex-seal { background: var(--cl-void); border-color: var(--cl-bone); color: var(--cl-bone); }
+
+/* Anel de letras 3D v2 (src/lib/anel.js) */
+.anel { position: absolute; width: 0; height: 0; perspective: 2400px; pointer-events: none; }
+.anel__giro, .anel__roda { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.anel__roda { will-change: transform; }
+.anel__l { position: absolute; left: calc(var(--anel-fs) * -.35); top: calc(var(--anel-fs) * -.5); width: calc(var(--anel-fs) * .7); text-align: center; font-family: var(--cl-font-gothic, 'UnifrakturMaguntia'), serif; font-weight: 400; font-size: var(--anel-fs); line-height: 1; color: var(--cl-blood); text-shadow: 0 0 2px #FF6A5E, 0 0 10px rgba(224, 38, 28, .75), 0 0 28px rgba(224, 38, 28, .45); }
+.anel__ab { position: absolute; left: 1px; top: -1px; width: 100%; z-index: -1; font-style: normal; color: rgba(255, 255, 255, .7); text-shadow: none; }
+.anel--leve .anel__l { text-shadow: 0 0 12px rgba(224, 38, 28, .6); }
+.anel__f { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* 04/11: grão de página (textura) por cima de tudo, pointer-events none. Opacidade baixa para não sujar o texto. */
+.grao-pagina { position: fixed; inset: 0; z-index: 35; pointer-events: none; background: url(/img/grao-cartao.webp) 0 0 / 512px 512px repeat; opacity: .085; }
+@media (max-width: 1023px) { .grao-pagina { opacity: .07; } }

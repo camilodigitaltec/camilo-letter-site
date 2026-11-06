@@ -1,0 +1,14 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+    at eval (eval at evaluate (:367:30), <anonymous>:1:67)
+    at UtilityScript.evaluate (<anonymous>:369:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at tela (C:\Users\camil\Desktop\Camilo Base\Camilo Letter - Pessoal\03 - Site Camilo Letter\site\qa\2026-11-04\qa.mjs:66:30)
+    at async file:///C:/Users/camil/Desktop/Camilo%20Base/Camilo%20Letter%20-%20Pessoal/03%20-%20Site%20Camilo%20Letter/site/qa/2026-11-04/qa.mjs:77:3 {
+  log: []
+}
+
+Node.js v24.18.1

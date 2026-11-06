@@ -1,0 +1,115 @@
+{
+ "erros": {
+  "390": [],
+  "1440": [],
+  "1440-shop": [],
+  "390-shop": [],
+  "reduzido": []
+ },
+ "fps": {
+  "390": [
+   {
+    "fps": 125.8,
+    "pior": 71.4,
+    "quadros": 1005
+   },
+   {
+    "fps": 118.6,
+    "pior": 14.4,
+    "quadros": 948
+   }
+  ],
+  "1440": [
+   {
+    "fps": 126.4,
+    "pior": 69.9,
+    "quadros": 1010
+   },
+   {
+    "fps": 126.5,
+    "pior": 70.9,
+    "quadros": 1011
+   }
+  ]
+ },
+ "video": {
+  "390": [
+   {
+    "c": "hero__anel",
+    "paused": true,
+    "rs": 4
+   },
+   {
+    "c": "e-obj orc__lamina",
+    "paused": true,
+    "rs": 4
+   },
+   {
+    "c": "steaser__texv",
+    "paused": false,
+    "rs": 4
+   },
+   {
+    "c": "e-obj steaser__espinho",
+    "paused": false,
+    "rs": 4
+   },
+   {
+    "c": "",
+    "paused": false,
+    "rs": 4
+   }
+  ],
+  "1440": [
+   {
+    "c": "hero__anel",
+    "paused": true,
+    "rs": 4
+   },
+   {
+    "c": "e-obj orc__lamina",
+    "paused": true,
+    "rs": 4
+   },
+   {
+    "c": "steaser__texv",
+    "paused": false,
+    "rs": 4
+   },
+   {
+    "c": "e-obj steaser__espinho",
+    "paused": false,
+    "rs": 4
+   },
+   {
+    "c": "",
+    "paused": false,
+    "rs": 4
+   }
+  ],
+  "reduzido": [
+   {
+    "c": "hero__anel",
+    "paused": true
+   },
+   {
+    "c": "e-obj orc__lamina",
+    "paused": true
+   },
+   {
+    "c": "steaser__texv",
+    "paused": true
+   },
+   {
+    "c": "e-obj steaser__espinho",
+    "paused": true
+   }
+  ]
+ },
+ "hscroll": {
+  "390": 0,
+  "1440": 0,
+  "1440-shop": 0,
+  "390-shop": 0
+ }
+}

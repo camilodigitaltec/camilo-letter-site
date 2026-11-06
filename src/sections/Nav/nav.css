@@ -1,0 +1,97 @@
+/* Nav · DESIGN §5.1 */
+.nav { position: sticky; top: 0; z-index: 40; height: 72px; background: rgba(5, 5, 5, .92); }
+.nav__in { height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; gap: 24px; }
+.nav__rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--cl-line); opacity: 0; transition: opacity .2s ease; }
+.nav.is-scrolled .nav__rule { opacity: 1; }
+.nav__brand { text-decoration: none; display: flex; flex-direction: column; justify-content: center; min-height: 48px; }
+.nav__brand b { display: block; font-size: 14px; letter-spacing: .30em; font-weight: 700; text-transform: uppercase; line-height: 1.2; }
+.nav__brand span { display: block; font-size: 11px; letter-spacing: .26em; font-weight: 500; margin-top: 2px; text-transform: uppercase; line-height: 1.2; }
+.nav__links ul { display: flex; gap: 32px; }
+.nav__links a { position: relative; display: flex; align-items: center; min-height: 48px; font-weight: 700; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; text-decoration: none; }
+.nav__links a::after { content: ''; position: absolute; left: 0; right: .26em; bottom: 8px; height: 1.5px; background: var(--cl-ink); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+.nav__links a[aria-current="true"]::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) { .nav__links a:hover::after { transform: scaleX(1); } }
+.nav__r { display: flex; align-items: center; gap: 16px; }
+
+.lang { display: flex; border: 1.5px solid var(--cl-ink); border-radius: 12px; overflow: hidden; }
+.lang button { position: relative; width: 48px; height: 48px; border: 0; background: transparent; font-family: var(--cl-font-text); font-weight: 700; font-size: 13px; letter-spacing: .1em; color: var(--cl-ink); }
+.lang button[aria-pressed="true"] { background: var(--cl-ink); color: var(--cl-paper-3); }
+.lang button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+.lang button[aria-pressed="true"]:focus-visible { outline-color: var(--cl-paper-3); }
+
+.cta-fixo { display: none; }
+
+@media (max-width: 1023px) {
+  .nav { height: 60px; }
+  .nav__in { padding: 0 24px; }
+  .nav__brand b { font-size: 13px; }
+  .nav__brand span, .nav__links, .nav__cta { display: none; }
+  .lang button { width: 44px; height: 44px; }
+  .lang button::before { content: ''; position: absolute; inset: -2px; }
+  .cta-fixo {
+    display: inline-flex; position: fixed; z-index: 50; left: 24px; right: 24px; width: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom)); min-height: 56px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+    opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: opacity .24s ease, transform .24s ease;
+  }
+  .cta-fixo.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .cta-fixo.is-on:hover, .cta-fixo.is-on:active { transform: none; }
+}
+
+/* Menu do celular (volta final): botão 44 × 44 no grupo da direita; painel papel/tinta sob o nav; véu tinta .45. Sem filter/blend. */
+.nav__menu { display: none; }
+.nav__painel[hidden], .nav__veu[hidden] { display: none; }
+@media (max-width: 1023px) {
+  .nav__r { gap: 8px; }
+  .nav__menu { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; border: 1.5px solid var(--cl-ink); border-radius: 12px; background: transparent; color: var(--cl-ink); }
+  .nav__menu::before { content: ''; position: absolute; inset: -2px; }
+  .nav__menu-l { display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+  .nav__menu[aria-expanded="true"] { background: var(--cl-ink); color: var(--cl-paper-3); }
+  .nav__menu[aria-expanded="true"] .nav__menu-l:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav__menu[aria-expanded="true"] .nav__menu-l:nth-child(2) { opacity: 0; }
+  .nav__menu[aria-expanded="true"] .nav__menu-l:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .nav__menu:focus-visible { outline-offset: 3px; }
+
+  .nav__painel { position: absolute; left: 0; right: 0; top: 100%; z-index: 41; max-height: calc(100svh - 60px); overflow-y: auto; overscroll-behavior: contain; background: var(--cl-paper); border-top: 1px solid var(--cl-rule); border-bottom: 1.5px solid var(--cl-ink); padding: 8px 24px 28px; animation: navPainel .22s ease both; }
+  .nav__plist li + li { border-top: 1px solid var(--cl-rule); }
+  .nav__plist li[hidden] { display: none; }
+  .nav__plist a { display: flex; align-items: center; gap: 14px; min-height: 56px; font-weight: 700; font-size: 15px; letter-spacing: .26em; text-transform: uppercase; text-decoration: none; color: var(--cl-ink); }
+  .nav__plist .orn { width: 10px; height: 10px; }
+  .nav__pfilete { display: block; margin: 16px auto 20px; width: 200px; height: 15px; color: var(--cl-ink); }
+  .nav__pfilete .orn { width: 100%; height: 100%; }
+  .nav__pcta { width: 100%; min-height: 56px; }
+  .nav__veu { position: fixed; inset: 0; z-index: 39; background: rgba(13, 12, 11, .45); animation: navVeu .22s ease both; }
+  html.menu-aberto, html.menu-aberto body { overflow: hidden; }
+  html.menu-aberto .cta-fixo { opacity: 0 !important; pointer-events: none !important; }
+}
+@keyframes navPainel { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes navVeu { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .nav__painel, .nav__veu { animation: none; }
+  .nav__menu-l { transition: none; }
+}
+
+/* Repaginação 03/11: CTA com borda chrome (hover vermelho vem do theme-dark.css) */
+.nav__cta { border-color: var(--cl-chrome-hi); }
+
+/* v2 · REPAGINACAO-v2: fundo void .92 + filete --cl-line sempre; links Bodoni com sublinhado vermelho; PT/EN chanfrado. */
+.nav { background: rgba(11, 11, 12, .92); }
+.nav__rule { opacity: 1; }
+.nav__brand b { font-family: var(--cl-font-display); }
+.nav__brand span { color: var(--cl-blood-text); }
+.nav__links a { font-family: var(--cl-font-display); font-size: 12px; letter-spacing: .24em; color: var(--cl-bone); }
+.nav__links a::after { height: 1px; background: var(--cl-blood); bottom: 10px; }
+.nav__links a[aria-current="true"] { color: var(--cl-blood-text); }
+.lang { border: 1px solid var(--cl-chrome-mid); border-radius: 0; }
+.lang button { font-family: var(--cl-font-display); font-size: 12px; color: var(--cl-bone); }
+.lang button[aria-pressed="true"] { background: #E52B20; color: #000; }
+.lang button[aria-pressed="true"]:focus-visible { outline-color: #0B0B0C; }
+@media (max-width: 1023px) {
+  .nav__menu { border: 1px solid var(--cl-chrome-mid); border-radius: 0; color: var(--cl-bone); }
+  .nav__menu[aria-expanded="true"] { background: var(--cl-blood); color: #0B0B0C; }
+  .nav__painel { background: #0B0B0C url(/img/fundo-void.webp) center / cover; border-bottom: 1px solid var(--cl-blood); }
+  .nav__plist a { font-family: var(--cl-font-display); color: var(--cl-bone); }
+  .nav__plist .orn, .nav__pfilete { color: var(--cl-blood); }
+  .nav__veu { background: rgba(11, 11, 12, .6); }
+}

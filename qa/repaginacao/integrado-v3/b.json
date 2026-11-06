@@ -1,0 +1,1400 @@
+{
+ "rotZ": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ]
+ ],
+ "salto": {
+  "maior": 739,
+  "onde": {
+   "y": 80,
+   "d": 739,
+   "de": "hero",
+   "para": "hero"
+  }
+ },
+ "paradas": {
+  "agenda": [
+   {
+    "i": 0,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     0
+    ],
+    "trecho": "agenda"
+   },
+   {
+    "i": 1,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     1
+    ],
+    "trecho": "agenda"
+   },
+   {
+    "i": 2,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     2
+    ],
+    "trecho": "agenda"
+   },
+   {
+    "i": 3,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     3
+    ],
+    "trecho": "agenda"
+   },
+   {
+    "i": 4,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     4
+    ],
+    "trecho": "agenda"
+   }
+  ],
+  "orcamento": [
+   {
+    "i": 0,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     0
+    ],
+    "trecho": "orcamento"
+   },
+   {
+    "i": 1,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     1
+    ],
+    "trecho": "orcamento"
+   },
+   {
+    "i": 2,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     2
+    ],
+    "trecho": "orcamento"
+   },
+   {
+    "i": 3,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     3
+    ],
+    "trecho": "orcamento"
+   }
+  ],
+  "sessoes": [
+   {
+    "i": 0,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     0
+    ],
+    "trecho": "sessoes"
+   },
+   {
+    "i": 1,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     1
+    ],
+    "trecho": "sessoes"
+   },
+   {
+    "i": 2,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     2
+    ],
+    "trecho": "sessoes"
+   },
+   {
+    "i": 3,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     3
+    ],
+    "trecho": "sessoes"
+   },
+   {
+    "i": 4,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     4
+    ],
+    "trecho": "sessoes"
+   },
+   {
+    "i": 5,
+    "variacaoPx": 0,
+    "classeNoItem": true,
+    "ativos": [
+     5
+    ],
+    "trecho": "sessoes"
+   }
+  ]
+ },
+ "espiralGira": [
+  {
+   "y": 200,
+   "rots": [
+    "topo:matrix(0.91355, 0.406727, -0.406727, 0.91355, 0, 0)",
+    "datas:matrix(0.91355, 0.406727, -0.406727, 0.91355, 0, 0)"
+   ]
+  },
+  {
+   "y": 700,
+   "rots": [
+    "topo:matrix(0.104527, 0.994522, -0.994522, 0.104527, 0, 0)",
+    "datas:matrix(0.104527, 0.994522, -0.994522, 0.104527, 0, 0)"
+   ]
+  },
+  {
+   "y": 1300,
+   "rots": [
+    "datas:matrix(-0.913544, 0.40674, -0.40674, -0.913544, 0, 0)"
+   ]
+  }
+ ],
+ "espiralVis": {
+  "topo": {
+   "sec": "topo",
+   "on": true,
+   "vis": "visible",
+   "op": 0.9,
+   "dentro": true,
+   "rot": "matrix(0.84207, 0.539368, -0.539368, 0.84207, 0, 0)",
+   "rectL": -216,
+   "w": 569,
+   "ok": true
+  },
+  "datas": {
+   "sec": "datas",
+   "on": true,
+   "vis": "visible",
+   "op": 0.9,
+   "dentro": true,
+   "rot": "matrix(-0.669136, 0.74314, -0.74314, -0.669136, 0, 0)",
+   "rectL": -271,
+   "w": 679,
+   "ok": true
+  },
+  "quem-sou": {
+   "sec": "quem-sou",
+   "on": true,
+   "vis": "visible",
+   "op": 0.9,
+   "dentro": true,
+   "rot": "matrix(-0.882291, 0.470704, -0.470704, -0.882291, 0, 0)",
+   "rectL": -195,
+   "w": 528,
+   "ok": true
+  },
+  "sessoes": {
+   "sec": "sessoes",
+   "on": true,
+   "vis": "visible",
+   "op": 0.9,
+   "dentro": true,
+   "rot": "matrix(0.0251231, -0.999684, 0.999684, 0.0251231, 0, 0)",
+   "rectL": -294,
+   "w": 725,
+   "ok": true
+  }
+ },
+ "cobertura": {
+  "390": {
+   "textos": 570,
+   "cobertos": [
+    {
+     "txt": "29 OUT",
+     "el": "span.hero__d",
+     "topo": "img.",
+     "y": 0
+    },
+    {
+     "txt": "Amsterdã",
+     "el": "p.cap row__city",
+     "topo": "img.",
+     "y": 1688
+    },
+    {
+     "txt": "18",
+     "el": "span.row__dt",
+     "topo": "img.",
+     "y": 1688
+    },
+    {
+     "txt": "a",
+     "el": "span.sr-only",
+     "topo": "img.",
+     "y": 1688
+    },
+    {
+     "txt": "04",
+     "el": "p.cap row__n",
+     "topo": "img.",
+     "y": 1688
+    },
+    {
+     "txt": "Espanha",
+     "el": "span.",
+     "topo": "img.",
+     "y": 1688
+    },
+    {
+     "txt": "Barcelona",
+     "el": "p.cap row__city",
+     "topo": "img.",
+     "y": 1688
+    },
+    {
+     "txt": "05",
+     "el": "p.cap row__n",
+     "topo": "img.",
+     "y": 1688
+    },
+    {
+     "txt": "Brasil",
+     "el": "span.",
+     "topo": "div.espiral-fixa is-on",
+     "y": 1688
+    },
+    {
+     "txt": "Vagas limitadas.",
+     "el": "p.datas__note",
+     "topo": "div.espiral-fixa is-on",
+     "y": 2110
+    },
+    {
+     "txt": "IV.",
+     "el": "span.sr-only",
+     "topo": "img.",
+     "y": 2954
+    },
+    {
+     "txt": "Data",
+     "el": "span.",
+     "topo": "img.",
+     "y": 2954
+    },
+    {
+     "txt": "S",
+     "el": "span.dropcap",
+     "topo": "img.",
+     "y": 4220
+    },
+    {
+     "txt": "Nesta temporada estou em gue",
+     "el": "span.",
+     "topo": "img.",
+     "y": 4220
+    },
+    {
+     "txt": "[A CARREGAR]",
+     "el": "span.ph",
+     "topo": "img.",
+     "y": 4642
+    },
+    {
+     "txt": "[A CARREGAR]",
+     "el": "span.ph",
+     "topo": "div.espiral-fixa is-on",
+     "y": 7174
+    },
+    {
+     "txt": "VI",
+     "el": "span.ses__num",
+     "topo": "img.",
+     "y": 7174
+    },
+    {
+     "txt": "6.",
+     "el": "span.sr-only",
+     "topo": "img.",
+     "y": 7174
+    },
+    {
+     "txt": "Cuidados",
+     "el": "h3.cap ses__t",
+     "topo": "img.",
+     "y": 7174
+    },
+    {
+     "txt": "Orientações para depois da s",
+     "el": "p.ses__p",
+     "topo": "img.",
+     "y": 7174
+    },
+    {
+     "txt": "[A CARREGAR]",
+     "el": "span.ph",
+     "topo": "img.",
+     "y": 7174
+    },
+    {
+     "txt": "Passo a passo de cuidados do",
+     "el": "span.",
+     "topo": "img.",
+     "y": 7174
+    },
+    {
+     "txt": "Pescoço",
+     "el": "span.pf__nw",
+     "topo": "img.",
+     "y": 9706
+    },
+    {
+     "txt": "·",
+     "el": "p.cap pf__cap1",
+     "topo": "img.",
+     "y": 9706
+    },
+    {
+     "txt": "Dark Ornamental",
+     "el": "span.pf__nw",
+     "topo": "img.",
+     "y": 9706
+    },
+    {
+     "txt": "Sessões:",
+     "el": "span.pf__nw",
+     "topo": "img.",
+     "y": 9706
+    },
+    {
+     "txt": "[A CARREGAR]",
+     "el": "span.pf__nw",
+     "topo": "img.",
+     "y": 9706
+    },
+    {
+     "txt": "Sessões:",
+     "el": "span.pf__nw",
+     "topo": "img.",
+     "y": 9706
+    },
+    {
+     "txt": "Tronco",
+     "el": "span.pf__nw",
+     "topo": "div.espiral-fixa is-on",
+     "y": 10128
+    },
+    {
+     "txt": "·",
+     "el": "p.cap pf__cap1",
+     "topo": "div.espiral-fixa is-on",
+     "y": 10128
+    },
+    {
+     "txt": "Sessões:",
+     "el": "span.pf__nw",
+     "topo": "div.espiral-fixa is-on",
+     "y": 10128
+    },
+    {
+     "txt": "CAMILO LETTER · FREEHAND ·",
+     "el": "textpath.[object SVGAnimatedString]",
+     "topo": "video.",
+     "y": 10550
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "video.",
+     "y": 10550
+    }
+   ],
+   "outros": [
+    {
+     "txt": "Camilo",
+     "el": "span.hero__ln",
+     "topo": "span.hero__ln",
+     "y": 0
+    },
+    {
+     "txt": "Letter",
+     "el": "span.hero__ln",
+     "topo": "span.hero__ln",
+     "y": 0
+    },
+    {
+     "txt": "Peça seu orçamento",
+     "el": "span.cl-button__text",
+     "topo": "a.nav__brand",
+     "y": 422
+    },
+    {
+     "txt": "Próxima parada",
+     "el": "span.",
+     "topo": "span.cl-button__text",
+     "y": 844
+    },
+    {
+     "txt": "29 OUT",
+     "el": "span.row__dt",
+     "topo": "span.cl-button__text",
+     "y": 844
+    },
+    {
+     "txt": "a",
+     "el": "span.sr-only",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 844
+    },
+    {
+     "txt": "02",
+     "el": "p.cap row__n",
+     "topo": "a.nav__brand",
+     "y": 1688
+    },
+    {
+     "txt": "Bélgica",
+     "el": "span.",
+     "topo": "a.nav__brand",
+     "y": 1688
+    },
+    {
+     "txt": "Barcelona",
+     "el": "p.cap row__city",
+     "topo": "a.nav__brand",
+     "y": 2110
+    },
+    {
+     "txt": "@bhorn.tattoo",
+     "el": "a.row__st",
+     "topo": "a.nav__brand",
+     "y": 2110
+    },
+    {
+     "txt": "I",
+     "el": "span.orc__num chrome-text",
+     "topo": "p.orc__ptxt",
+     "y": 2110
+    },
+    {
+     "txt": "I.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 2110
+    },
+    {
+     "txt": "I",
+     "el": "span.orc__num chrome-text",
+     "topo": "p.orc__ptxt",
+     "y": 2532
+    },
+    {
+     "txt": "I.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 2532
+    },
+    {
+     "txt": "II",
+     "el": "span.orc__num chrome-text",
+     "topo": "p.orc__ptxt",
+     "y": 2532
+    },
+    {
+     "txt": "II.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 2532
+    },
+    {
+     "txt": "III",
+     "el": "span.orc__num chrome-text",
+     "topo": "span.",
+     "y": 2532
+    },
+    {
+     "txt": "III.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 2532
+    },
+    {
+     "txt": "IV",
+     "el": "span.orc__num chrome-text",
+     "topo": "span.",
+     "y": 2532
+    },
+    {
+     "txt": "IV.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 2532
+    },
+    {
+     "txt": "II",
+     "el": "span.orc__num chrome-text",
+     "topo": "div.nav__in",
+     "y": 2954
+    },
+    {
+     "txt": "II.",
+     "el": "span.sr-only",
+     "topo": "b.",
+     "y": 2954
+    },
+    {
+     "txt": "Resposta",
+     "el": "span.",
+     "topo": "b.",
+     "y": 2954
+    },
+    {
+     "txt": "Resposta pelo WhatsApp.",
+     "el": "span.",
+     "topo": "span.nav__rule",
+     "y": 2954
+    },
+    {
+     "txt": "III",
+     "el": "span.orc__num chrome-text",
+     "topo": "span.",
+     "y": 2954
+    },
+    {
+     "txt": "III.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 2954
+    },
+    {
+     "txt": "IV",
+     "el": "span.orc__num chrome-text",
+     "topo": "span.",
+     "y": 2954
+    },
+    {
+     "txt": "Quem sou",
+     "el": "span.",
+     "topo": "span.cl-button__text",
+     "y": 3798
+    },
+    {
+     "txt": "S",
+     "el": "span.dropcap",
+     "topo": "a.nav__brand",
+     "y": 4642
+    },
+    {
+     "txt": "ou tatuador freehand: desenh",
+     "el": "span.",
+     "topo": "div.nav__in",
+     "y": 4642
+    },
+    {
+     "txt": "Do primeiro desenho na pele ",
+     "el": "p.ses__intro",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 5064
+    },
+    {
+     "txt": "II",
+     "el": "span.ses__num",
+     "topo": "span.cl-button__text",
+     "y": 5486
+    },
+    {
+     "txt": "2.",
+     "el": "span.sr-only",
+     "topo": "b.",
+     "y": 6330
+    },
+    {
+     "txt": "Orçamento pelo formulário",
+     "el": "h3.cap ses__t",
+     "topo": "b.",
+     "y": 6330
+    },
+    {
+     "txt": "A sessão é uma diária: um ún",
+     "el": "p.ses__p",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 6330
+    },
+    {
+     "txt": "Com o orçamento aprovado, a ",
+     "el": "p.ses__p",
+     "topo": "b.",
+     "y": 6752
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 6752
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "button.",
+     "y": 7174
+    },
+    {
+     "txt": "6.",
+     "el": "span.sr-only",
+     "topo": "a.nav__brand",
+     "y": 7596
+    },
+    {
+     "txt": "Cuidados",
+     "el": "h3.cap ses__t",
+     "topo": "a.nav__brand",
+     "y": 7596
+    },
+    {
+     "txt": "Sessões",
+     "el": "p.pf__glabel",
+     "topo": "a.nav__brand",
+     "y": 8018
+    },
+    {
+     "txt": "Todas",
+     "el": "span.pf__chip-t",
+     "topo": "div.nav__in",
+     "y": 8018
+    },
+    {
+     "txt": "13",
+     "el": "span.pf__chip-n",
+     "topo": "span.nav__rule",
+     "y": 8018
+    },
+    {
+     "txt": "1",
+     "el": "span.pf__chip-t",
+     "topo": "div.nav__in",
+     "y": 8018
+    },
+    {
+     "txt": "0",
+     "el": "span.pf__chip-n",
+     "topo": "span.nav__rule",
+     "y": 8018
+    },
+    {
+     "txt": "2-3",
+     "el": "span.pf__chip-t",
+     "topo": "div.nav__in",
+     "y": 8018
+    },
+    {
+     "txt": "0",
+     "el": "span.pf__chip-n",
+     "topo": "span.nav__rule",
+     "y": 8018
+    },
+    {
+     "txt": "4-5",
+     "el": "span.pf__chip-t",
+     "topo": "div.nav__in",
+     "y": 8018
+    },
+    {
+     "txt": "Dark Letter",
+     "el": "span.pf__nw",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 8440
+    },
+    {
+     "txt": "Sessões:",
+     "el": "span.pf__nw",
+     "topo": "span.cl-button__text",
+     "y": 8440
+    },
+    {
+     "txt": "[A CARREGAR]",
+     "el": "span.pf__nw",
+     "topo": "span.cl-button__text",
+     "y": 8440
+    },
+    {
+     "txt": "Dark Ornamental",
+     "el": "span.pf__nw",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 8440
+    },
+    {
+     "txt": "Sessões:",
+     "el": "span.pf__nw",
+     "topo": "span.cl-button__text",
+     "y": 8440
+    },
+    {
+     "txt": "[A CARREGAR]",
+     "el": "span.pf__nw",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 8440
+    },
+    {
+     "txt": "Tronco",
+     "el": "span.pf__nw",
+     "topo": "a.nav__brand",
+     "y": 8862
+    },
+    {
+     "txt": "·",
+     "el": "p.cap pf__cap1",
+     "topo": "a.nav__brand",
+     "y": 8862
+    },
+    {
+     "txt": "Costas",
+     "el": "span.pf__nw",
+     "topo": "button.",
+     "y": 8862
+    },
+    {
+     "txt": "·",
+     "el": "p.cap pf__cap1",
+     "topo": "button.",
+     "y": 8862
+    },
+    {
+     "txt": "Pescoço",
+     "el": "span.pf__nw",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 9284
+    },
+    {
+     "txt": "·",
+     "el": "p.cap pf__cap1",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 9284
+    },
+    {
+     "txt": "Dark Ornamental",
+     "el": "span.pf__nw",
+     "topo": "span.cl-button__text",
+     "y": 9284
+    },
+    {
+     "txt": "Sessões:",
+     "el": "span.pf__nw",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 9284
+    },
+    {
+     "txt": "[A CARREGAR]",
+     "el": "span.pf__nw",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 9284
+    },
+    {
+     "txt": "Tronco",
+     "el": "span.pf__nw",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 9284
+    },
+    {
+     "txt": "·",
+     "el": "p.cap pf__cap1",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 9284
+    },
+    {
+     "txt": "Dark Ornamental",
+     "el": "span.pf__nw",
+     "topo": "span.cl-button__text",
+     "y": 9284
+    },
+    {
+     "txt": "Sessões:",
+     "el": "span.pf__nw",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 9284
+    },
+    {
+     "txt": "[A CARREGAR]",
+     "el": "span.pf__nw",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 9284
+    },
+    {
+     "txt": "Shop",
+     "el": "span.",
+     "topo": "div.nav__in",
+     "y": 10550
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 10550
+    },
+    {
+     "txt": "CAMILO LETTER · FREEHAND ·",
+     "el": "textpath.[object SVGAnimatedString]",
+     "topo": "span.cl-button__text",
+     "y": 10550
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 10550
+    },
+    {
+     "txt": "CAMILO LETTER · FREEHAND ·",
+     "el": "textpath.[object SVGAnimatedString]",
+     "topo": "a.cl-button cta-fixo is-on",
+     "y": 10550
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 10550
+    },
+    {
+     "txt": "CAMILO LETTER · FREEHAND ·",
+     "el": "textpath.[object SVGAnimatedString]",
+     "topo": "b.",
+     "y": 10972
+    },
+    {
+     "txt": "CAMILO LETTER · FREEHAND ·",
+     "el": "textpath.[object SVGAnimatedString]",
+     "topo": "button.",
+     "y": 10972
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 10972
+    },
+    {
+     "txt": "TEMET NOSCE",
+     "el": "span.pcard__marca",
+     "topo": "div.pcard__vazio",
+     "y": 10972
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 10972
+    },
+    {
+     "txt": "TEMET NOSCE",
+     "el": "span.pcard__marca",
+     "topo": "div.pcard__vazio",
+     "y": 11394
+    }
+   ]
+  },
+  "1440": {
+   "textos": 719,
+   "cobertos": [
+    {
+     "txt": "CAMILO LETTER · FREEHAND · D",
+     "el": "textpath.[object SVGAnimatedString]",
+     "topo": "video.",
+     "y": 4500
+    },
+    {
+     "txt": "6.",
+     "el": "span.sr-only",
+     "topo": "img.",
+     "y": 7200
+    },
+    {
+     "txt": "[A CARREGAR]",
+     "el": "span.ph",
+     "topo": "img.",
+     "y": 7200
+    },
+    {
+     "txt": "Tronco",
+     "el": "span.pf__nw",
+     "topo": "img.",
+     "y": 10800
+    },
+    {
+     "txt": "·",
+     "el": "p.cap pf__cap1",
+     "topo": "img.",
+     "y": 10800
+    },
+    {
+     "txt": "Dark Ornamental",
+     "el": "span.pf__nw",
+     "topo": "img.",
+     "y": 10800
+    },
+    {
+     "txt": "Sessões:",
+     "el": "span.pf__nw",
+     "topo": "img.",
+     "y": 10800
+    },
+    {
+     "txt": "[A CARREGAR]",
+     "el": "span.pf__nw",
+     "topo": "img.",
+     "y": 10800
+    }
+   ],
+   "outros": [
+    {
+     "txt": "Camilo",
+     "el": "span.hero__ln",
+     "topo": "span.hero__ln",
+     "y": 0
+    },
+    {
+     "txt": "Letter",
+     "el": "span.hero__ln",
+     "topo": "span.hero__ln",
+     "y": 0
+    },
+    {
+     "txt": "AGENDA",
+     "el": "span.vazada datas__vz",
+     "topo": "h2.gothic h2 e-h2 datas__h2",
+     "y": 450
+    },
+    {
+     "txt": "AGENDA",
+     "el": "span.vazada datas__vz",
+     "topo": "h2.gothic h2 e-h2 datas__h2",
+     "y": 900
+    },
+    {
+     "txt": "Peça seu orçamento",
+     "el": "span.cl-button__text",
+     "topo": "span.",
+     "y": 1350
+    },
+    {
+     "txt": "02",
+     "el": "p.cap row__n",
+     "topo": "a.",
+     "y": 1800
+    },
+    {
+     "txt": "cena em produção",
+     "el": "p.cap datas__phcap",
+     "topo": "div.nav__in",
+     "y": 2250
+    },
+    {
+     "txt": "04",
+     "el": "p.cap row__n",
+     "topo": "div.nav__in",
+     "y": 2250
+    },
+    {
+     "txt": "Vagas limitadas.",
+     "el": "p.datas__note",
+     "topo": "a.",
+     "y": 2700
+    },
+    {
+     "txt": "I.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 2700
+    },
+    {
+     "txt": "II.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 2700
+    },
+    {
+     "txt": "III",
+     "el": "span.orc__num chrome-text",
+     "topo": "div.",
+     "y": 2700
+    },
+    {
+     "txt": "III.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 2700
+    },
+    {
+     "txt": "I.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 3150
+    },
+    {
+     "txt": "II.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 3150
+    },
+    {
+     "txt": "III",
+     "el": "span.orc__num chrome-text",
+     "topo": "div.",
+     "y": 3150
+    },
+    {
+     "txt": "III.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 3150
+    },
+    {
+     "txt": "IV.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 3150
+    },
+    {
+     "txt": "Valor e forma de pagamento d",
+     "el": "span.",
+     "topo": "div.nav__in",
+     "y": 3600
+    },
+    {
+     "txt": "IV.",
+     "el": "span.sr-only",
+     "topo": "span.",
+     "y": 3600
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "span.cl-button__icon",
+     "y": 4050
+    },
+    {
+     "txt": "ou tatuador freehand: desenh",
+     "el": "span.",
+     "topo": "div.nav__in",
+     "y": 4500
+    },
+    {
+     "txt": "funciona",
+     "el": "span.blood",
+     "topo": "div.nav__in",
+     "y": 5400
+    },
+    {
+     "txt": "1.",
+     "el": "span.sr-only",
+     "topo": "a.nav__brand",
+     "y": 5850
+    },
+    {
+     "txt": "Freehand no corpo",
+     "el": "h3.cap ses__t",
+     "topo": "a.nav__brand",
+     "y": 5850
+    },
+    {
+     "txt": "Abrir o formulário →",
+     "el": "a.tlink ses__link",
+     "topo": "b.",
+     "y": 6300
+    },
+    {
+     "txt": "5.",
+     "el": "span.sr-only",
+     "topo": "b.",
+     "y": 7200
+    },
+    {
+     "txt": "Preparo",
+     "el": "h3.cap ses__t",
+     "topo": "b.",
+     "y": 7200
+    },
+    {
+     "txt": "Orientações para antes da se",
+     "el": "p.ses__p",
+     "topo": "div.nav__in",
+     "y": 7200
+    },
+    {
+     "txt": "PORTFÓLIO",
+     "el": "span.vazada pf__vz",
+     "topo": "svg.[object SVGAnimatedString]",
+     "y": 7200
+    },
+    {
+     "txt": "PORTFÓLIO",
+     "el": "span.vazada pf__vz",
+     "topo": "svg.[object SVGAnimatedString]",
+     "y": 7650
+    },
+    {
+     "txt": "Corpo",
+     "el": "p.pf__glabel",
+     "topo": "span.",
+     "y": 8100
+    },
+    {
+     "txt": "Todos",
+     "el": "span.pf__chip-t",
+     "topo": "span.",
+     "y": 8100
+    },
+    {
+     "txt": "13",
+     "el": "span.pf__chip-n",
+     "topo": "div.nav__in",
+     "y": 8100
+    },
+    {
+     "txt": "Pescoço",
+     "el": "span.pf__chip-t",
+     "topo": "div.nav__in",
+     "y": 8100
+    },
+    {
+     "txt": "4",
+     "el": "span.pf__chip-n",
+     "topo": "div.nav__in",
+     "y": 8100
+    },
+    {
+     "txt": "Ombro",
+     "el": "span.pf__chip-t",
+     "topo": "ul.",
+     "y": 8100
+    },
+    {
+     "txt": "1",
+     "el": "span.pf__chip-n",
+     "topo": "a.",
+     "y": 8100
+    },
+    {
+     "txt": "Braço",
+     "el": "span.pf__chip-t",
+     "topo": "a.",
+     "y": 8100
+    },
+    {
+     "txt": "2",
+     "el": "span.pf__chip-n",
+     "topo": "a.",
+     "y": 8100
+    },
+    {
+     "txt": "Costas",
+     "el": "span.pf__chip-t",
+     "topo": "a.",
+     "y": 8100
+    },
+    {
+     "txt": "3",
+     "el": "span.pf__chip-n",
+     "topo": "div.nav__in",
+     "y": 8100
+    },
+    {
+     "txt": "Tronco",
+     "el": "span.pf__chip-t",
+     "topo": "div.nav__in",
+     "y": 8100
+    },
+    {
+     "txt": "3",
+     "el": "span.pf__chip-n",
+     "topo": "div.nav__in",
+     "y": 8100
+    },
+    {
+     "txt": "Perna",
+     "el": "span.pf__chip-t",
+     "topo": "button.",
+     "y": 8100
+    },
+    {
+     "txt": "0",
+     "el": "span.pf__chip-n",
+     "topo": "button.",
+     "y": 8100
+    },
+    {
+     "txt": "Braço",
+     "el": "span.pf__nw",
+     "topo": "div.nav__in",
+     "y": 9900
+    },
+    {
+     "txt": "·",
+     "el": "p.cap pf__cap1",
+     "topo": "div.nav__in",
+     "y": 9900
+    },
+    {
+     "txt": "Dark Ornamental",
+     "el": "span.pf__nw",
+     "topo": "div.nav__in",
+     "y": 9900
+    },
+    {
+     "txt": "Pescoço",
+     "el": "span.pf__nw",
+     "topo": "div.nav__in",
+     "y": 9900
+    },
+    {
+     "txt": "·",
+     "el": "p.cap pf__cap1",
+     "topo": "div.nav__in",
+     "y": 9900
+    },
+    {
+     "txt": "Dark Ornamental",
+     "el": "span.pf__nw",
+     "topo": "div.nav__in",
+     "y": 9900
+    },
+    {
+     "txt": "Pescoço",
+     "el": "span.pf__nw",
+     "topo": "div.nav__in",
+     "y": 9900
+    },
+    {
+     "txt": "·",
+     "el": "p.cap pf__cap1",
+     "topo": "div.nav__in",
+     "y": 9900
+    },
+    {
+     "txt": "Dark Ornamental",
+     "el": "span.pf__nw",
+     "topo": "div.nav__in",
+     "y": 9900
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 11250
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 11250
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 11250
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 11250
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 11700
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 11700
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 11700
+    },
+    {
+     "txt": "TEMET NOSCE",
+     "el": "span.pcard__marca",
+     "topo": "div.pcard__vazio",
+     "y": 11700
+    },
+    {
+     "txt": "EXEMPLO",
+     "el": "span.ex-seal",
+     "topo": "div.pcard__vazio",
+     "y": 11700
+    }
+   ]
+  }
+ }
+}

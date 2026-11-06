@@ -1,0 +1,848 @@
+{
+ "guiaTrechos": [
+  "hero",
+  "agenda",
+  "orcamento-1",
+  "orcamento-2",
+  "orcamento-3",
+  "orcamento-4",
+  "quem-sou",
+  "sessoes",
+  "portfolio",
+  "shop",
+  "rodape"
+ ],
+ "guiaCamadasMudancas": 4,
+ "guiaCamadas": [
+  "guia2 guia2--fundo",
+  "guia2",
+  "guia2 guia2--meio",
+  "guia2",
+  "guia2 guia2--meio"
+ ],
+ "guiaMaiorSalto": {
+  "maiorSalto": 114,
+  "salto": {
+   "y": 1200,
+   "d": 114
+  }
+ },
+ "guiaPassos": [
+  {
+   "n": 1,
+   "ativo": true,
+   "guia": [
+    62,
+    442
+   ],
+   "esperado": [
+    44,
+    450
+   ],
+   "distAncora": 20,
+   "centroImg": [
+    62,
+    442
+   ],
+   "distCentroImgAoPasso": 59,
+   "trecho": "orcamento-2"
+  },
+  {
+   "n": 2,
+   "ativo": true,
+   "guia": [
+    75,
+    436
+   ],
+   "esperado": [
+    93,
+    450
+   ],
+   "distAncora": 23,
+   "centroImg": [
+    75,
+    436
+   ],
+   "distCentroImgAoPasso": 95,
+   "trecho": "orcamento-3"
+  },
+  {
+   "n": 3,
+   "ativo": true,
+   "guia": [
+    110,
+    441
+   ],
+   "esperado": [
+    142,
+    450
+   ],
+   "distAncora": 33,
+   "centroImg": [
+    110,
+    441
+   ],
+   "distCentroImgAoPasso": 108,
+   "trecho": "orcamento-4"
+  },
+  {
+   "n": 4,
+   "ativo": true,
+   "guia": [
+    154,
+    444
+   ],
+   "esperado": [
+    191,
+    450
+   ],
+   "distAncora": 37,
+   "centroImg": [
+    154,
+    444
+   ],
+   "distCentroImgAoPasso": 113,
+   "trecho": "orcamento-4"
+  }
+ ],
+ "anel": {
+  "a1": [
+   "rotateY(-152.355deg)",
+   "rotateY(-152.355deg)"
+  ],
+  "a2": [
+   "rotateY(-158.7deg)",
+   "rotateY(-158.7deg)"
+  ]
+ },
+ "errosGuia": [],
+ "contraste": {
+  "pt-1440": {
+   "ok": 368,
+   "falhas": [
+    {
+     "sel": ".nav__brand span",
+     "txt": "Dark Ornamental × Dark Letter",
+     "razao": 4.16,
+     "fs": 11,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".lang button",
+     "txt": "PT",
+     "razao": 4.18,
+     "fs": 12,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    },
+    {
+     "sel": ".hero__kicker span",
+     "txt": "Próxima parada",
+     "razao": 3.94,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": "a",
+     "txt": "Datas",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Formulário",
+     "razao": 4.09,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(15,14,16)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Resposta",
+     "razao": 3.94,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Sinal",
+     "razao": 4.09,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(15,14,16)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Data",
+     "razao": 3.94,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": "a",
+     "txt": "Sessões",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": "a",
+     "txt": "Portfólio",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".pf__chip span.pf__chip-t",
+     "txt": "Todas",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    },
+    {
+     "sel": ".pf__chip span.pf__chip-t",
+     "txt": "Todos",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    }
+   ],
+   "indet": [
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "01",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "02",
+     "razao": 3.37,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "03",
+     "razao": 1.12,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__m p.cap.row__city",
+     "txt": "Amsterdã",
+     "razao": 1.55,
+     "fs": 16,
+     "cor": "rgb(246, 243, 236)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "04",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "05",
+     "razao": 2.31,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".verbete i",
+     "txt": "/ˈfriː.hænd/",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".qs__body p.verbete.qs__vb",
+     "txt": "s. ·",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".verbete span",
+     "txt": "desenho feito à mão livre, dir",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".pcard__pic span.pcard__marca",
+     "txt": "TEMET NOSCE",
+     "razao": 1.15,
+     "fs": 10,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(28,27,30)"
+    }
+   ]
+  },
+  "pt-390": {
+   "ok": 320,
+   "falhas": [
+    {
+     "sel": ".lang button",
+     "txt": "PT",
+     "razao": 4.18,
+     "fs": 12,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    },
+    {
+     "sel": ".hero__kicker span",
+     "txt": "Próxima parada",
+     "razao": 3.94,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Formulário",
+     "razao": 4.09,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(15,14,16)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Resposta",
+     "razao": 3.94,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Sinal",
+     "razao": 4.09,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(15,14,16)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Data",
+     "razao": 3.94,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".pf__chip span.pf__chip-t",
+     "txt": "Todas",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    },
+    {
+     "sel": ".pf__chip span.pf__chip-t",
+     "txt": "Todos",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    }
+   ],
+   "indet": [
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "01",
+     "razao": 1.8,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "02",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "03",
+     "razao": 3.85,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "04",
+     "razao": 1.72,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "05",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".verbete i",
+     "txt": "/ˈfriː.hænd/",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".qs__body p.verbete.qs__vb",
+     "txt": "s. ·",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".verbete span",
+     "txt": "desenho feito à mão livre, dir",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".pcard__pic span.pcard__marca",
+     "txt": "TEMET NOSCE",
+     "razao": 1.15,
+     "fs": 10,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(28,27,30)"
+    }
+   ]
+  },
+  "en-1440": {
+   "ok": 352,
+   "falhas": [
+    {
+     "sel": ".nav__brand span",
+     "txt": "Dark Ornamental × Dark Letter",
+     "razao": 4.16,
+     "fs": 11,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".lang button",
+     "txt": "EN",
+     "razao": 4.18,
+     "fs": 12,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    },
+    {
+     "sel": ".hero__kicker span",
+     "txt": "Next stop",
+     "razao": 3.94,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": "a",
+     "txt": "Dates",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Form",
+     "razao": 4.09,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(15,14,16)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Reply",
+     "razao": 3.94,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Deposit",
+     "razao": 4.09,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(15,14,16)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Date",
+     "razao": 3.94,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": "a",
+     "txt": "Sessions",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": "a",
+     "txt": "Portfolio",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".pf__chip span.pf__chip-t",
+     "txt": "All",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    }
+   ],
+   "indet": [
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "01",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "02",
+     "razao": 3.59,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "03",
+     "razao": 1.3,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__m p.cap.row__city",
+     "txt": "Amsterdam",
+     "razao": 2.43,
+     "fs": 16,
+     "cor": "rgb(246, 243, 236)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__m a.row__st",
+     "txt": "@thefoxdenamsterdam",
+     "razao": 2.43,
+     "fs": 18,
+     "cor": "rgb(246, 243, 236)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "04",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "05",
+     "razao": 2.63,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".verbete i",
+     "txt": "/ˈfriː.hænd/",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".qs__body p.verbete.qs__vb",
+     "txt": "s. ·",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".verbete span",
+     "txt": "drawing done by hand, straight",
+     "razao": 3.94,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".pcard__pic span.pcard__marca",
+     "txt": "TEMET NOSCE",
+     "razao": 1.15,
+     "fs": 10,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(28,27,30)"
+    }
+   ]
+  }
+ },
+ "recorte": {
+  "390": [
+   {
+    "h": "hero-h1",
+    "txt": "Camilo Letter\n      Camil",
+    "boxL": 0,
+    "boxR": 390,
+    "txtL": 0,
+    "txtR": 390,
+    "vw": 390,
+    "ok": true
+   },
+   {
+    "h": "datas-h2",
+    "txt": "Agenda",
+    "boxL": 24,
+    "boxR": 366,
+    "txtL": 24,
+    "txtR": 227,
+    "vw": 390,
+    "ok": true
+   },
+   {
+    "h": "orc-h2",
+    "txt": "Orçamento",
+    "boxL": 24,
+    "boxR": 304,
+    "txtL": 24,
+    "txtR": 304,
+    "vw": 390,
+    "ok": true
+   },
+   {
+    "h": "qs-h2",
+    "txt": "Quem sou",
+    "boxL": 24,
+    "boxR": 366,
+    "txtL": 24,
+    "txtR": 289,
+    "vw": 390,
+    "ok": true
+   },
+   {
+    "h": "ses-h2",
+    "txt": "Como funciona",
+    "boxL": 24,
+    "boxR": 366,
+    "txtL": 24,
+    "txtR": 366,
+    "vw": 390,
+    "ok": true
+   },
+   {
+    "h": "pf-h2",
+    "txt": "Portfólio",
+    "boxL": 90,
+    "boxR": 300,
+    "txtL": 90,
+    "txtR": 300,
+    "vw": 390,
+    "ok": true
+   },
+   {
+    "h": "steaser-h2",
+    "txt": "Shop",
+    "boxL": 24,
+    "boxR": 366,
+    "txtL": 24,
+    "txtR": 140,
+    "vw": 390,
+    "ok": true
+   }
+  ],
+  "1366": [
+   {
+    "h": "hero-h1",
+    "txt": "Camilo Letter\n      Camil",
+    "boxL": 0,
+    "boxR": 1366,
+    "txtL": 0,
+    "txtR": 1366,
+    "vw": 1366,
+    "ok": true
+   },
+   {
+    "h": "datas-h2",
+    "txt": "Agenda",
+    "boxL": 83,
+    "boxR": 1283,
+    "txtL": 83,
+    "txtR": 1283,
+    "vw": 1366,
+    "ok": true
+   },
+   {
+    "h": "orc-h2",
+    "txt": "Orçamento",
+    "boxL": 83,
+    "boxR": 776,
+    "txtL": 83,
+    "txtR": 776,
+    "vw": 1366,
+    "ok": true
+   },
+   {
+    "h": "qs-h2",
+    "txt": "Quem sou",
+    "boxL": 564,
+    "boxR": 1160,
+    "txtL": 564,
+    "txtR": 1274,
+    "vw": 1366,
+    "ok": true
+   },
+   {
+    "h": "ses-h2",
+    "txt": "Como funciona",
+    "boxL": 83,
+    "boxR": 547,
+    "txtL": 83,
+    "txtR": 617,
+    "vw": 1366,
+    "ok": true
+   },
+   {
+    "h": "pf-h2",
+    "txt": "Portfólio",
+    "boxL": 388,
+    "boxR": 978,
+    "txtL": 388,
+    "txtR": 978,
+    "vw": 1366,
+    "ok": true
+   },
+   {
+    "h": "steaser-h2",
+    "txt": "Shop",
+    "boxL": 83,
+    "boxR": 380,
+    "txtL": 83,
+    "txtR": 281,
+    "vw": 1366,
+    "ok": true
+   }
+  ],
+  "1440": [
+   {
+    "h": "hero-h1",
+    "txt": "Camilo Letter\n      Camil",
+    "boxL": 0,
+    "boxR": 1440,
+    "txtL": 0,
+    "txtR": 1440,
+    "vw": 1440,
+    "ok": true
+   },
+   {
+    "h": "datas-h2",
+    "txt": "Agenda",
+    "boxL": 120,
+    "boxR": 1320,
+    "txtL": 120,
+    "txtR": 1320,
+    "vw": 1440,
+    "ok": true
+   },
+   {
+    "h": "orc-h2",
+    "txt": "Orçamento",
+    "boxL": 120,
+    "boxR": 851,
+    "txtL": 120,
+    "txtR": 851,
+    "vw": 1440,
+    "ok": true
+   },
+   {
+    "h": "qs-h2",
+    "txt": "Quem sou",
+    "boxL": 648,
+    "boxR": 1244,
+    "txtL": 648,
+    "txtR": 1372,
+    "vw": 1440,
+    "ok": true
+   },
+   {
+    "h": "ses-h2",
+    "txt": "Como funciona",
+    "boxL": 120,
+    "boxR": 610,
+    "txtL": 120,
+    "txtR": 683,
+    "vw": 1440,
+    "ok": true
+   },
+   {
+    "h": "pf-h2",
+    "txt": "Portfólio",
+    "boxL": 409,
+    "boxR": 1031,
+    "txtL": 409,
+    "txtR": 1031,
+    "vw": 1440,
+    "ok": true
+   },
+   {
+    "h": "steaser-h2",
+    "txt": "Shop",
+    "boxL": 120,
+    "boxR": 417,
+    "txtL": 120,
+    "txtR": 318,
+    "vw": 1440,
+    "ok": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+/* Camilo Letter - configuracao do formulario /orcamento.
+   Enquanto WEBHOOK_URL estiver "[A CARREGAR]" o formulario roda em MODO DEMONSTRACAO:
+   nenhuma requisicao externa (alem das fontes), payload mostrado no obrigado.
+   A chave anon do Supabase e PUBLICA por desenho (so permite INSERT de imagem no padrao do bucket).
+   Nunca cole a service role aqui. */
+window.CL_CONFIG = {
+  /* FLAG UNICA DO FORMULARIO /orcamento. false = formulario fora do ar (aviso "em preparacao" no lugar, faixa MODO TESTE oculta).
+     true = formulario volta igual a antes. Passos em REATIVAR-FORMULARIO.md (pasta MAESTRO/dev-site-form-off-1103). */
+  FORM_ATIVO: false,
+  /* WEBHOOK_URL continua [A CARREGAR] (modo demonstração) até os workflows serem ativados com aprovo;
+     para ligar, copie WEBHOOK_URL_PRODUCAO para WEBHOOK_URL. As duas chaves abaixo são só referência (o form.js não as lê). */
+  WEBHOOK_URL: "[A CARREGAR]",
+  WEBHOOK_URL_PRODUCAO: "https://n8n.vps1203.panel.speedfy.host/webhook/cl-formulario",
+  WEBHOOK_URL_TESTE: "https://n8n.vps1203.panel.speedfy.host/webhook-test/cl-formulario",
+  SUPABASE_URL: "[A CARREGAR]",
+  SUPABASE_ANON_KEY: "[A CARREGAR]",
+  BUCKET: "cl-midia",
+  INSTAGRAM_URL: "[A CARREGAR]",
+  CONSENTIMENTO_VERSAO: "2026-10"
+};

@@ -1,0 +1,345 @@
+/* Agenda (próximas datas) · DESIGN §5.3 + ajuste do maestro: h2 "Agenda"/"Dates", sobretítulo Bodoni */
+.datas { padding: 80px 0; margin-top: 80px; }
+.datas__l { max-width: 720px; }
+/* Repaginação: cena da espada (canvas) à esquerda, tabela à direita */
+.datas__in { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; margin-top: 56px; }
+.datas__scene { position: sticky; top: 112px; aspect-ratio: 4 / 5; max-height: calc(100vh - 160px); width: 100%; background: var(--cl-bg); border: 1px solid var(--cl-line); }
+.datas__cv { display: block; width: 100%; height: 100%; }
+.datas__ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--cl-fg); pointer-events: none; }
+.datas__ph[hidden] { display: none; }
+.datas__orn { width: 200px; height: 15px; }
+.datas__phcap { font-size: 13px; color: var(--cl-fg-60); }
+.datas__over { display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 16px; line-height: 1.2; }
+.datas__over .orn { width: 12px; height: 12px; }
+.datas__h2 { margin-top: 28px; }
+.datas__txt { margin-top: 32px; font-size: 20px; max-width: 60ch; }
+.datas__cta { margin-top: 32px; }
+
+.dl { position: relative; }
+.datas .rule2 { border-color: var(--cl-bone); }
+.row { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 24px; align-items: end; min-height: 120px; padding: 24px 0; }
+.row__rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--cl-rule); transform-origin: left; }
+.row:first-child .row__rule { display: none; }
+.row__n { font-size: 13px; line-height: 1.2; }
+.row__p { font-size: 40px; margin-top: 14px; white-space: nowrap; }
+.row__p > span { display: inline-block; transform: scaleY(1.24); transform-origin: 0 100%; }
+.row__city { font-size: 16px; line-height: 1.3; }
+.row__st { display: inline-flex; align-items: center; min-height: 32px; margin-top: 2px; font-style: italic; font-size: 18px; color: var(--cl-fg-60); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .row__st:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.row__d { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-align: right; white-space: nowrap; font-size: 22px; line-height: 1.2; }
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--cl-line-strong); border-radius: 12px; font-size: 11px; letter-spacing: .14em; line-height: 1; }
+.tag .orn { width: 14px; height: 14px; }
+.row.is-next .tag { border-color: var(--cl-blood); }
+.row.is-next .tag .orn { color: var(--cl-blood); }
+.row__p { color: var(--cl-bone); }
+.row__dt { font-family: var(--cl-font-display); }
+.tag--done { border-style: dashed; }
+.row.is-done .row__p, .row.is-done .row__city, .row.is-done .row__dt, .row.is-done .row__n { color: var(--cl-fg-60); }
+
+.row--br { margin-top: 0; }
+.row--br::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; border-top: 2px solid var(--cl-bone); border-bottom: 1px solid var(--cl-bone); }
+.row--br .row__mid { grid-column: 2 / 4; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.row--br .tlink { white-space: nowrap; }
+.datas__note { margin-top: 16px; font-style: italic; font-size: 17px; color: var(--cl-fg-60); }
+
+@media (max-width: 1023px) {
+  .datas { padding: 48px 0; margin-top: 48px; }
+  .datas__in { display: block; margin-top: 32px; }
+  .datas__scene { position: relative; top: auto; aspect-ratio: auto; height: 46vw; max-height: none; }
+  .datas__over { font-size: 13px; gap: 10px; }
+  .datas__over .orn { width: 10px; height: 10px; }
+  .datas__h2 { margin-top: 20px; }
+  .datas__txt { font-size: 18px; margin-top: 28px; }
+  .datas__cta { width: 100%; }
+  .datas__r { margin-top: 32px; }
+  .row { grid-template-columns: 1fr auto; grid-template-areas: "p d" "m m"; min-height: 104px; gap: 8px 16px; padding: 20px 0; }
+  .row__a { grid-area: p; } .row__d { grid-area: d; font-size: 15px; } .row__m { grid-area: m; }
+  .row__p { font-size: 34px; }
+  .row__d .tag { order: -1; }
+  .row__city { font-size: 13px; display: inline; }
+  .row__st { font-size: 16px; margin: 0 0 0 8px; min-height: 44px; }
+  .row--br { grid-template-areas: "p p" "m m"; }
+  .row--br .row__mid { grid-area: m; grid-column: auto; flex-direction: column; align-items: flex-start; gap: 0; }
+}
+
+/* ===== Repaginação v2 · fatia E (design/REPAGINACAO-v2-2026-11-03.md §4/§7) ===== */
+.datas { position: relative; overflow: hidden; background: #141315 url(/img/fundo-void.webp) center / cover; padding: 120px 0 120px; margin-top: 0; }
+.datas__vz { top: 40px; }
+.datas__top { position: relative; z-index: 2; }
+.datas__l { max-width: none; }
+.datas__h2 { margin-top: 12px; }
+.datas__in { position: relative; z-index: 2; grid-template-columns: 58vw minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 64px; padding-right: max(24px, calc((100vw - 1200px) / 2)); }
+.datas__scene { position: sticky; top: 15vh; aspect-ratio: auto; height: 70vh; max-height: none; border: 0; background: var(--cl-void); overflow: hidden; }
+.datas__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.datas__cv { position: relative; z-index: 1; }
+.datas__ph { z-index: 2; justify-content: flex-end; padding-bottom: 24px; }
+.datas__phcap { color: var(--cl-fg); background: rgba(5,5,5,.7); padding: 4px 10px; }
+.datas__ph .datas__orn { display: none; }
+.datas__obj { z-index: 2; left: 50%; top: 50%; height: 60vh; width: auto; margin: -30vh 0 0 calc(-30vh * 382 / 442); }
+.datas__r { padding-top: 8px; }
+.datas .rule2 { border-color: var(--cl-blood); }
+.row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "a a" "m d"; gap: 6px 24px; align-items: end; min-height: 0; padding: 28px 0; }
+.row__a { grid-area: a; } .row__m { grid-area: m; } .row__d { grid-area: d; align-self: end; flex-direction: row-reverse; align-items: center; gap: 16px; }
+.row__rule { background: var(--cl-blood); }
+.row__n { color: var(--cl-blood-text); }
+.row__p { font-size: 72px; line-height: .95; margin-top: 6px; background: linear-gradient(0deg, #8E1A1A 0%, #E0261C 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.row__p > span { transform: none; background: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.row.is-done .row__p { opacity: .5; }
+.row__d { font-family: var(--cl-font-display); font-size: 22px; text-transform: none; letter-spacing: .02em; }
+.row__st { font-family: var(--cl-font-text); font-style: italic; color: var(--cl-fg); }
+.row--br::before { border-color: var(--cl-blood); }
+.row--br { grid-template-areas: "a a" "m m"; }
+.row--br .row__mid { grid-area: m; grid-column: auto; }
+@media (max-width: 1023px) {
+  .datas { padding: 72px 0; }
+  .datas__vz { top: 24px; }
+  .datas__in { display: block; padding: 0 24px; margin-top: 32px; }
+  .datas__scene { position: relative; top: auto; height: 46vw; margin: 0 -24px; }
+  .datas__obj { height: 38vw; margin: -19vw 0 0 calc(-19vw * 382 / 442); }
+  .row { grid-template-columns: 1fr auto; grid-template-areas: "a a" "m d"; padding: 20px 0; }
+  .row__p { font-size: 48px; }
+  .row__d { font-size: 17px; align-self: end; }
+}
+/* v2: data e selo em linha própria (sem disputar largura com o @ do estúdio) */
+.row:not(.row--br) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "m" "d"; }
+.row:not(.row--br) .row__d { justify-self: start; flex-direction: row; align-items: center; margin-top: 10px; }
+@media (max-width: 1023px) { .datas__scene { width: auto; height: 46vw; } }
+
+/* ===== Fatia G: story-moldura vertical INTEIRA (9:16, sem crop), 84vh, lâminas por cima; placeholder flow-04 só no centro ===== */
+.datas__in { grid-template-columns: auto minmax(0, 1fr); padding-left: max(24px, calc((100vw - 1200px) / 2)); }
+.datas__scene { position: sticky; top: 8vh; height: 84vh; width: auto; aspect-ratio: 9 / 16; overflow: visible; background: transparent; }
+.datas__bg { object-fit: contain; object-position: 50% 0; }
+.datas__cv { position: absolute; z-index: 2; left: 8%; right: 8%; top: 50%; width: 84%; height: 40vh; margin-top: -20vh; }
+.datas__obj { z-index: 3; height: 40vh; margin: -20vh 0 0 calc(-20vh * 382 / 442); }
+.datas__ph { z-index: 3; }
+@media (max-width: 1023px) {
+  .datas__in { padding: 0 24px; }
+  .datas__scene { position: relative; top: auto; width: 100%; height: auto; aspect-ratio: 9 / 16; margin: 0; }
+  .datas__cv { height: 40vh; margin-top: -20vh; }
+  .datas__obj { height: 40vh; margin: -20vh 0 0 calc(-20vh * 382 / 442); }
+}
+
+/* ===== Fatia I (03/11): Agenda na régua do Orçamento. Título 11vw à esquerda + kicker; intro ≤ 60ch; morcego 40vh flutuando
+   à direita do título; 120 px de respiro; foto vertical 42% à esquerda, tabela 50% à direita. ===== */
+.datas__top { position: relative; }
+.datas__l { max-width: 60%; }
+.datas__h2 { font-size: clamp(72px, 11vw, 200px); white-space: nowrap; }
+.datas__txt { max-width: 60ch; }
+.datas__obj { z-index: 1; left: auto; right: 4vw; top: 50%; height: 40vh; width: auto; margin: -20vh 0 0; }
+.datas__in { display: grid; grid-template-columns: 42% 50%; justify-content: space-between; gap: 0; margin-top: 120px; padding-left: max(24px, calc((100vw - 1200px) / 2)); }
+.datas__scene { width: 100%; height: 84vh; aspect-ratio: auto; }
+.datas__bg { object-fit: contain; object-position: 0 0; }
+.row__p { font-size: 64px; }
+.row__d, .row:not(.row--br) .row__d { font-family: var(--cl-font-display); font-size: 20px; text-transform: uppercase; letter-spacing: .12em; }
+.tag { text-transform: uppercase; letter-spacing: .14em; }
+@media (max-width: 1023px) {
+  .datas__l { max-width: none; }
+  .datas__h2 { font-size: clamp(56px, 17vw, 96px); }
+  .datas__obj { right: -8vw; top: 0; height: 22vh; margin: 0; }
+  .datas__in { display: block; margin-top: 72px; }
+  .datas__scene { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+  .row__p { font-size: 44px; }
+  .row__d, .row:not(.row--br) .row__d { font-size: 15px; }
+}
+
+/* ===== Fatia M (03/11): coluna esquerda sem foto. Escultura espinhoV (vídeo alpha) 70vh centralizada + placeholder flow-04 por cima ===== */
+.datas__scene { display: flex; align-items: center; justify-content: center; height: 84vh; background: transparent; border: 0; }
+.datas__esp { position: relative; z-index: 1; display: block; height: 70vh; width: auto; max-width: 100%; object-fit: contain; background: transparent; pointer-events: none; }
+.datas__cv { z-index: 2; }
+@media (max-width: 1023px) {
+  .datas__scene { width: 100%; height: 46vh; aspect-ratio: auto; }
+  .datas__esp { height: 46vh; }
+  .datas__cv { height: 30vh; margin-top: -15vh; }
+}
+
+
+/* ===== 04/11 (Camilo, voz): Agenda presa na tela. A dupla escultura + lista vira pin (GSAP) no desktop; a coluna da direita
+   é uma janela de 84vh e só o rolo da lista sobe. Sem canvas/quadrado: só o espinho girando e os países. ===== */
+.datas__scene { position: relative; top: auto; height: 84vh; width: 100%; border: 0; background: transparent; overflow: visible; z-index: 1; }
+.datas__esp { z-index: 1; height: 76vh; }
+.datas__r { position: relative; z-index: 2; padding-top: 0; }
+.datas.is-pin .datas__in { align-items: stretch; }
+.datas.is-pin .datas__r { height: 84vh; overflow: hidden; }
+.datas.is-pin .datas__rolo { will-change: transform; padding-top: 16px; padding-bottom: 32px; }
+/* sem fade nas bordas da janela: o gradiente virava uma caixa cinza sobre o fundo-void (visto em 04/11) */
+@media (max-width: 1023px) {
+  .datas__scene { height: 46vh; }
+  .datas__esp { height: 46vh; }
+}
+
+/* 04/11 03h20: base da Agenda esmaece para o preto do Orçamento (continuidade; o anel flutua por cima) */
+.datas::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 50vh; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(9, 9, 10, 0) 0%, rgba(9, 9, 10, .85) 60%, #09090A 100%); } /* 03h40: o tom real do fundo-chumbo é ~#09090A (o token #141315 só aparece sob o void translúcido) */
+
+
+/* 04/11 12h10 (revisão do Camilo, ao vivo): "volta com o elemento que estava (espinho girando) na lista, só ajusta as
+   proporções". Espinho maior (84vh). O morcego da direita sai; entra a escultura chrome IMG AGENDA (recorte com alpha),
+   grande, colada à borda direita, flutuando (data-flutua já existente). */
+.datas__esp { height: 84vh; }
+.datas__obj--escultura { z-index: 1; right: 0; top: 50%; height: 78vh; width: auto; margin: -39vh 0 0; opacity: .96; }
+@media (max-width: 1023px) { .datas__obj--escultura { right: -10vw; top: 0; height: 40vh; margin: 0; opacity: .7; } }
+/* 12h20: a escultura estava enorme (78vh de altura, largura proporcional) e cobria a lista dos países. Menor, atrás do
+   texto (z 0), encostada na borda direita e um pouco acima do meio. */
+.datas__obj--escultura { z-index: 0; height: 58vh; right: -4vw; top: 10vh; margin: 0; opacity: .9; }
+.datas__in { position: relative; z-index: 2; }
+/* 12h40 (QA celular): no 390 o espinho (84vh) estourava a cena 9/16 e a escultura cobria o texto. Espinho preenche a cena;
+   escultura pequena no alto à direita, atrás do texto, mais fraca. */
+@media (max-width: 1023px) {
+  .datas__esp { height: 100%; }
+  .datas__obj--escultura { right: -14vw; top: 2vh; height: 30vh; opacity: .45; z-index: 0; }
+}
+
+/* 04/11 13h30 (Camilo, voz): escultura atrás da lista "mais expandida, encostada na direita e passando um pouco da tela,
+   como se saísse de trás dela; opacidade pelo menos 50 % menor; sombra da direita para a esquerda". Imagem 86vh,
+   12vw fora da tela, opacidade .42; véu em degradê (escuro na borda direita → transparente) entre a imagem e o texto. */
+.datas__obj--escultura { z-index: 0; height: 86vh; right: -12vw; top: 4vh; margin: 0; opacity: .42; }
+.datas__sombra { position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 46vw; pointer-events: none;
+  background: linear-gradient(270deg, #0B0B0C 0%, rgba(11, 11, 12, .9) 22%, rgba(11, 11, 12, .55) 50%, rgba(11, 11, 12, 0) 100%); }
+@media (max-width: 1023px) { .datas__obj--escultura { right: -18vw; top: 2vh; height: 34vh; opacity: .3; } .datas__sombra { width: 70vw; } }
+/* 13h40: escultura e sombra agora são filhas da seção (antes caíam dentro do .container de 403 px e sumiam). */
+.datas__obj--escultura { top: 6vh; height: 86vh; }
+.datas__sombra { height: calc(6vh + 86vh + 8vh); bottom: auto; }
+/* 13h50: `.e-obj { height: auto }` (editorial-local.css, carregado depois) vencia a altura da escultura → 0×0 e o lazy nunca
+   carregava. Regra com 2 classes para ganhar, e a imagem deixa de ser lazy. */
+.datas .datas__obj--escultura { position: absolute; z-index: 0; height: 86vh; width: auto; max-width: none; right: -12vw; top: 6vh; margin: 0; opacity: .42; }
+@media (max-width: 1023px) { .datas .datas__obj--escultura { right: -18vw; top: 2vh; height: 34vh; opacity: .3; } }
+
+/* 14h10 (Camilo, voz): (1) o espinho da esquerda ocupa a coluna inteira, sem vazio à esquerda; (2) a escultura sai e entra a
+   teia neogótica (tinta preta → osso com alpha), ESTÁTICA (sem flutuar, sem parallax) na lateral direita da lista, com os
+   mesmos efeitos (opacidade baixa + véu da direita para a esquerda). */
+.datas.is-pin .datas__in { padding-left: 24px; }
+.datas__scene { justify-content: flex-start; }
+.datas__esp { height: 84vh; max-width: none; }
+.datas .datas__obj--escultura { height: 92vh; right: -6vw; top: 2vh; opacity: .5; }
+@media (max-width: 1023px) { .datas__scene { justify-content: center; } .datas .datas__obj--escultura { right: -16vw; top: 0; height: 36vh; opacity: .35; } }
+/* 14h20 (Camilo, referência "Beautiful Nightmare" + print): o objeto DOMINA a lateral direita, grande, saindo pela borda,
+   com a lista encostando nele. Teia a 120vh, 1/4 fora da tela, opacidade alta; véu só na borda, bem mais leve. */
+.datas .datas__obj--escultura { height: 120vh; right: -20vw; top: -6vh; opacity: .9; }
+.datas__sombra { width: 30vw; background: linear-gradient(270deg, rgba(11, 11, 12, .7) 0%, rgba(11, 11, 12, .25) 45%, rgba(11, 11, 12, 0) 100%); }
+@media (max-width: 1023px) { .datas .datas__obj--escultura { height: 52vh; right: -22vw; top: -2vh; opacity: .6; } .datas__sombra { width: 50vw; } }
+
+/* 14h40 (Camilo, voz): (1) o espinho fica CENTRADO entre a moldura esquerda e a coluna da lista (mesma folga dos dois
+   lados): a coluna 1 passa a ocupar da moldura até a lista e o espinho centraliza nela; (2) a teia sai de trás, vem para
+   a esquerda e encaixa na lista, ALINHADA com o espinho (mesma faixa vertical: os dois são filhos do bloco preso). */
+.datas.is-pin .datas__in { position: relative; grid-template-columns: minmax(0, 1fr) 50%; justify-content: stretch; }
+.datas.is-pin .datas__scene { justify-content: center; }
+.datas .datas__obj--escultura { position: absolute; z-index: 0; top: 0; right: -6vw; height: 100%; width: auto; max-width: none;
+  object-fit: contain; object-position: right center; opacity: .9; pointer-events: none; }
+.datas .datas__sombra { position: absolute; z-index: 1; top: 0; bottom: auto; right: 0; height: 100%; width: 26vw;
+  background: linear-gradient(270deg, rgba(11, 11, 12, .72) 0%, rgba(11, 11, 12, .28) 45%, rgba(11, 11, 12, 0) 100%); }
+@media (max-width: 1023px) {
+  .datas.is-pin .datas__in { grid-template-columns: 1fr; }
+  .datas .datas__obj--escultura { height: 46vh; top: auto; bottom: 0; right: -14vw; opacity: .5; }
+  .datas .datas__sombra { width: 46vw; }
+}
+/* 15h (Camilo): a teia cresce 40 % (100 % → 140 % da altura do bloco preso), centrada na faixa e com o mesmo pedaço
+   saindo pela direita. */
+.datas .datas__obj--escultura { height: 140%; top: 50%; translate: 0 -50%; right: -8vw; }
+@media (max-width: 1023px) { .datas .datas__obj--escultura { height: 64vh; top: auto; bottom: 0; translate: none; right: -16vw; } }
+/* 15h10 (Camilo): a teia anda mais para a esquerda e passa POR CIMA dos cards dos países (sobreposição assumida), com uma
+   sombra própria por baixo dela para o texto não brigar. O véu da direita sai (a sombra agora mora no elemento). */
+.datas .datas__obj--escultura { z-index: 3; right: calc(-8vw + 10px); }
+.datas .datas__obj--escultura + .datas__sombra, .datas .datas__sombra { z-index: 2; width: 34vw;
+  background: radial-gradient(70% 60% at 86% 50%, rgba(11, 11, 12, .85) 0%, rgba(11, 11, 12, .45) 55%, rgba(11, 11, 12, 0) 100%); }
+@media (max-width: 1023px) { .datas .datas__obj--escultura { right: calc(-16vw + 10px); } .datas .datas__sombra { width: 56vw; } }
+/* 04/11 15h50 (Camilo, voz): a teia anda 7 px mais para a esquerda (10 → 17), opacidade 35 % menor (.9 → .59) e fica em
+   PRIMEIRO PLANO o tempo todo — a seção sobe no empilhamento (acima do divisor, z 3) e para de recortar, então ela passa
+   um pouco para a página de baixo. A proporcao fica como estava (140 %), e ela ganha o flutuar sutil das outras seções
+   (GSAP em index.js; por isso o `transform: none !important` saiu daqui). */
+.datas { overflow: visible; z-index: 5; }
+.datas .datas__obj--escultura { right: calc(-8vw + 17px); opacity: .59; }
+@media (max-width: 1023px) {
+  .datas { overflow: hidden; }
+  .datas .datas__obj--escultura { right: calc(-16vw + 17px); opacity: .33; }
+}
+/* 05/11 (Camilo, voz): a teia anda mais 15 px para a esquerda e ganha sombra na PEÇA INTEIRA. A sombra é assada no
+   arquivo (teia-neogotica-sombra.webp: moldura de 80 px + alpha deslocado 26/30, blur 26, 78 %) em vez de `filter:
+   drop-shadow`, que derruba os fps na GPU integrada. O arquivo novo é 896×1468 (era 736×1308): a altura sobe de 140 %
+   para 157 % e o `right` recua a moldura, para a arte ficar do mesmo tamanho e só os 15 px pedidos saírem para a esquerda. */
+.datas .datas__obj--escultura { height: 157%; right: calc(-8vw - 33px); }
+@media (max-width: 1023px) {
+  .datas .datas__obj--escultura { height: 72vh; right: calc(-16vw + 3px); }
+}
+/* 05/11 (Camilo, escolha na pergunta): "a teia deve acompanhar o movimento do lado esquerdo" = ficar TRAVADA no meio da
+   tela como a espiral, em vez de rolar junto com a lista. Ela e o véu saíram do bloco preso e viram `position: fixed`
+   (centro em 50 % da tela, igual ao da espiral), com fade na entrada e na saída da Agenda. Altura em vh para dar o mesmo
+   tamanho de antes (157 % de 84vh = 132vh). Celular fica como estava (absoluta, rolando com a seção). */
+@media (min-width: 1024px) {
+  .datas .datas__obj--escultura { position: fixed; z-index: 3; top: 50%; margin-top: -66vh; translate: none;
+    height: 132vh; right: calc(-8vw - 33px); opacity: 0; transition: opacity .45s ease; }
+  .datas .datas__sombra { position: fixed; z-index: 2; top: 0; bottom: auto; height: 100vh; right: 0; width: 34vw;
+    opacity: 0; transition: opacity .45s ease; }
+  .datas.is-teia .datas__obj--escultura { opacity: .59; }
+  .datas.is-teia .datas__sombra { opacity: 1; }
+}
+/* 05/11 (Camilo): troca da peça — entra a RESERVA-11 (teia-neogotica.webp, sem a sombra assada) no lugar da versão com
+   sombra, ESTÁTICA na área designada e com menos opacidade (.59 → .40). O arquivo voltou a ser 736×1308, sem a moldura
+   de 80 px: a altura cai de 132vh para 118vh e o `right` perde o recuo da moldura, para a arte ficar no mesmo lugar. */
+@media (min-width: 1024px) {
+  .datas .datas__obj--escultura { height: 118vh; margin-top: -59vh; right: calc(-8vw + 32px); }
+  .datas.is-teia .datas__obj--escultura { opacity: .4; }
+}
+@media (max-width: 1023px) {
+  .datas .datas__obj--escultura { height: 64vh; right: calc(-16vw + 36px); opacity: .24; }
+}
+/* 05/11 (Camilo, print): "a CYBER-02 deve ficar estática na página o tempo todo nessa posição; não deve aparecer,
+   desaparecer nem surgir em outro lugar". Saem o `position: fixed`, o fade de entrada/saída e a classe `is-teia`:
+   ela volta a ser absoluta dentro do bloco preso da Agenda, sempre desenhada, sempre no mesmo lugar em relação à lista
+   (durante o pin o bloco fica parado na tela, então ela fica parada junto). Mesma arte, mesmo tamanho e mesma borda
+   direita de antes: 140 % de 84vh = 1062 px de altura, borda em x=1523 a 1440 de tela. */
+@media (min-width: 1024px) {
+  .datas .datas__obj--escultura { position: absolute; z-index: 3; top: 50%; margin-top: 0; translate: 0 -50%;
+    height: 140%; right: calc(-8vw + 32px); opacity: .4; transition: none; }
+  .datas .datas__sombra { position: absolute; z-index: 2; top: 0; bottom: auto; height: 100%; right: 0; width: 34vw;
+    opacity: 1; transition: none; }
+}
+
+/* ===== 06/11 (Camilo, voz · pedido 20261106-camilo-letter-site-1 E1): proporção do post de Bruxelas. Kicker → país gótico
+   (o título) → datas Bodoni brancas (2ª hierarquia, linha própria) → cidade · país → @estúdio. Grão clipado + bevel
+   copiados de .hero__t/.hero__tsh. ===== */
+.datas .datas__over { font-size: 20px; letter-spacing: .26em; }
+.datas .datas__txt { font-size: 22px; line-height: 1.5; }
+.datas .datas__note { font-size: 19px; }
+.datas .row, .datas .row:not(.row--br) { display: block; padding: 32px 0; }
+.datas .row__k { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 0; font-family: var(--cl-font-display); font-weight: 700; font-size: 15px; letter-spacing: .28em; line-height: 1.2; color: var(--cl-blood-text); }
+.datas .row__n { font-size: inherit; color: var(--cl-blood-text); }
+.datas .tag { height: 32px; font-size: 13px; padding: 0 12px; }
+.datas .row__p { position: relative; margin-top: 10px; font-size: clamp(72px, 9.1vw, 150px); line-height: 1; white-space: nowrap;
+  background: none; color: inherit; -webkit-background-clip: border-box; background-clip: border-box; }
+.datas .row__p > .row__pt { position: relative; z-index: 1; display: inline-block; transform: none;
+  background: url(/img/grao-cartao.webp) 0 0 / 256px 256px, linear-gradient(180deg, #E0261C 0%, #C21F1F 45%, #8E1A1A 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.datas .row__p > .row__psh { position: absolute; left: 0; top: 0; z-index: 0; transform: none; background: none; color: transparent;
+  text-shadow: -1px -1px 0 #FF6A5E, 2px 2px 0 #3A0A08, 0 10px 12px rgba(0, 0, 0, .55); }
+.datas .row__dt { margin-top: 14px; font-family: var(--cl-font-display); font-weight: 700; font-variation-settings: 'opsz' 60; font-size: clamp(44px, 4.4vw, 64px); line-height: 1.05; letter-spacing: .04em; text-transform: uppercase; color: #FFFFFF; white-space: nowrap; }
+.datas .row__m { margin-top: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.datas .row__city { display: block; font-family: var(--cl-font-display); font-weight: 700; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--cl-bone); }
+.datas .row__st { margin: 0; font-family: var(--cl-font-text); font-style: normal; font-size: 20px; color: rgba(246, 243, 236, .82); min-height: 32px; }
+.datas .row__st b { font-weight: 700; }
+.datas .row.is-done .row__dt, .datas .row.is-done .row__city, .datas .row.is-done .row__n, .datas .row.is-done .row__k { color: var(--cl-fg-60); }
+.datas .row.is-done .row__p { opacity: .5; }
+.datas .row--br .row__mid { margin-top: 14px; }
+@media (max-width: 1023px) {
+  .datas .datas__over { font-size: 15px; }
+  .datas .datas__txt { font-size: 18px; }
+  .datas .row, .datas .row:not(.row--br) { padding: 24px 0; }
+  .datas .row__k { font-size: 14px; }
+  .datas .row__p { font-size: clamp(56px, 17.5vw, 80px); white-space: normal; }
+  .datas .row__dt { font-size: 40px; white-space: normal; }
+  .datas .row__city { font-size: 17px; }
+  .datas .row__st { font-size: 17px; min-height: 44px; }
+}
+
+/* ===== 06/11 Rodada 2 (revisor final) ===== */
+/* Datas sempre branco cheio, também na linha encerrada (só o país apaga). Cidade · país em caixa alta. */
+.datas .row__dt, .datas .row.is-done .row__dt { color: #FFFFFF; opacity: 1; }
+.datas .row__city { text-transform: uppercase; }
+/* 1440: respiro à direita da coluna para o CTA flutuante (≈240 px, canto inferior direito) não morder o fim do país. */
+@media (min-width: 1024px) { .datas .datas__rolo { padding-right: 24px; } }
+@media (max-width: 1023px) {
+  /* Datas em 1 linha no celular: cai até 26 px só quando precisa ("A PARTIR DE 24 NOV" cabe em 342 px). */
+  .datas .row__dt { white-space: nowrap; font-size: clamp(26px, 7.4vw, 40px); }
+  /* Texto acima da teia (o objeto não muda): lista sobe no empilhamento. */
+  .datas .datas__r { position: relative; z-index: 4; }
+}
+/* 1440: "A PARTIR DE 24 NOV" estourava a coluna (718 > 624 px) com nowrap → 3.7vw (53 px a 1440, 604 px). */
+@media (min-width: 1024px) { .datas .row__dt { font-size: clamp(40px, 3.7vw, 56px); } }

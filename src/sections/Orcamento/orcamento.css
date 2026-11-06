@@ -1,0 +1,212 @@
+/* Orçamento (bloco CTA em void) · DESIGN §5.4 */
+.orc { padding: 80px 0; }
+.orc__card { position: relative; overflow: hidden; background: var(--cl-void); color: var(--cl-bone); border-radius: 12px; padding: 88px 48px; text-align: center; }
+.orc__arch { position: absolute; left: calc(50% - 210px); top: 50%; width: 420px; height: auto; margin-top: -362px; opacity: .135; pointer-events: none; }
+.orc__rule { position: absolute; inset: 16px; border-top: 2px solid rgba(246, 243, 236, .9); border-bottom: 2px solid rgba(246, 243, 236, .9); pointer-events: none; }
+.orc__rule::before, .orc__rule::after { content: ''; position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid rgba(246, 243, 236, .9); }
+.orc__rule::before { top: 3px; }
+.orc__rule::after { bottom: 3px; }
+.orc__x { position: absolute; top: 34px; width: 18px; height: 18px; color: var(--cl-bone); }
+.orc__x .orn { width: 18px; height: 18px; }
+.orc__x--l { left: 34px; } .orc__x--r { right: 34px; }
+.orc__in { position: relative; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.orc__kicker { justify-content: center; }
+.orc__h2 { font-size: 112px; margin-top: 28px; white-space: nowrap; }
+.orc__h2 > span { transform-origin: 50% 100%; }
+.orc__txt { margin-top: 32px; font-size: 20px; }
+.orc__sub { margin-top: 8px; font-size: 17px; color: rgba(246, 243, 236, .72); }
+.orc__fil { display: block; width: 280px; height: 20px; margin-top: 32px; color: var(--cl-bone); }
+.orc__fil svg { width: 100%; height: 100%; }
+.orc__cta { margin-top: 32px; width: 320px; border-color: var(--cl-paper-3); }
+.orc__cta .cl-button__icon { background: var(--cl-void); color: var(--cl-paper-3); }
+.orc__cta .cl-button__icon .orn { color: var(--cl-paper-3); }
+
+@media (max-width: 1023px) {
+  .orc { padding: 48px 0; }
+  .orc__card { padding: 64px 24px 56px; }
+  .orc__rule { inset: 10px; }
+  .orc__x { top: 24px; width: 14px; height: 14px; } .orc__x .orn { width: 14px; height: 14px; }
+  .orc__x--l { left: 24px; } .orc__x--r { right: 24px; }
+  .orc__h2 { font-size: 56px; margin-top: 20px; }
+  .orc__txt { font-size: 18px; margin-top: 24px; }
+  .orc__sub { font-size: 16px; }
+  .orc__fil { width: 240px; }
+  .orc__cta { width: 100%; }
+}
+
+/* Selo A CONFIRMAR: mesmo selo do [A CARREGAR] (tracejado, raio 12), invertido sobre o void */
+.orc .ph { display: inline-flex; align-items: center; vertical-align: middle; height: 24px; padding: 0 10px; margin-left: 2px; border: 1.5px dashed var(--cl-bone); border-radius: 12px; font-family: var(--cl-font-display); font-style: normal; font-weight: 700; font-size: 11px; letter-spacing: .14em; color: var(--cl-bone); background: var(--cl-void); }
+
+/* Repaginação 03/11 (fatia A): 4 passos I–IV em coluna, âncoras da estrela-guia */
+.orc__card { background: var(--cl-bg-2); outline: 1px solid var(--cl-chrome-mid); }
+.orc__passos { list-style: none; margin: 32px 0 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 16px; text-align: left; }
+.orc__passo { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 20px; align-items: start; padding: 22px 24px; border: 1px solid var(--cl-line); border-radius: 12px; background: var(--cl-bg); transition: box-shadow .3s ease, border-color .3s ease; }
+.orc__passo.is-ativo { border-color: var(--cl-blood); box-shadow: 0 0 0 1px var(--cl-blood), 0 0 24px var(--cl-blood-glow); }
+.orc__num { font-family: var(--cl-font-display); font-weight: 700; font-size: 44px; line-height: 1; text-align: center; }
+.orc__pt { font-size: 14px; letter-spacing: .22em; margin: 4px 0 8px; }
+.orc__ptxt { font-size: 18px; line-height: 1.45; color: var(--cl-fg); }
+.orc__passo .ex-seal { vertical-align: middle; }
+/* Marcador estático (celular / movimento reduzido): losango vermelho ao lado do passo ativo */
+.orc__passo::before { content: ''; position: absolute; left: -7px; top: 30px; width: 12px; height: 12px; background: var(--cl-blood); transform: rotate(45deg) scale(0); transition: transform .25s ease; }
+.orc__passo.is-ativo::before { transform: rotate(45deg) scale(1); }
+html.guia-on .orc__passo::before { display: none; }
+@media (max-width: 1023px) {
+  .orc__passo { grid-template-columns: 44px 1fr; gap: 12px; padding: 18px 16px; }
+  .orc__num { font-size: 30px; }
+  .orc__ptxt { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .orc__passo, .orc__passo::before { transition: none; } }
+
+/* Estrela-guia (src/lib/guia.js) */
+.guia { position: fixed; left: 0; top: 0; z-index: 30; width: 96px; height: 96px; margin: -48px 0 0 -48px; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.guia svg { width: 100%; height: 100%; }
+
+/* ===== Repaginação v2 · fatia E: passos em escada diagonal + raio chrome sangrando à direita ===== */
+.orc { position: relative; overflow: hidden; padding: 120px 0; background: #0B0B0C; }
+.orc > .container { position: relative; }
+.orc__raio { z-index: 1; right: calc(-1 * max(24px, (100vw - 1200px) / 2) - 6vh); top: 50%; height: 70vh; width: auto; margin-top: -35vh; }
+.orc__card { position: relative; z-index: 2; background: transparent; outline: 0; border-radius: 0; padding: 0; text-align: left; overflow: visible; }
+.orc__card .orc__arch, .orc__card .orc__rule, .orc__card .orc__x { display: none; }
+.orc__in { max-width: none; margin: 0; align-items: flex-start; }
+.orc__kicker { justify-content: flex-start; }
+.orc__h2 { white-space: nowrap; margin-top: 12px; font-size: clamp(72px, 12vw, 200px); }
+.orc__passos { width: 68%; margin-top: 56px; gap: 0; }
+.orc__passo { display: block; width: 76%; padding: 40px 32px 32px 40px; border: 1px solid var(--cl-line); border-radius: 0; background: #141315; overflow: hidden; }
+.orc__passo + .orc__passo { margin-top: -24px; }
+.orc__passo:nth-child(2) { margin-left: 6%; } .orc__passo:nth-child(3) { margin-left: 12%; } .orc__passo:nth-child(4) { margin-left: 18%; }
+.orc__passo:nth-child(odd) { background: #0F0E10; }
+.orc__passo:nth-child(1) { z-index: 1; } .orc__passo:nth-child(2) { z-index: 2; } .orc__passo:nth-child(3) { z-index: 3; } .orc__passo:nth-child(4) { z-index: 4; }
+.orc__num { position: absolute; z-index: 0; right: 16px; top: 50%; transform: translateY(-50%); font-size: 120px; line-height: 1; text-align: right; opacity: .55; }
+.orc__passo > div { position: relative; z-index: 1; max-width: 46ch; }
+.orc__pt { font-size: 15px; color: var(--cl-blood-text); }
+.orc__ptxt { font-size: 19px; }
+.orc__fil { margin-left: 18%; }
+.orc__cta { margin-left: 18%; width: auto; min-width: 320px; }
+@media (max-width: 1023px) {
+  .orc { padding: 72px 0; }
+  .orc__h2 { font-size: clamp(56px, 17vw, 96px); white-space: normal; }
+  .orc__raio { height: 44vh; margin-top: -22vh; right: -18vw; opacity: .6; }
+  .orc__passos { width: 100%; margin-top: 32px; gap: 12px; }
+  .orc__passo, .orc__passo:nth-child(n) { width: 100%; margin-left: 0; padding: 28px 20px 24px; }
+  .orc__passo + .orc__passo { margin-top: 0; }
+  .orc__num { font-size: 80px; right: 10px; }
+  .orc__fil, .orc__cta { margin-left: 0; }
+  .orc__cta { width: 100%; min-width: 0; }
+}
+
+/* Fatia H: lâmina chrome girando (vídeo alpha, 60vh) sangrando pela direita; a garra foi para Sessões. */
+.orc__garra { z-index: 1; right: calc(-1 * max(24px, (100vw - 1200px) / 2) - 14vw); top: 50%; width: 60vw; height: auto; margin-top: calc(-30vw * 1005 / 1800); }
+@media (max-width: 1023px) { .orc__garra { width: 100vw; right: -42vw; margin-top: calc(-50vw * 1005 / 1800); opacity: .6; } }
+
+/* ===== Fatia J (03/11): cards em caixa-alta, hover que sobrepõe e deixa nítido; CTA neon maior ===== */
+.orc__pt { font-family: var(--cl-font-display); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.orc__num { font-family: var(--cl-font-display); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.orc__passo, .orc__passo:nth-child(odd) { background: #0B0B0C; border: 1px solid rgba(224, 38, 28, .45); color: var(--cl-bone);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, border-color .3s ease, opacity .3s ease; }
+.orc__passo .orc__ptxt { color: var(--cl-bone); }
+.orc__passo:hover, .orc__passo:focus-within { z-index: 10 !important; transform: translateY(-6px) scale(1.02); border-color: #E0261C; opacity: 1;
+  box-shadow: 0 0 0 1px #E0261C, 0 0 32px rgba(224, 38, 28, .55), 0 24px 60px rgba(0, 0, 0, .6); }
+.orc__passo:hover .orc__num, .orc__passo:focus-within .orc__num { opacity: .2; }
+/* vizinhos recuam enquanto um está em hover (sem :has, nada recua: todos ficam nítidos) */
+@supports selector(:has(*)) {
+  .orc__passos:has(.orc__passo:hover) .orc__passo:not(:hover), .orc__passos:has(.orc__passo:focus-within) .orc__passo:not(:focus-within) { opacity: .55; }
+}
+@keyframes orc-pulso { 0%, 100% { box-shadow: 0 0 0 1px #E0261C, 0 0 16px rgba(224, 38, 28, .35); } 50% { box-shadow: 0 0 0 1px #E0261C, 0 0 36px rgba(224, 38, 28, .65); } }
+.orc__passo.is-ativo { border-color: #E0261C; animation: orc-pulso 2.4s ease-in-out infinite; }
+.orc__passo.is-ativo:hover, .orc__passo.is-ativo:focus-within { animation: none; }
+.orc__cta, .orc__cta.cl-button { border: 0; }
+.orc__cta .cl-button__icon { background: #0B0B0C; color: var(--cl-blood); }
+@media (max-width: 1023px) {
+  .orc__passo:hover, .orc__passo:focus-within { transform: none; }
+  .orc__passos:has(.orc__passo:hover) .orc__passo, .orc__passos:has(.orc__passo:focus-within) .orc__passo { opacity: 1 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orc__passo { transition: none; }
+  .orc__passo.is-ativo { animation: none; }
+  .orc__passo:hover, .orc__passo:focus-within { transform: none; }
+}
+
+
+/* ===== 04/11 (Camilo): PILHA. Os 4 cards chegam um a um e se sobrepõem conforme o scroll (sticky com degrau de 28 px por
+   card; o anterior recua via GSAP). Texto mais claro: quem age (kicker vermelho) + título + um parágrafo, e índice 01/04.
+   Largura única (sem escada), sem hover que recua os vizinhos. ===== */
+.orc__passos { width: 62%; margin-top: 56px; gap: 0; perspective: 1200px; }
+.orc__passo, .orc__passo:nth-child(n) { position: sticky; top: calc(96px + var(--i, 0) * 28px); width: 100%; margin-left: 0; margin-top: 0;
+  padding: 36px 40px 32px; background: #0B0B0C; border: 1px solid rgba(224, 38, 28, .5); box-shadow: 0 30px 80px rgba(0, 0, 0, .65);
+  will-change: transform, opacity; }
+.orc__passo + .orc__passo { margin-top: 34vh; }
+.orc__passo:last-child { margin-bottom: 24vh; }
+.orc__passo:nth-child(1) { z-index: 1; } .orc__passo:nth-child(2) { z-index: 2; } .orc__passo:nth-child(3) { z-index: 3; } .orc__passo:nth-child(4) { z-index: 4; }
+.orc__passo > div { max-width: 52ch; }
+.orc__quem { font-family: var(--cl-font-display); font-weight: 700; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--cl-blood-text); margin: 0 0 10px; }
+.orc__pt { font-size: 26px; letter-spacing: .08em; margin: 0 0 14px; color: var(--cl-bone); }
+.orc__ptxt { font-size: 19px; line-height: 1.5; }
+.orc__idx { position: absolute; right: 20px; bottom: 14px; font-size: 11px; letter-spacing: .2em; color: var(--cl-fg-60); }
+.orc__num { right: 24px; top: 18px; transform: none; font-size: 96px; opacity: .22; }
+.orc__passo:hover, .orc__passo:focus-within { transform: none; z-index: auto; box-shadow: 0 30px 80px rgba(0, 0, 0, .65); border-color: #E0261C; }
+.orc__passo:hover .orc__num, .orc__passo:focus-within .orc__num { opacity: .22; }
+@supports selector(:has(*)) {
+  .orc__passos:has(.orc__passo:hover) .orc__passo:not(:hover), .orc__passos:has(.orc__passo:focus-within) .orc__passo:not(:focus-within) { opacity: inherit; }
+}
+.orc__passo.is-ativo { animation: none; border-color: #E0261C; box-shadow: 0 0 0 1px #E0261C, 0 0 28px rgba(224, 38, 28, .45), 0 30px 80px rgba(0, 0, 0, .65); }
+.orc__fil, .orc__cta { margin-left: 0; }
+@media (max-width: 1023px) {
+  .orc__passos { width: 100%; margin-top: 32px; }
+  .orc__passo, .orc__passo:nth-child(n) { top: calc(76px + var(--i, 0) * 16px); padding: 26px 20px 30px; }
+  .orc__passo + .orc__passo { margin-top: 22vh; }
+  .orc__passo:last-child { margin-bottom: 12vh; }
+  .orc__pt { font-size: 20px; }
+  .orc__ptxt { font-size: 16px; }
+  .orc__num { font-size: 64px; right: 14px; top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orc__passo, .orc__passo:nth-child(n) { position: relative; top: auto; }
+  .orc__passo + .orc__passo { margin-top: 16px; }
+  .orc__passo:last-child { margin-bottom: 0; }
+}
+
+
+/* ===== 04/11 01h30 (Camilo, voz): Orçamento PRESO (desktop, classe .is-pin posta pelo JS). Cabe numa tela (100svh − nav):
+   kicker + título 9vw + janela dos cards (42vh) + filete + CTA. Cards absolutos dentro da janela (overflow hidden), com o
+   degrau de 28 px; o JS traz cada um de baixo. Garra continua parada à direita. ===== */
+.orc.is-pin { min-height: calc(100svh - 72px); padding: 40px 0 24px; display: flex; flex-direction: column; justify-content: center; }
+.orc.is-pin > .container { align-self: stretch; margin-left: auto; margin-right: auto; }
+.orc.is-pin .orc__h2 { font-size: clamp(64px, 9vw, 160px); margin-top: 8px; }
+.orc.is-pin .orc__passos { position: relative; width: 62%; height: clamp(300px, 42vh, 520px); margin-top: 24px; overflow: hidden; perspective: 1200px; }
+.orc.is-pin .orc__passo, .orc.is-pin .orc__passo:nth-child(n) { position: absolute; left: 0; right: 0; top: calc(var(--i, 0) * 28px); margin: 0; will-change: transform, opacity; }
+.orc.is-pin .orc__fil { margin-top: 20px; }
+.orc.is-pin .orc__cta { margin-top: 14px; }
+@media (max-height: 760px) { .orc.is-pin .orc__h2 { font-size: clamp(56px, 7.5vw, 120px); } .orc.is-pin .orc__passos { height: clamp(260px, 38vh, 420px); } }
+/* véu de recuo dos cards presos: ::after com --dim (0 → .62) animado pelo GSAP; cards ficam opacos (sem texto vazando) */
+.orc.is-pin .orc__passo { --dim: 0; opacity: 1 !important; }
+.orc.is-pin .orc__passo::after { content: ''; position: absolute; inset: 0; z-index: 3; background: rgba(11, 11, 12, var(--dim)); pointer-events: none; }
+
+/* 04/11 03h: o O gótico do título subia por cima do kicker "PRÓXIMO PASSO" → mais respiro e kicker acima */
+.orc.is-pin .orc__kicker { position: relative; z-index: 2; margin-bottom: 4px; }
+.orc.is-pin .orc__h2 { margin-top: 40px; line-height: .9; }
+
+/* 04/11 04h: topo do Orçamento nasce do tom flat do divisor (#09090A) e revela a textura chumbo aos poucos */
+.orc::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 32vh; z-index: 0; pointer-events: none; background: linear-gradient(180deg, #09090A 0%, rgba(9, 9, 10, .85) 40%, rgba(9, 9, 10, 0) 100%); }
+
+/* ===== 04/11 11h (Camilo, voz): "no Orçamento ajusta as proporções: a garra da direita e os títulos devem ocupar a tela
+   inteira, como o Quem sou". Desktop preso (.is-pin): título no mesmo porte do Quem sou (11vw), garra maior e mais para
+   dentro da tela (70vw, só 6vw escondido), janela dos cards mais alta e mais larga, menos ar no topo; o bloco passa a
+   preencher 100svh − nav em vez de sobrar vazio embaixo. ===== */
+.orc.is-pin { padding: 36px 0 24px; }
+.orc.is-pin .orc__kicker { margin-bottom: 0; }
+.orc.is-pin .orc__h2 { font-size: clamp(80px, 10.8vw, 200px); margin-top: 26px; line-height: .96; }
+.orc.is-pin .orc__passos { width: 64%; height: clamp(320px, 48vh, 600px); margin-top: 28px; }
+.orc.is-pin .orc__passo { padding: 36px 44px 32px; }
+.orc.is-pin .orc__passo h3 { font-size: 32px; }
+.orc.is-pin .orc__passo p { font-size: 18px; line-height: 1.5; }
+.orc.is-pin .orc__garra { width: 72vw; max-width: 1180px; right: calc(-1 * max(24px, (100vw - 1200px) / 2) - 6vw); top: 54%;
+  margin-top: calc(-36vw * 1005 / 1800); }
+.orc.is-pin .orc__fil { margin-top: 24px; }
+.orc.is-pin .orc__cta { margin-top: 16px; }
+@media (max-height: 820px) {
+  .orc.is-pin .orc__h2 { font-size: clamp(64px, 9.5vw, 160px); }
+  .orc.is-pin .orc__passos { height: clamp(280px, 42vh, 480px); }
+  .orc.is-pin .orc__passo { padding: 28px 36px 26px; }
+  .orc.is-pin .orc__passo h3 { font-size: 28px; }
+  .orc.is-pin .orc__passo p { font-size: 17px; }
+}

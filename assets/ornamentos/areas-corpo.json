@@ -1,0 +1,28 @@
+{
+  "_nota": "Áreas do mapa do corpo (tela 11). Rótulos PT/EN são texto novo (melhoria). 'respondi' = opção equivalente da tela 5 (Respondi). 'lados' = false para área única no meio do corpo. Estimativa de sessões NÃO está aqui: vai em site/assets/estimativa.js, valores A CONFIRMAR pelo Camilo.",
+  "lados": { "d": { "pt": "direito", "en": "right" }, "e": { "pt": "esquerdo", "en": "left" }, "ambos": { "pt": "os dois lados", "en": "both sides" } },
+  "areas": [
+    { "id": "pescoco",            "vista": "frente", "lados": false, "pt": "Pescoço",                                  "en": "Neck",                       "respondi": "NECK" },
+    { "id": "nuca",               "vista": "costas", "lados": false, "pt": "Nuca",                                     "en": "Back of the neck",           "respondi": "NECK" },
+    { "id": "peito",              "vista": "frente", "lados": true,  "pt": "Peito",                                    "en": "Chest",                      "respondi": "OTHER" },
+    { "id": "barriga",            "vista": "frente", "lados": true,  "pt": "Barriga",                                  "en": "Stomach",                    "respondi": "OTHER" },
+    { "id": "costas-superiores",  "vista": "costas", "lados": true,  "pt": "Costas superiores",                        "en": "Upper back",                 "respondi": "BACK" },
+    { "id": "lombar",             "vista": "costas", "lados": true,  "pt": "Lombar",                                   "en": "Lower back",                 "respondi": "BACK" },
+    { "id": "braco-externo",      "vista": "frente", "lados": true,  "pt": "Parte externa do braço superior",          "en": "Outer upper arm",            "respondi": "OUTER_UPPER_ARM" },
+    { "id": "braco-interno",      "vista": "frente", "lados": true,  "pt": "Parte interna do braço superior (bíceps)", "en": "Inner upper arm (bicep)",    "respondi": "INNER_UPPER_ARM" },
+    { "id": "braco-tras",         "vista": "costas", "lados": true,  "pt": "Parte de trás do braço superior",          "en": "Back of the upper arm",      "respondi": "OTHER" },
+    { "id": "antebraco-interno",  "vista": "frente", "lados": true,  "pt": "Antebraço, parte interna",                 "en": "Inner forearm",              "respondi": "OTHER" },
+    { "id": "antebraco-externo",  "vista": "costas", "lados": true,  "pt": "Antebraço, parte externa",                 "en": "Outer forearm",              "respondi": "OTHER" },
+    { "id": "mao",                "vista": "ambas",  "lados": true,  "pt": "Mão",                                      "en": "Hand",                       "respondi": "OTHER" },
+    { "id": "coxa",               "vista": "frente", "lados": true,  "pt": "Coxa, frente",                             "en": "Front of the thigh",         "respondi": "OTHER" },
+    { "id": "coxa-tras",          "vista": "costas", "lados": true,  "pt": "Coxa, parte de trás",                      "en": "Back of the thigh",          "respondi": "OTHER" },
+    { "id": "canela",             "vista": "frente", "lados": true,  "pt": "Canela",                                   "en": "Shin",                       "respondi": "SHIN" },
+    { "id": "panturrilha",        "vista": "costas", "lados": true,  "pt": "Panturrilha",                              "en": "Calf",                       "respondi": "CALF" },
+    { "id": "pe",                 "vista": "ambas",  "lados": true,  "pt": "Pé",                                       "en": "Foot",                       "respondi": "OTHER" }
+  ],
+  "tamanhos": [
+    { "id": "P", "pt": "Pequena", "en": "Small",  "dica_pt": "Cabe na palma da mão",   "dica_en": "Fits in the palm of a hand", "_status": "A CONFIRMAR pelo Camilo" },
+    { "id": "M", "pt": "Média",   "en": "Medium", "dica_pt": "Cobre parte da área",    "dica_en": "Covers part of the area",    "_status": "A CONFIRMAR pelo Camilo" },
+    { "id": "G", "pt": "Grande",  "en": "Large",  "dica_pt": "Cobre a área inteira",   "dica_en": "Covers the whole area",      "_status": "A CONFIRMAR pelo Camilo" }
+  ]
+}

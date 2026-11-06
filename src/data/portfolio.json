@@ -1,0 +1,176 @@
+{
+  "_leia": {
+    "sessoes": "null = [A CARREGAR]; faixas 1 | 2-3 | 4-5 | 6+ so com dado do Camilo",
+    "corpo": [
+      "pescoco",
+      "ombro",
+      "braco",
+      "costas",
+      "tronco",
+      "perna"
+    ],
+    "estilo": [
+      "dark-letter",
+      "dark-ornamental"
+    ],
+    "confirmar": "corpo/estilo inferidos da foto pelo dev-designer; Camilo confirma"
+  },
+  "pecas": [
+    {
+      "id": "p01",
+      "src": "/img/portfolio/p01.webp",
+      "src600": "/img/portfolio/p01-600.webp",
+      "alt_pt": "Lettering gótico nos dois braços",
+      "alt_en": "Gothic lettering on both arms",
+      "sessoes": null,
+      "corpo": "braco",
+      "estilo": "dark-letter",
+      "confirmar": true,
+      "origem": "Workshop Tattoo/Criativos Out-2026/_insumos/hi/Tattoo 1.PNG"
+    },
+    {
+      "id": "p02",
+      "src": "/img/portfolio/p02.webp",
+      "src600": "/img/portfolio/p02-600.webp",
+      "alt_pt": "Lettering gótico com ornamento no ombro e no pescoço",
+      "alt_en": "Gothic lettering with ornament on shoulder and neck",
+      "sessoes": null,
+      "corpo": "ombro",
+      "estilo": "dark-letter",
+      "confirmar": true,
+      "origem": "Workshop Tattoo/Criativos Out-2026/_insumos/hi/Tattoo 3.PNG"
+    },
+    {
+      "id": "p03",
+      "src": "/img/portfolio/p03.webp",
+      "src600": "/img/portfolio/p03-600.webp",
+      "alt_pt": "Lettering gótico na lateral do tronco",
+      "alt_en": "Gothic lettering on the side of the torso",
+      "sessoes": null,
+      "corpo": "tronco",
+      "estilo": "dark-letter",
+      "confirmar": true,
+      "origem": "Workshop Tattoo/Criativos Out-2026/_insumos/hi/Tattoo 4.PNG"
+    },
+    {
+      "id": "p04",
+      "src": "/img/portfolio/p04.webp",
+      "src600": "/img/portfolio/p04-600.webp",
+      "alt_pt": "Lettering gótico nas costas e na nuca",
+      "alt_en": "Gothic lettering on the back and nape",
+      "sessoes": null,
+      "corpo": "costas",
+      "estilo": "dark-letter",
+      "confirmar": true,
+      "origem": "Workshop Tattoo/Criativos Out-2026/_insumos/hi/c10.jpg"
+    },
+    {
+      "id": "p05",
+      "src": "/img/portfolio/p05.webp",
+      "src600": "/img/portfolio/p05-600.webp",
+      "alt_pt": "Lettering gótico na parte alta das costas",
+      "alt_en": "Gothic lettering on the upper back",
+      "sessoes": null,
+      "corpo": "costas",
+      "estilo": "dark-letter",
+      "confirmar": true,
+      "origem": "Workshop Tattoo/Criativos Out-2026/_insumos/hi/c11.jpg"
+    },
+    {
+      "id": "p06",
+      "src": "/img/portfolio/p06.webp",
+      "src600": "/img/portfolio/p06-600.webp",
+      "alt_pt": "Dark Ornamental no pescoço e no colo",
+      "alt_en": "Dark Ornamental on the neck and chest",
+      "sessoes": null,
+      "corpo": "pescoco",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/MAESTRO/insumos/fotos-europa-jpg/10.jpg"
+    },
+    {
+      "id": "p07",
+      "src": "/img/portfolio/p07.webp",
+      "src600": "/img/portfolio/p07-600.webp",
+      "alt_pt": "Dark Ornamental no braço",
+      "alt_en": "Dark Ornamental on the arm",
+      "sessoes": null,
+      "corpo": "braco",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/MAESTRO/insumos/fotos-europa-jpg/F082E167-54DC-4EE0-AE5C-D9A5D262B3F8.jpg"
+    },
+    {
+      "id": "p08",
+      "src": "/img/portfolio/p08.webp",
+      "src600": "/img/portfolio/p08-600.webp",
+      "alt_pt": "Dark Ornamental no pescoço",
+      "alt_en": "Dark Ornamental on the neck",
+      "sessoes": null,
+      "corpo": "pescoco",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/MAESTRO/insumos/fotos-europa-jpg/IMG_2466.jpg"
+    },
+    {
+      "id": "p09",
+      "src": "/img/portfolio/p09.webp",
+      "src600": "/img/portfolio/p09-600.webp",
+      "alt_pt": "Dark Ornamental no pescoço e no peito",
+      "alt_en": "Dark Ornamental on the neck and chest",
+      "sessoes": null,
+      "corpo": "pescoco",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/MAESTRO/insumos/fotos-europa-jpg/IMG_2583.jpg"
+    },
+    {
+      "id": "p10",
+      "src": "/img/portfolio/p10.webp",
+      "src600": "/img/portfolio/p10-600.webp",
+      "alt_pt": "Dark Ornamental nas costas e no ombro",
+      "alt_en": "Dark Ornamental on the back and shoulder",
+      "sessoes": null,
+      "corpo": "costas",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/MAESTRO/insumos/fotos-europa-jpg/IMG_2704.jpg"
+    },
+    {
+      "id": "p11",
+      "src": "/img/portfolio/p11.webp",
+      "src600": "/img/portfolio/p11-600.webp",
+      "alt_pt": "Dark Ornamental no pescoço e no peito",
+      "alt_en": "Dark Ornamental on the neck and chest",
+      "sessoes": null,
+      "corpo": "pescoco",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/MAESTRO/insumos/fotos-europa-jpg/IMG_2812.jpg"
+    },
+    {
+      "id": "p12",
+      "src": "/img/portfolio/p12.webp",
+      "src600": "/img/portfolio/p12-600.webp",
+      "alt_pt": "Dark Ornamental no tronco",
+      "alt_en": "Dark Ornamental on the torso",
+      "sessoes": null,
+      "corpo": "tronco",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/MAESTRO/insumos/fotos-europa-jpg/IMG_8798.jpg"
+    },
+    {
+      "id": "p13",
+      "src": "/img/portfolio/p13.webp",
+      "src600": "/img/portfolio/p13-600.webp",
+      "alt_pt": "Dark Ornamental no peito e no ombro",
+      "alt_en": "Dark Ornamental on the chest and shoulder",
+      "sessoes": null,
+      "corpo": "tronco",
+      "estilo": "dark-ornamental",
+      "confirmar": true,
+      "origem": "Camilo Letter - Pessoal/MAESTRO/insumos/fotos-europa-jpg/IMG_8799.jpg"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+/* Hero v2 · REPAGINACAO-v2 §3 (desktop 1440 × 900, celular 390). Fundo = chumbo do body (textura assada). */
+.hero { position: relative; height: calc(100svh - 72px); min-height: 700px; overflow: hidden; isolation: isolate; }
+
+.hero__espiral { position: absolute; z-index: 0; left: 0; top: 5vh; height: 90vh; width: auto; translate: -18% 0; pointer-events: none; }
+.hero__lamina { position: absolute; z-index: 2; right: 0; top: 14vh; height: 50vh; width: auto; translate: 12% 0; pointer-events: none; }
+
+/* Título: Maguntia, 1 linha, largura total (ajuste fino em JS), vermelho degradê + bevel (camada de sombra separada,
+   porque text-shadow pinta por cima do background-clip:text). */
+.hero__h1 { position: absolute; z-index: 1; left: 0; right: 0; top: 11vh; margin: 0; text-align: center; white-space: nowrap; font-size: clamp(96px, 19vw, 300px); line-height: .92; letter-spacing: -.02em; font-weight: 400; }
+.hero__t, .hero__tsh { display: block; }
+.hero__t { position: relative; background: linear-gradient(180deg, #E0261C 0%, #C21F1F 45%, #8E1A1A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero__tsh { position: absolute; inset: 0; color: transparent; text-shadow: -1px -1px 0 #FF6A5E, 2px 2px 0 #3A0A08, 0 18px 40px rgba(0, 0, 0, .55); }
+.hero__ln { display: inline-block; }
+.hero__t .hero__ln { background: inherit; -webkit-background-clip: text; background-clip: text; }
+
+.hero__foto { position: absolute; z-index: 4; left: 50%; bottom: 0; height: 78vh; width: auto; translate: -50% 0; pointer-events: none; }
+/* Anel neon em vídeo (fatia G): 64vw, centrado no peito da foto, na frente dela. */
+.hero__anel { position: absolute; z-index: 5; left: 50%; top: 62%; width: 64vw; height: auto; aspect-ratio: 1080 / 608; object-fit: contain; translate: -50% -50%; pointer-events: none; background: transparent; }
+
+.hero__cols { position: absolute; z-index: 6; inset: auto 0 7vh 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 3vw; pointer-events: none; }
+.hero__left, .hero__right { width: 22%; min-width: 300px; pointer-events: auto; }
+.hero__right { min-width: 340px; }
+.hero__txt { margin-top: 18px; font-size: 17px; line-height: 1.5; color: var(--cl-fg); }
+.hero__kicker { display: flex; align-items: center; gap: 10px; font-family: var(--cl-font-display); font-weight: 700; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--cl-blood-text); }
+.hero__plus { font-size: 16px; line-height: 1; }
+.hero__d { margin-top: 10px; font-family: var(--cl-font-display); font-weight: 700; font-size: 24px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
+.hero__c { margin-top: 4px; font-size: 16px; color: var(--cl-fg-60); }
+.hero__cta { width: 100%; margin-top: 22px; }
+.hero__all { margin-top: 6px; }
+
+@media (max-width: 1023px) {
+  .hero { height: auto; min-height: 0; padding: 0 0 48px; }
+  .hero__espiral { display: none; }
+  .hero__h1 { position: relative; top: auto; margin-top: 28px; font-size: 26vw; line-height: .86; white-space: normal; }
+  .hero__ln { display: block; }
+  .hero__lamina { top: 22vh; height: 36vh; }
+  .hero__foto { position: relative; display: block; left: 50%; bottom: auto; height: 62vh; margin-top: -15vh; }
+  .hero__anel { top: calc(28px + 52vw + 9vh); width: 100vw; } /* peito da foto (~55% da área título+foto) */
+  .hero__cols { position: relative; inset: auto; display: block; padding: 28px 24px 0; }
+  .hero__left, .hero__right { width: auto; min-width: 0; }
+  .hero__cta { padding-left: 18px; gap: 10px; }
+  .hero__cta .cl-button__text { letter-spacing: .16em; }
+  .hero__right { margin-top: 32px; }
+  .verbete { max-width: none; }
+}
+
+/* ===== Fatia I (03/11): hero clean, sem foto. Pilha: título 19vw > anel 72vw (protagonista) > colunas ABAIXO do anel.
+   Fecha em 100svh − nav com o CTA visível: a largura do anel cede quando a tela é baixa (1366×768). ===== */
+.hero { --hh: calc(100svh - 72px); height: var(--hh); min-height: 620px; display: flex; flex-direction: column; align-items: center; }
+.hero__espiral img, .hero__lamina img { display: block; height: 100%; width: auto; will-change: transform; }
+.hero__espiral { height: 90vh; }
+.hero__lamina { height: 50vh; }
+.hero__h1 { position: relative; top: auto; flex: none; width: 100%; margin-top: 3vh; }
+/* caixa do vídeo 1080×608 tem ~20% de folga transparente em cima/baixo: margens negativas recolhem a folga */
+.hero__anel { position: relative; z-index: 3; left: auto; top: auto; translate: none; flex: none;
+  width: min(72vw, calc((var(--hh) - 17.5vw - 250px) * 1.78 / .62));
+  margin: calc(min(72vw, calc((var(--hh) - 17.5vw - 250px) * 1.78 / .62)) * -.12) 0 calc(min(72vw, calc((var(--hh) - 17.5vw - 250px) * 1.78 / .62)) * -.10); }
+.hero__cols { position: relative; inset: auto; width: 100%; margin-top: auto; padding: 0 3vw 3.5vh; align-items: flex-end; }
+.hero__d { letter-spacing: .12em; }
+@media (max-width: 1023px) {
+  .hero { height: auto; min-height: 0; display: block; padding-bottom: 48px; }
+  .hero__h1 { margin-top: 28px; }
+  .hero__lamina { top: 30vw; height: 30vh; }
+  .hero__anel { display: block; width: 100vw; margin: -10vw 0 -8vw; }
+  .hero__cols { padding: 24px 24px 0; }
+}
+
+/* ===== Fatia L (03/11): hero limpo. Espiral saiu (virou objeto fixo, src/lib/espiral.js).
+   Pilha centralizada: título 1 linha 19vw > anel 88vw (máx. 1300, cede em tela baixa p/ CTA caber) > 1 linha + próxima parada + CTA. ===== */
+.hero { --tit: 17.5vw; --info: 170px;
+  --aw: min(88vw, 1300px, calc((var(--hh) - var(--tit) - 3vh - var(--info)) * 1.78 / .62)); }
+.hero__anel { z-index: 2; width: var(--aw); margin: calc(var(--aw) * -.12) 0 calc(var(--aw) * -.11); }
+.hero__lamina { z-index: 1; top: calc(3vh + var(--tit) + 4vh); height: 30vh; translate: 38% 0; opacity: .7; }
+.hero__h1 { z-index: 3; }
+.hero__info { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: auto; padding: 0 24px 3vh; }
+.hero__sub { font-family: var(--cl-font-display); font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--cl-fg); }
+.hero__kicker { justify-content: center; margin-top: 10px; }
+.hero__dc { margin-top: 4px; }
+.hero__dc .hero__d { margin: 0; font-size: 20px; }
+.hero__dc .hero__c { margin: 0; font-size: 16px; }
+.hero__sep { color: var(--cl-blood); margin: 0 6px; }
+.hero__cta { width: auto; min-height: 64px; margin-top: 12px; padding-left: 32px; }
+.hero__cta::after { background: var(--cl-blood); }
+.hero__cta { color: #0B0B0C; }
+.hero__cta .cl-button__icon { background: #0B0B0C; color: var(--cl-blood); }
+.hero__all { margin-top: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  .hero__cta:hover::after { background-color: #E0261C; }
+}
+@media (max-width: 1023px) {
+  .hero { display: flex; --tit: 17.5vw; }
+  .hero__h1 { white-space: nowrap; font-size: 19vw; line-height: .92; margin-top: 24px; }
+  .hero__ln { display: inline-block; }
+  .hero__anel { width: 110vw; max-width: none; margin: -14vw 0 -12vw; }
+  .hero__lamina { display: none; } /* no celular tocaria o texto */
+  .hero__info { margin-top: 8px; padding: 0 20px; }
+  .hero__sub { font-size: 12px; letter-spacing: .16em; line-height: 1.6; }
+  .hero__cta { padding-left: 22px; }
+}
+
+
+/* ===== 04/11 (Camilo): emblema chrome "Neon glass fusion" no lugar do título "Camilo Letter". Encaixado no topo do hero,
+   largura 78vw (máx. 1100), centrado; o h1 mantém o texto só para leitor de tela. Motion leve em GSAP (Hero/index.js). ===== */
+.hero__h1--emblema { font-size: 0; line-height: 0; white-space: normal; margin-top: 1.5vh; padding: 0 12px; }
+.hero__emblema { display: block; width: min(78vw, 1100px); height: auto; aspect-ratio: 1400 / 711; margin: 0 auto; will-change: transform; transform-origin: 50% 40%;
+  filter: none; pointer-events: none; user-select: none; }
+.hero--compacto .hero__h1--emblema, .hero--baixo .hero__h1--emblema { margin-top: 1vh; }
+@media (max-width: 1023px) {
+  .hero__h1--emblema { margin-top: 14px; padding: 0 8px; }
+  .hero__emblema { width: 100%; }
+}
+/* emblema: largura 64vw (máx. 900) para o anel continuar protagonista; --tit passa a ser a altura real do emblema,
+   assim a largura do anel (--aw) cede em tela baixa e o CTA continua visível. */
+.hero { --tit: calc(min(64vw, 900px) * .508 + 1.5vh); }
+.hero__emblema { width: min(64vw, 900px); }
+.hero__h1--emblema + .hero__lamina { top: calc(var(--tit) + 2vh); }
+@media (max-width: 1023px) { .hero { --tit: calc((100vw - 16px) * .508 + 14px); } .hero__emblema { width: 100%; } }
+/* equilíbrio emblema × anel: emblema 56vw (máx. 820) deixa o anel maior em tela baixa (1920×855: anel ~480 px). */
+.hero { --tit: calc(min(56vw, 820px) * .508 + 1.5vh); }
+.hero__emblema { width: min(56vw, 820px); }
+
+
+/* ===== 04/11 01h20 (Camilo, voz): emblema quase de ponta a ponta (80vw, máx. 1540), só respeitando as cruzes dos cantos e os
+   objetos laterais (espiral fixa à esquerda, lua à direita). O hero passa a crescer além da dobra quando precisar
+   (min-height = --hh), com o anel em piso de 58vw sobrepondo a base do emblema. Lua: inteira dentro da tela, espelhada
+   (abertura para dentro) num span próprio, porque o GSAP reescreve o transform do invólucro e da imagem. ===== */
+.hero { height: auto; min-height: var(--hh); --tit: calc(min(80vw, 1540px) * .508 + 1vh); }
+.hero__h1--emblema { margin-top: 1vh; padding: 0; }
+.hero__emblema { width: min(80vw, 1540px); }
+.hero__anel { --aw: max(58vw, min(88vw, 1300px, calc((var(--hh) - var(--tit) - 3vh - var(--info)) * 1.78 / .62))); width: var(--aw);
+  margin: calc(var(--aw) * -.16) 0 calc(var(--aw) * -.11); }
+.hero__info { margin-top: 2vh; padding-bottom: 4vh; }
+.hero__h1--emblema + .hero__lamina, .hero__lamina { right: 1.5vw; top: calc(1vh + var(--tit) * .32); height: 30vh; translate: 0 0; opacity: .85; }
+.hero__lua { display: block; height: 100%; transform: scaleX(-1); transform-origin: 50% 50%; }
+.hero__lua img { height: 100%; width: auto; }
+@media (max-width: 1023px) { .hero { height: auto; } .hero__emblema { width: 100%; } }
+
+/* 04/11 02h: sem anel no hero. Pilha: emblema no topo, infos + CTA no rodapé do hero (cabe em 100svh − nav). */
+.hero { height: var(--hh); min-height: 640px; --tit: calc(min(80vw, 1540px) * .508 + 1vh); }
+.hero__info { margin-top: auto; padding-bottom: 4vh; }
+@media (max-width: 1023px) { .hero { height: auto; } }
+
+
+/* ===== 04/11 02h30 (Camilo): palco 3D + texturas de tinta. O hero vira a câmera (perspective 1200 px); as camadas recebem
+   translateZ e inclinam com o mouse (palco.js). Tinta-teia (branca, alpha) centralizada ATRÁS do emblema, bem leve; a
+   tinta-gota em PRIMEIRO PLANO, também leve, caindo pela direita do emblema. Só transform/opacity. ===== */
+.hero--palco { perspective: 1200px; perspective-origin: 50% 40%; }
+.hero--palco > * { transform-style: preserve-3d; }
+.hero__tinta { position: absolute; z-index: 0; left: 50%; top: 50%; height: 118vh; width: auto; translate: -50% -52%; opacity: .13; pointer-events: none; user-select: none; }
+.hero__gota { position: absolute; z-index: 5; left: 58%; top: -6vh; height: 96vh; width: auto; opacity: .2; pointer-events: none; user-select: none; }
+.hero--palco .hero__h1, .hero--palco .hero__lamina, .hero--palco .hero__info, .hero--palco .hero__tinta, .hero--palco .hero__gota { will-change: transform; backface-visibility: hidden; }
+@media (max-width: 1023px) {
+  .hero__tinta { height: 90vh; opacity: .11; }
+  .hero__gota { left: 50%; height: 70vh; opacity: .16; }
+}
+@media (prefers-reduced-motion: reduce) { .hero--palco { perspective: none; } }
+/* 04/11 02h40: em tela baixa o emblema (80vw) sozinho passa de 100svh; o hero cresce (min-height) em vez de cortar as infos. */
+.hero { height: auto; min-height: var(--hh); }
+@media (max-width: 1023px) { .hero { min-height: 0; } }
+
+
+/* ===== 04/11 10h (Camilo, voz): (1) fundo do hero sem a tinta (saiu a gota); (2) emblema só flutua, sem mouse (palco só na
+   lua); (3) infos mais legíveis: linha "Dark Ornamental × Dark Letter · Freehand · Guest Europe" maior, e próxima parada +
+   datas + país + CTA dentro de um CARTÃO chanfrado no modelo do site da EKKO (cartao.css: chanfro 0,9rem no ::before,
+   borda vermelha .45, radial no canto + degradê grafite→#0b0b0c, sombra por box-shadow, sem filter). ===== */
+.hero__gota, .hero__tinta { display: none; }
+.hero__info { align-items: center; gap: 0; padding-bottom: 3.5vh; }
+.hero__sub { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 14px; margin: 0 0 16px;
+  font-size: 16px; letter-spacing: .22em; line-height: 1.5; color: var(--cl-bone); text-shadow: 0 2px 10px rgba(0, 0, 0, .8); }
+.hero__sub-x { color: var(--cl-blood); font-weight: 400; letter-spacing: 0; }
+.hero__sub-dot { width: 5px; height: 5px; background: var(--cl-blood); transform: rotate(45deg); }
+
+.hero__card { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  width: min(100%, 880px); min-width: 0; padding: 22px 28px 22px 30px; color: var(--cl-bone); text-align: left;
+  box-shadow: 0 18px 28px -18px rgb(0 0 0 / .9); }
+.hero__card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 1px solid rgb(224 38 28 / .45);
+  background: radial-gradient(110% 90% at 92% 0%, rgb(71 12 20 / .55) 0%, rgb(71 12 20 / 0) 60%), linear-gradient(135deg, #1A1A1D 0%, #0B0B0C 100%);
+  clip-path: polygon(0 0, calc(100% - .9rem) 0, 100% .9rem, 100% 100%, .9rem 100%, 0 calc(100% - .9rem)); }
+.hero__card-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hero__card .hero__kicker { justify-content: flex-start; margin: 0; font-size: 12px; letter-spacing: .28em; color: #FF6A5E; }
+.hero__card .hero__dc { margin: 0; }
+.hero__card .hero__dc .hero__d { font-size: 30px; line-height: 1.1; letter-spacing: .08em; color: #FFFFFF; }
+.hero__card .hero__c { margin: 0; font-size: 18px; line-height: 1.3; color: rgb(246 243 236 / .82); }
+.hero__card-act { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+/* CTA legível: fundo escuro, texto osso, borda vermelha; vermelho cheio só no hover */
+.hero__cta.cl-button { color: var(--cl-bone); box-shadow: none; animation: none; min-height: 60px; padding-left: 26px; }
+.hero__cta.cl-button::before { background: linear-gradient(135deg, #FF6A5E, #8E1A1A); }
+.hero__cta.cl-button::after { background: #141315; }
+.hero__cta.cl-button .cl-button__icon { background: var(--cl-blood); color: #0B0B0C; }
+.hero__cta.cl-button .cl-button__text { font-size: 15px; letter-spacing: .18em; color: var(--cl-bone); }
+@media (hover: hover) and (pointer: fine) {
+  .hero__cta.cl-button:hover { color: #0B0B0C; box-shadow: 0 0 36px rgba(224, 38, 28, .55); }
+  .hero__cta.cl-button:hover::after { background-color: var(--cl-blood); }
+  .hero__cta.cl-button:hover .cl-button__text { color: #0B0B0C; }
+  .hero__cta.cl-button:hover .cl-button__icon { background: #0B0B0C; color: var(--cl-blood); }
+}
+.hero__card .hero__all { margin: 0; color: rgb(246 243 236 / .72); }
+@media (max-width: 1023px) {
+  .hero__sub { font-size: 12px; letter-spacing: .16em; gap: 0 10px; margin-bottom: 12px; }
+  .hero__card { flex-direction: column; align-items: stretch; gap: 16px; padding: 18px 18px 18px 20px; }
+  .hero__card .hero__dc .hero__d { font-size: 24px; }
+  .hero__card .hero__c { font-size: 16px; }
+  .hero__card-act { align-items: stretch; }
+  .hero__cta.cl-button { width: 100%; }
+  .hero__card .hero__all { align-self: flex-end; }
+}
+
+/* 04/11 11h30: `perspective` no .hero fazia o hero virar containing block do position:fixed e a espiral (cópia fixa dentro
+   da seção) rolava junto com a head. Perspectiva agora é por elemento (GSAP transformPerspective na lua). */
+.hero--palco { perspective: none; }
+.hero--palco > * { transform-style: flat; }
+
+
+/* ===== 04/11 12h (revisão do Camilo, head): (1) "Camilo Letter" em gótica Fraktur (a mesma dos títulos) entre o emblema e
+   o cartão; (2) luz vermelha no emblema, como nas peças do Orçamento (radial atrás + fio de luz embaixo, sem filter);
+   (3) a espiral fica em PRIMEIRO PLANO na head (acima do emblema e da lua; abaixo só do cartão de texto). ===== */
+.hero__nome { margin: 0 0 10px; font-family: var(--cl-font-gothic); font-weight: 400; font-size: clamp(44px, 5.2vw, 84px); line-height: 1; letter-spacing: .01em;
+  color: var(--cl-bone); text-shadow: 0 2px 0 #3A0A08, 0 0 28px rgba(224, 38, 28, .35), 0 12px 32px rgba(0, 0, 0, .7); }
+.hero__h1--emblema { position: relative; }
+.hero__luz { position: absolute; left: 50%; top: 52%; z-index: -1; width: 70%; height: 70%; translate: -50% -50%; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(224, 38, 28, .34) 0%, rgba(224, 38, 28, .12) 45%, rgba(224, 38, 28, 0) 72%); }
+.hero__h1--emblema::after { content: ''; position: absolute; left: 50%; bottom: 6%; z-index: -1; width: 46%; height: 2px; translate: -50% 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(224, 38, 28, 0) 0%, #FF3B30 30%, #FF6A5E 50%, #FF3B30 70%, rgba(224, 38, 28, 0) 100%); box-shadow: 0 0 24px 6px rgba(224, 38, 28, .45); }
+#topo .espiral-fixa { z-index: 4; }
+#topo .hero__info { z-index: 5; }
+.hero__info { margin-top: 1vh; }
+@media (max-width: 1023px) { .hero__nome { font-size: 13vw; margin-bottom: 8px; } }
+/* 12h15 (Camilo, ao vivo): "esse efeito de luz no elemento principal ficou horrível, pode apagar". Sai a luz; fica o nome em gótica. */
+.hero__luz, .hero__h1--emblema::after { display: none; }
+
+/* ===== 06/11 (pedido 20261106-camilo-letter-site-1 E2): só a escala do cartão e da linha de estilos. ===== */
+.hero__card .hero__kicker { font-size: 15px; color: var(--cl-blood-text); }
+.hero__card .hero__dc .hero__d { font-size: 56px; line-height: 1.05; letter-spacing: .04em; font-variation-settings: 'opsz' 60; font-weight: 700; color: #FFFFFF; }
+.hero__card .hero__c { font-family: var(--cl-font-display); font-weight: 700; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--cl-bone); }
+.hero__card .hero__st { margin: 0; font-family: var(--cl-font-text); font-size: 20px; line-height: 1.3; color: rgb(246 243 236 / .82); }
+.hero__card .hero__st:empty { display: none; }
+.hero__card .hero__st b { font-weight: 700; }
+.hero__sub { font-size: 19px; }
+.hero__sub-dot { width: 6px; height: 6px; }
+@media (max-width: 1023px) {
+  .hero__card .hero__dc .hero__d { font-size: 36px; }
+  .hero__card .hero__c { font-size: 17px; }
+  .hero__card .hero__st { font-size: 17px; }
+  .hero__sub { font-size: 13px; }
+}
+
+/* ===== 06/11 Rodada 2 (revisor final): losango preso à palavra seguinte (não fica órfão no fim da linha) e × no tom de texto. */
+.hero__sub-g { display: inline-flex; align-items: center; gap: 0 14px; white-space: nowrap; }
+.hero__sub { text-wrap: balance; }
+.hero__sub-x { color: var(--cl-blood-text); }
+@media (max-width: 1023px) { .hero__sub-g { gap: 0 10px; } }

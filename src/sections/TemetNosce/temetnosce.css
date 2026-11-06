@@ -1,0 +1,36 @@
+/* Temet Nosce · Etapa 2: 2 colunas, mídia 16:10 (col 1–7) + texto (col 9–12). Sem filter/blend/mask/clip-path. */
+.tn { position: relative; padding: 80px 0; background: var(--cl-bg-2); border-top: 1px solid var(--cl-line); border-bottom: 1px solid var(--cl-line); }
+/* Slot do ornamento chrome (Flow 05): até o PNG chegar, estrela-4 em gradiente chrome (SVG), sem filter. */
+.tn__orn { position: absolute; z-index: 3; right: -18px; top: -26px; width: 72px; height: 72px; pointer-events: none; }
+.tn__orn svg { width: 100%; height: 100%; display: block; }
+.tn__in { display: grid; grid-template-columns: 696px 1fr; column-gap: 72px; align-items: center; }
+.tn__media { position: relative; }
+.tn__pic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--cl-bg); border: 1px solid var(--cl-line); }
+.tn__img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
+.tn__vazio { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.tn__arch { position: absolute; left: 50%; top: 50%; height: 80%; width: auto; transform: translate(-50%, -50%); opacity: .12; }
+.tn__ph { position: relative; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1.5px dashed currentColor; border-radius: 12px; font-family: var(--cl-font-text); font-weight: 700; font-size: 12px; letter-spacing: .14em; background: var(--cl-bg-3); color: var(--cl-fg); }
+.tn__vazio .tn__ph { background: var(--cl-bg); color: var(--cl-fg); }
+.tn__h2 { margin-top: 24px; font-size: 64px; }
+.tn__h2 > span { display: inline-block; transform: scaleY(1.24); transform-origin: 0 100%; }
+.tn__p { margin-top: 28px; font-size: 18px; line-height: 1.5; max-width: 62ch; }
+.tn__drop { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font-weight: 700; font-size: 16px; letter-spacing: .14em; }
+.tn__cta { margin-top: 32px; min-height: 48px; }
+.tn :focus-visible { outline: 3px solid var(--cl-blood); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .tn__media:hover .tn__img { transform: scale(1.03); }
+}
+@media (max-width: 1023px) {
+  .tn { padding: 48px 0; }
+  .tn__in { display: block; }
+  .tn__media { max-width: 350px; margin: 0 auto; }
+  .tn__txt { max-width: 350px; margin: 32px auto 0; }
+  .tn__h2 { font-size: 48px; margin-top: 20px; }
+  .tn__p { font-size: 17px; }
+  .tn__cta { display: flex; width: 100%; min-height: 48px; }
+  .tn .ex-seal { top: 8px; right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tn__img { transition: none; }
+  .tn__media:hover .tn__img { transform: none; }
+}

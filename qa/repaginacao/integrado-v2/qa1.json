@@ -1,0 +1,299 @@
+{
+ "erros": {
+  "pt-1440": [],
+  "pt-390": [],
+  "en-1440": [],
+  "en-390": []
+ },
+ "estrutura": {
+  "pt-1440": {
+   "loader": false,
+   "nav": true,
+   "secoes": [
+    "topo:828",
+    "datas:1979",
+    "orcamento:1183",
+    "quem-sou:960",
+    "sessoes:2717",
+    "portfolio:3573",
+    "shop:802"
+   ],
+   "rodape": 261,
+   "temetNosce": false,
+   "sw": 1440,
+   "cw": 1440,
+   "bsw": 1440
+  },
+  "pt-390": {
+   "loader": false,
+   "nav": true,
+   "secoes": [
+    "topo:1119",
+    "datas:1700",
+    "orcamento:1077",
+    "quem-sou:1207",
+    "sessoes:2791",
+    "portfolio:2661",
+    "shop:1191"
+   ],
+   "rodape": 399,
+   "temetNosce": false,
+   "sw": 390,
+   "cw": 390,
+   "bsw": 390
+  },
+  "en-1440": {
+   "loader": false,
+   "nav": true,
+   "secoes": [
+    "topo:828",
+    "datas:1949",
+    "orcamento:1183",
+    "quem-sou:960",
+    "sessoes:2717",
+    "portfolio:3573",
+    "shop:826"
+   ],
+   "rodape": 261,
+   "temetNosce": false,
+   "sw": 1440,
+   "cw": 1440,
+   "bsw": 1440
+  },
+  "en-390": {
+   "loader": false,
+   "nav": true,
+   "secoes": [
+    "topo:1119",
+    "datas:1717",
+    "orcamento:1049",
+    "quem-sou:1234",
+    "sessoes:2791",
+    "portfolio:2645",
+    "shop:1191"
+   ],
+   "rodape": 399,
+   "temetNosce": false,
+   "sw": 390,
+   "cw": 390,
+   "bsw": 390
+  }
+ },
+ "scrollH": {
+  "pt-1440": {
+   "shop": [
+    1440,
+    1440
+   ]
+  },
+  "pt-390": {
+   "shop": [
+    390,
+    390
+   ]
+  },
+  "en-1440": {
+   "shop": [
+    1440,
+    1440
+   ]
+  },
+  "en-390": {
+   "shop": [
+    390,
+    390
+   ]
+  }
+ },
+ "fps": {
+  "pt-1440": {
+   "base": {
+    "topo": {
+     "fps": 139.7,
+     "pior": 28.8,
+     "quadros": 280
+    },
+    "datas": {
+     "fps": 135.6,
+     "pior": 28.8,
+     "quadros": 271
+    },
+    "orcamento": {
+     "fps": 103.9,
+     "pior": 28.7,
+     "quadros": 209
+    },
+    "quem-sou": {
+     "fps": 142.1,
+     "pior": 28.8,
+     "quadros": 284
+    },
+    "sessoes": {
+     "fps": 141.7,
+     "pior": 28.9,
+     "quadros": 284
+    },
+    "portfolio": {
+     "fps": 139.2,
+     "pior": 24,
+     "quadros": 279
+    },
+    "shop": {
+     "fps": 141.7,
+     "pior": 36,
+     "quadros": 284
+    }
+   },
+   "semGuia": {
+    "topo": {
+     "fps": 140.7,
+     "pior": 28.8,
+     "quadros": 281
+    },
+    "datas": {
+     "fps": 138.2,
+     "pior": 28.8,
+     "quadros": 276
+    },
+    "orcamento": {
+     "fps": 102.7,
+     "pior": 24,
+     "quadros": 206
+    },
+    "quem-sou": {
+     "fps": 141.2,
+     "pior": 24,
+     "quadros": 283
+    },
+    "sessoes": {
+     "fps": 141.7,
+     "pior": 28.7,
+     "quadros": 284
+    },
+    "portfolio": {
+     "fps": 141.7,
+     "pior": 28.9,
+     "quadros": 283
+    },
+    "shop": {
+     "fps": 141.6,
+     "pior": 28.8,
+     "quadros": 283
+    }
+   },
+   "semAnel": {
+    "topo": {
+     "fps": 142.2,
+     "pior": 36,
+     "quadros": 284
+    },
+    "datas": {
+     "fps": 140.2,
+     "pior": 36,
+     "quadros": 281
+    },
+    "orcamento": {
+     "fps": 103.7,
+     "pior": 24.1,
+     "quadros": 208
+    },
+    "quem-sou": {
+     "fps": 142.2,
+     "pior": 28.9,
+     "quadros": 284
+    },
+    "sessoes": {
+     "fps": 141.6,
+     "pior": 24,
+     "quadros": 284
+    },
+    "portfolio": {
+     "fps": 141.7,
+     "pior": 28.9,
+     "quadros": 284
+    },
+    "shop": {
+     "fps": 140.1,
+     "pior": 29,
+     "quadros": 280
+    }
+   },
+   "semAmbos": {
+    "topo": {
+     "fps": 141.6,
+     "pior": 36,
+     "quadros": 283
+    },
+    "datas": {
+     "fps": 139.2,
+     "pior": 36.1,
+     "quadros": 278
+    },
+    "orcamento": {
+     "fps": 103.3,
+     "pior": 28.9,
+     "quadros": 207
+    },
+    "quem-sou": {
+     "fps": 142.6,
+     "pior": 36,
+     "quadros": 285
+    },
+    "sessoes": {
+     "fps": 142.7,
+     "pior": 36,
+     "quadros": 286
+    },
+    "portfolio": {
+     "fps": 141.7,
+     "pior": 36,
+     "quadros": 283
+    },
+    "shop": {
+     "fps": 141.6,
+     "pior": 24,
+     "quadros": 283
+    }
+   }
+  },
+  "pt-390": {
+   "base": {
+    "topo": {
+     "fps": 141.1,
+     "pior": 24,
+     "quadros": 282
+    },
+    "datas": {
+     "fps": 131.1,
+     "pior": 20.6,
+     "quadros": 262
+    },
+    "orcamento": {
+     "fps": 104.9,
+     "pior": 23.9,
+     "quadros": 211
+    },
+    "quem-sou": {
+     "fps": 138.2,
+     "pior": 24,
+     "quadros": 277
+    },
+    "sessoes": {
+     "fps": 139.7,
+     "pior": 20.5,
+     "quadros": 280
+    },
+    "portfolio": {
+     "fps": 139.2,
+     "pior": 24,
+     "quadros": 279
+    },
+    "shop": {
+     "fps": 141.6,
+     "pior": 24,
+     "quadros": 283
+    }
+   }
+  }
+ }
+}

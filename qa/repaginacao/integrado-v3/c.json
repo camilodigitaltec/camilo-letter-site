@@ -1,0 +1,912 @@
+{
+ "midia": {
+  "total": 75,
+  "proibidos": [],
+  "moldura": [
+   [
+    "img",
+    "http://localhost:5197/img/story-moldura-600.webp",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ],
+   [
+    "bg",
+    "url(\"http://localhost:5197/img/story-moldura.webp\")",
+    "quem-sou"
+   ]
+  ],
+  "htmlProib": []
+ },
+ "contraste": {
+  "pt-1440": {
+   "ok": 327,
+   "falhas": [
+    {
+     "sel": ".nav__brand span",
+     "txt": "Dark Ornamental × Dark Letter",
+     "razao": 4.16,
+     "fs": 11,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".lang button",
+     "txt": "PT",
+     "razao": 4.18,
+     "fs": 12,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Orçamento",
+     "razao": 1,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".hero__kicker span",
+     "txt": "Próxima parada",
+     "razao": 3.94,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Peça seu orçamento",
+     "razao": 1.06,
+     "fs": 15,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": "a",
+     "txt": "Datas",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Formulário",
+     "razao": 3.95,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Resposta",
+     "razao": 4.18,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Sinal",
+     "razao": 4.18,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Data",
+     "razao": 4.18,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": "a",
+     "txt": "Sessões",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": "a",
+     "txt": "Portfólio",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".pf__chip span.pf__chip-t",
+     "txt": "Todas",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    },
+    {
+     "sel": ".pf__chip span.pf__chip-t",
+     "txt": "Todos",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    }
+   ],
+   "indet": [
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "01",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "02",
+     "razao": 3.19,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "03",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "04",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "05",
+     "razao": 2.29,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Peça seu orçamento →",
+     "razao": 1.06,
+     "fs": 15,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".verbete b",
+     "txt": "Freehand",
+     "razao": 4.18,
+     "fs": 22,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".verbete i",
+     "txt": "/ˈfriː.hænd/",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".qs__body p.verbete.qs__vb",
+     "txt": "s. ·",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".verbete span",
+     "txt": "desenho feito à mão livre, dir",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Ver o shop",
+     "razao": 1,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".pcard__pic span.pcard__marca",
+     "txt": "TEMET NOSCE",
+     "razao": 1.15,
+     "fs": 10,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(28,27,30)"
+    }
+   ]
+  },
+  "pt-390": {
+   "ok": 277,
+   "falhas": [
+    {
+     "sel": ".lang button",
+     "txt": "PT",
+     "razao": 4.18,
+     "fs": 12,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    },
+    {
+     "sel": ".hero__kicker span",
+     "txt": "Próxima parada",
+     "razao": 3.94,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Peça seu orçamento",
+     "razao": 1.06,
+     "fs": 15,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Formulário",
+     "razao": 3.95,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Resposta",
+     "razao": 3.47,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Sinal",
+     "razao": 2.71,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Data",
+     "razao": 4.18,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".pf__chip span.pf__chip-t",
+     "txt": "Todas",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    },
+    {
+     "sel": ".pf__chip span.pf__chip-t",
+     "txt": "Todos",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    }
+   ],
+   "indet": [
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "01",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "02",
+     "razao": 3.64,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "03",
+     "razao": 1.17,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__m p.cap.row__city",
+     "txt": "Amsterdã",
+     "razao": 1.74,
+     "fs": 13,
+     "cor": "rgb(246, 243, 236)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__m a.row__st",
+     "txt": "@thefoxdenamsterdam",
+     "razao": 1.74,
+     "fs": 16,
+     "cor": "rgb(246, 243, 236)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cap span.row__dt",
+     "txt": "18",
+     "razao": 1.74,
+     "fs": 15,
+     "cor": "rgb(246, 243, 236)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "04",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "05",
+     "razao": 3.72,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Peça seu orçamento →",
+     "razao": 1.06,
+     "fs": 15,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".verbete b",
+     "txt": "Freehand",
+     "razao": 4.18,
+     "fs": 22,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".verbete i",
+     "txt": "/ˈfriː.hænd/",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".qs__body p.verbete.qs__vb",
+     "txt": "s. ·",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".verbete span",
+     "txt": "desenho feito à mão livre, dir",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Ver o shop",
+     "razao": 1,
+     "fs": 14,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".pcard__pic span.pcard__marca",
+     "txt": "TEMET NOSCE",
+     "razao": 1.15,
+     "fs": 10,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(28,27,30)"
+    }
+   ]
+  },
+  "en-1440": {
+   "ok": 320,
+   "falhas": [
+    {
+     "sel": ".nav__brand span",
+     "txt": "Dark Ornamental × Dark Letter",
+     "razao": 4.16,
+     "fs": 11,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".lang button",
+     "txt": "EN",
+     "razao": 4.18,
+     "fs": 12,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Quote",
+     "razao": 1,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".hero__kicker span",
+     "txt": "Next stop",
+     "razao": 3.94,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Get a quote",
+     "razao": 1.06,
+     "fs": 15,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": "a",
+     "txt": "Dates",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Form",
+     "razao": 4.01,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Reply",
+     "razao": 4.18,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Deposit",
+     "razao": 4.18,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cap span",
+     "txt": "Date",
+     "razao": 4.18,
+     "fs": 15,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": "a",
+     "txt": "Sessions",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": "a",
+     "txt": "Portfolio",
+     "razao": 4.16,
+     "fs": 12,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(12,12,13)"
+    },
+    {
+     "sel": ".pf__chip span.pf__chip-t",
+     "txt": "All",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(224,38,28)"
+    }
+   ],
+   "indet": [
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "01",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "02",
+     "razao": 3.51,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "03",
+     "razao": 1.09,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__m p.cap.row__city",
+     "txt": "Amsterdam",
+     "razao": 1.4,
+     "fs": 16,
+     "cor": "rgb(246, 243, 236)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "04",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".row__a p.cap.row__n",
+     "txt": "05",
+     "razao": 2.66,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Get a quote →",
+     "razao": 1.06,
+     "fs": 15,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(20,19,21)"
+    },
+    {
+     "sel": ".verbete b",
+     "txt": "Freehand",
+     "razao": 4.18,
+     "fs": 22,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".verbete i",
+     "txt": "/ˈfriː.hænd/",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".qs__body p.verbete.qs__vb",
+     "txt": "s. ·",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".verbete span",
+     "txt": "drawing done by hand, straight",
+     "razao": 4.18,
+     "fs": 13,
+     "cor": "rgb(224, 38, 28)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".cl-button span.cl-button__text",
+     "txt": "Visit the shop",
+     "razao": 1,
+     "fs": 13,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(11,11,12)"
+    },
+    {
+     "sel": ".pcard__pic span.pcard__marca",
+     "txt": "TEMET NOSCE",
+     "razao": 1.15,
+     "fs": 10,
+     "cor": "rgb(11, 11, 12)",
+     "bg": "rgb(28,27,30)"
+    }
+   ]
+  }
+ },
+ "chips": {
+  "tudo": 8,
+  "prints": 2,
+  "telas": 2,
+  "quadros": 2,
+  "roupas": 2
+ },
+ "selosRoupas": [
+  "TEMET NOSCE",
+  "TEMET NOSCE"
+ ],
+ "cardsRoupas": 2,
+ "dialogo": {
+  "abriu": true,
+  "focoDentro": {
+   "tag": "button",
+   "cls": "pdlg__x",
+   "data": null,
+   "noDialogo": true,
+   "outline": "none 3px rgb(246, 243, 236)",
+   "sombra": "none",
+   "focoVisivel": false,
+   "txt": "×Fechar"
+  },
+  "fechou": true,
+  "focoVolta": "ro01",
+  "opener": "ro01"
+ },
+ "tecladoShop": {
+  "chegouChip": {
+   "tag": "button",
+   "cls": "shop__chip cap",
+   "data": "tudo",
+   "noDialogo": false,
+   "outline": "solid 2px rgb(224, 38, 28)",
+   "sombra": "rgba(224, 38, 28, 0.45) 0px 0px 24px 0px",
+   "focoVisivel": true,
+   "txt": "Tudo"
+  },
+  "chegouBotao": {
+   "tag": "button",
+   "cls": "pcard__open",
+   "data": "pr01",
+   "noDialogo": false,
+   "outline": "solid 2px rgb(224, 38, 28)",
+   "sombra": "none",
+   "focoVisivel": true,
+   "txt": "Ver peça: Print · letteri"
+  },
+  "dialogoAbriu": true,
+  "focoNoDialogo": {
+   "tag": "button",
+   "cls": "pdlg__x",
+   "data": null,
+   "noDialogo": true,
+   "outline": "solid 2px rgb(224, 38, 28)",
+   "sombra": "none",
+   "focoVisivel": true,
+   "txt": "×Fechar"
+  },
+  "focoTab": {
+   "tag": "a",
+   "cls": "cl-button pdlg__cta",
+   "data": null,
+   "noDialogo": true,
+   "outline": "solid 2px rgb(224, 38, 28)",
+   "sombra": "rgba(224, 38, 28, 0.514) 0px 0px 25.6368px 0px",
+   "focoVisivel": true,
+   "txt": "Pedir pelo formulário"
+  }
+ },
+ "errosShop": [],
+ "linkTeaser": [
+  "/shop/?lang=pt | Ver o shop"
+ ],
+ "linkChegouEm": "http://localhost:5197/shop/?lang=pt",
+ "linkTitulo": "Shop · Camilo Letter",
+ "selo": {
+  "visiveis": [
+   "SPAN.pcard__marca:TEMET NOSCE",
+   "SPAN.pcard__marca:TEMET NOSCE"
+  ],
+  "marcas": [
+   "TEMET NOSCE",
+   "TEMET NOSCE"
+  ]
+ },
+ "reduzido": {
+  "loaderMs": 1206,
+  "done": true,
+  "guia": [
+   {
+    "y": 0,
+    "tag": "IMG",
+    "rotA": "matrix(1, 0, 0, 1, 0, 0)",
+    "rotB": "matrix(1, 0, 0, 1, 0, 0)"
+   },
+   {
+    "y": 900,
+    "tag": "IMG",
+    "rotA": "matrix(1, 0, 0, 1, 0, 0)",
+    "rotB": "matrix(1, 0, 0, 1, 0, 0)"
+   },
+   {
+    "y": 2000,
+    "tag": "IMG",
+    "rotA": "matrix(1, 0, 0, 1, 0, 0)",
+    "rotB": "matrix(1, 0, 0, 1, 0, 0)"
+   },
+   {
+    "y": 7277,
+    "tag": "IMG",
+    "rotA": "matrix(1, 0, 0, 1, 0, 0)",
+    "rotB": "matrix(1, 0, 0, 1, 0, 0)"
+   }
+  ],
+  "espiral": [
+   {
+    "y": 0,
+    "a": [
+     "none",
+     "none"
+    ],
+    "b": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "y": 900,
+    "a": [
+     "none",
+     "none"
+    ],
+    "b": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "y": 2000,
+    "a": [
+     "none",
+     "none"
+    ],
+    "b": [
+     "none",
+     "none"
+    ]
+   },
+   {
+    "y": 7277,
+    "a": [
+     "none",
+     "none"
+    ],
+    "b": [
+     "none",
+     "none"
+    ]
+   }
+  ],
+  "foto": {
+   "achou": true,
+   "shards": 0,
+   "transformsUnicos": [],
+   "rect": [
+    425,
+    756
+   ],
+   "opPic": "1",
+   "imgs": [
+    {
+     "src": "story-moldura-600.webp",
+     "w": 425.25,
+     "nat": 432
+    }
+   ]
+  },
+  "erros": []
+ },
+ "tecladoHome": {
+  "cta": {
+   "tag": "a",
+   "cls": "cl-button hero__cta",
+   "data": null,
+   "noDialogo": false,
+   "outline": "solid 2px rgb(246, 243, 236)",
+   "sombra": "rgba(224, 38, 28, 0.596) 0px 0px 35.3842px 0px",
+   "focoVisivel": true,
+   "txt": "Peça seu orçamento"
+  },
+  "tabs": 10,
+  "seq": [
+   "a.skip",
+   "a.nav__brand",
+   "a.",
+   "a.",
+   "a.",
+   "a.",
+   "button.",
+   "button.",
+   "a.cl-button",
+   "a.cl-button"
+  ],
+  "erros": []
+ }
+}

@@ -1,0 +1,5 @@
+/* Lâminas (src/lib/laminas.js): wrapper 45°, cada lâmina contragira a imagem. Sem clip-path/mask/filter. */
+.lam { position: absolute; z-index: 1; transform: rotate(45deg); pointer-events: none; }
+.lam__sh { position: absolute; top: 0; overflow: hidden; will-change: transform, opacity; }
+.lam__shi { position: absolute; background: center / 100% 100% no-repeat; transform: rotate(-45deg); }
+.is-laminas > .lam-src { opacity: 0; }

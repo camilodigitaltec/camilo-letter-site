@@ -1,0 +1,42 @@
+import { createRequire } from 'node:module'; import fs from 'node:fs';
+const { chromium } = createRequire('C:/Users/camil/Desktop/Camilo Base/EKKO/site-oficial/package.json')('playwright');
+const B = 'http://localhost:5197'; const O = 'qa/repaginacao/v2-g/';
+const res = { erros: {}, fps: {}, video: {} };
+const br = await chromium.launch({ channel: 'chrome', headless: true });
+const fpsHome = (pg) => pg.evaluate(async () => {
+  const lim = document.documentElement.scrollHeight - innerHeight; scrollTo(0, 0); await new Promise(r => setTimeout(r, 400));
+  return await new Promise((ok) => { const t0 = performance.now(); let ult = t0; const d = []; const step = (t) => { d.push(t - ult); ult = t; const p = Math.min(1, (t - t0) / 8000); scrollTo(0, lim * p); if (p < 1) requestAnimationFrame(step); else { d.shift(); const med = d.reduce((x, y) => x + y, 0) / d.length; ok({ fps: +(1000 / med).toFixed(1), pior: +(1000 / Math.max(...d)).toFixed(1), quadros: d.length }); } }; requestAnimationFrame(step); });
+});
+const ir = async (pg, sel, off = 0) => { await pg.evaluate(([s, o]) => { const e = document.querySelector(s); scrollTo(0, scrollY + e.getBoundingClientRect().top + o); }, [sel, off]); await pg.waitForTimeout(1300); };
+for (const [w, h, mob] of [[1440, 900, false], [390, 844, true]]) {
+  const ctx = await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: mob, hasTouch: mob });
+  const pg = await ctx.newPage(); const erros = []; res.erros[w] = erros;
+  pg.on('console', (m) => m.type() === 'error' && erros.push('console: ' + m.text()));
+  pg.on('pageerror', (e) => erros.push('pageerror: ' + e));
+  pg.on('response', (r) => r.status() >= 400 && erros.push(`HTTP ${r.status()} ${r.url()}`));
+  await pg.goto(B + '/', { waitUntil: 'commit' });
+  await pg.waitForSelector('.loader__vid'); await pg.waitForTimeout(250);
+  await pg.screenshot({ path: `${O}loader-${w}.png` });
+  await pg.waitForLoadState('networkidle'); await pg.waitForTimeout(3000);
+  res.video[w] = await pg.evaluate(() => [...document.querySelectorAll('video')].map(v => ({ c: v.className || v.parentElement.className, src: v.currentSrc.split('/').pop(), paused: v.paused, rs: v.readyState, w: Math.round(v.getBoundingClientRect().width) })));
+  await pg.screenshot({ path: `${O}hero-${w}.png` });
+  await pg.waitForTimeout(1500); await pg.screenshot({ path: `${O}hero-${w}-b.png` });
+  await ir(pg, '#datas .datas__in', -80); await pg.screenshot({ path: `${O}agenda-${w}.png` });
+  await ir(pg, '#datas', 0); await pg.evaluate(() => { const e = document.getElementById('datas'); scrollTo(0, scrollY + e.getBoundingClientRect().bottom - innerHeight * .4); }); await pg.waitForTimeout(1300); await pg.screenshot({ path: `${O}agenda-laminas-${w}.png` });
+  await ir(pg, '#orcamento', 0); await pg.screenshot({ path: `${O}orcamento-${w}.png` });
+  await ir(pg, '#shop', 0); await pg.screenshot({ path: `${O}shop-teaser-${w}.png` });
+  res.fps[w] = []; for (const i of [1, 2]) res.fps[w].push(await fpsHome(pg));
+  const p2 = await ctx.newPage(); const e2 = []; res.erros[w + '-shop'] = e2;
+  p2.on('console', (m) => m.type() === 'error' && e2.push('console: ' + m.text())); p2.on('pageerror', (e) => e2.push('pageerror: ' + e));
+  p2.on('response', (r) => r.status() >= 400 && e2.push(`HTTP ${r.status()} ${r.url()}`));
+  await p2.goto(B + '/shop/', { waitUntil: 'networkidle' }); await p2.waitForTimeout(1500);
+  if (w === 1440) await p2.screenshot({ path: `${O}shop-${w}.png` });
+  await ctx.close();
+}
+const rc = await br.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const rp = await rc.newPage(); const er = []; res.erros.reduzido = er;
+rp.on('pageerror', (e) => er.push('pageerror: ' + e)); rp.on('console', (m) => m.type() === 'error' && er.push(m.text()));
+await rp.goto(B + '/', { waitUntil: 'networkidle' }); await rp.waitForTimeout(1500);
+res.video.reduzido = await rp.evaluate(() => [...document.querySelectorAll('video')].map(v => ({ c: v.className, paused: v.paused })));
+await rp.screenshot({ path: `${O}reduzido-hero.png` });
+await br.close();
+fs.writeFileSync(O + 'qa.json', JSON.stringify(res, null, 1)); console.log(JSON.stringify(res, null, 1));

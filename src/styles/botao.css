@@ -1,0 +1,73 @@
+/* Botão v2 · REPAGINACAO-v2 §2 "Botões": pílula chanfrada, borda chrome 1px, disco vermelho com seta à direita.
+   Mantém a classe .cl-button e o markup (ícone + texto); o ícone vira o disco (order 2, SVG oculto, seta por CSS).
+   clip-path só nas camadas do botão (elemento pequeno). Glow por box-shadow. */
+.cl-button {
+  --ch: 10px;
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px;
+  min-height: 56px; padding: 0 12px 0 28px; border: 0; border-radius: 0; overflow: visible;
+  background: transparent; color: var(--cl-bone); text-decoration: none; cursor: pointer;
+  transition: color .22s ease, box-shadow .22s ease;
+}
+.cl-button::before, .cl-button::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  clip-path: polygon(var(--ch) 0, 100% 0, 100% calc(100% - var(--ch)), calc(100% - var(--ch)) 100%, 0 100%, 0 var(--ch));
+}
+.cl-button::before { inset: 0; background: var(--cl-chrome-grad); }
+.cl-button::after { inset: 1px; background: #0B0B0C; transition: background-color .22s ease; }
+.cl-button__text { padding: 0; font-family: var(--cl-font-display); font-weight: 700; font-size: 13px; letter-spacing: .22em; line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+.cl-button__icon {
+  order: 2; flex: none; position: relative; display: block; width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  background: var(--cl-blood); color: #0B0B0C; transition: transform .22s ease, background-color .22s ease, color .22s ease;
+}
+.cl-button__icon > * { display: none; }
+.cl-button__icon::before { content: '→'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--cl-font-display); font-weight: 700; font-size: 16px; line-height: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .cl-button:hover { color: #0B0B0C; box-shadow: 0 0 32px var(--cl-blood-glow); }
+  .cl-button:hover::after { background-color: var(--cl-blood); }
+  .cl-button:hover .cl-button__icon { transform: translateX(6px); background: #0B0B0C; color: var(--cl-blood); }
+}
+.cl-button:focus-visible { outline: 2px solid var(--cl-blood); outline-offset: 4px; }
+.cl-button--s { min-height: 48px; padding: 0 8px 0 20px; gap: 14px; }
+.cl-button--s .cl-button__icon { width: 28px; height: 28px; }
+@media (max-width: 1023px) { .cl-button:not(.cl-button--s) { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .cl-button, .cl-button::after, .cl-button__icon { transition: none; }
+  .cl-button:hover .cl-button__icon { transform: none; }
+}
+
+/* Secundário: texto + sublinhado vermelho que cresce da esquerda (vence base.css pela especificidade) */
+a.tlink, button.tlink { color: var(--cl-bone); font-family: var(--cl-font-display); font-weight: 700; font-size: 13px; letter-spacing: .22em; }
+a.tlink::after, button.tlink::after { height: 1px; background: var(--cl-blood); right: 0; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+a.tlink:focus-visible, button.tlink:focus-visible { outline: 2px solid var(--cl-blood); outline-offset: 4px; }
+
+/* ===== Fatia J (v2, 03/11): primário vermelho neon com pulso (só box-shadow). Texto #0B0B0C sobre #E0261C = 4.8:1. ===== */
+@keyframes cl-neon { from { box-shadow: 0 0 18px rgba(224, 38, 28, .45); } to { box-shadow: 0 0 36px rgba(224, 38, 28, .6); } }
+.cl-button { color: #0B0B0C; box-shadow: 0 0 18px rgba(224, 38, 28, .45); animation: cl-neon 1.4s ease-in-out infinite alternate; transition: color .22s ease; }
+.cl-button::before { background: #FF6A5E; }
+.cl-button::after { background: var(--cl-blood); }
+.cl-button__icon { background: #0B0B0C; color: var(--cl-blood); }
+@media (hover: hover) and (pointer: fine) {
+  .cl-button:hover { color: #0B0B0C; animation: none; box-shadow: 0 0 48px rgba(224, 38, 28, .75); }
+  .cl-button:hover::after { background-color: #FF3B30; }
+  .cl-button:hover .cl-button__icon { transform: translateX(6px); background: #0B0B0C; color: #FF3B30; }
+}
+.cl-button:focus-visible { outline-color: var(--cl-bone); }
+/* CTA "Peça seu orçamento" (hero e Orçamento): maior */
+.cl-button.hero__cta, .cl-button.orc__cta { min-height: 64px; padding-left: 32px; }
+.cl-button.hero__cta .cl-button__text, .cl-button.orc__cta .cl-button__text { font-size: 15px; }
+.cl-button.hero__cta .cl-button__icon, .cl-button.orc__cta .cl-button__icon { width: 38px; height: 38px; }
+@media (prefers-reduced-motion: reduce) { .cl-button { animation: none; } }
+
+/* 04/11 10h (Camilo, voz): "o botão não está muito legível". Vale para todo .cl-button (menu, fixo, hero, Orçamento):
+   fundo escuro + texto osso + borda vermelha; o vermelho cheio fica só no hover. Sem pulso neon. */
+.cl-button { color: var(--cl-bone); box-shadow: none; animation: none; }
+.cl-button::before { background: linear-gradient(135deg, #FF6A5E, #8E1A1A); }
+.cl-button::after { background: #141315; }
+.cl-button .cl-button__text { color: var(--cl-bone); }
+.cl-button .cl-button__icon { background: var(--cl-blood); color: #0B0B0C; }
+@media (hover: hover) and (pointer: fine) {
+  .cl-button:hover { color: #0B0B0C; box-shadow: 0 0 36px rgba(224, 38, 28, .55); }
+  .cl-button:hover::after { background-color: var(--cl-blood); }
+  .cl-button:hover .cl-button__text { color: #0B0B0C; }
+  .cl-button:hover .cl-button__icon { background: #0B0B0C; color: var(--cl-blood); }
+}

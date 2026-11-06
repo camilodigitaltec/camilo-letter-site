@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+_backup/
+*.env
+*.env.*
+.env
+qa/shots/
+qa/**/*.png
+qa/**/*.webp
+_elementos/
+*.log
+.DS_Store
+Thumbs.db

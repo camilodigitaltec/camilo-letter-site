@@ -1,0 +1,14 @@
+{
+  "_nota": "Repaginacao 03/11 (fatia C): TUDO EXEMPLO. categoria em prints|telas|quadros|roupas. Nome, tamanho, imagem e preco reais [A CARREGAR] pelo Camilo. preco_brl null = 'preco a confirmar' e seletor de moeda oculto enquanto nenhum item tiver preco numerico. imagem: caminho em /img/ (null = slot EM BREVE). exemplo:false tira o selo. marca: \"Temet Nosce\" mostra o selo da marca (Temet Nosce vive so no shop ate ter site proprio).",
+  "produtos": [
+    { "id": "pr01", "categoria": "prints", "nome_pt": "Print · lettering", "nome_en": "Print · lettering", "tamanho": null, "imagem": null, "preco_brl": null, "exemplo": true },
+    { "id": "pr02", "categoria": "prints", "nome_pt": "Print · ornamental", "nome_en": "Print · ornamental", "tamanho": null, "imagem": null, "preco_brl": null, "exemplo": true },
+    { "id": "te01", "categoria": "telas", "nome_pt": "Tela · lettering", "nome_en": "Canvas · lettering", "tamanho": null, "imagem": null, "preco_brl": null, "exemplo": true },
+    { "id": "te02", "categoria": "telas", "nome_pt": "Tela · ornamental", "nome_en": "Canvas · ornamental", "tamanho": null, "imagem": null, "preco_brl": null, "exemplo": true },
+    { "id": "qu01", "categoria": "quadros", "nome_pt": "Quadro emoldurado · lettering", "nome_en": "Framed artwork · lettering", "tamanho": null, "imagem": null, "preco_brl": null, "exemplo": true },
+    { "id": "qu02", "categoria": "quadros", "nome_pt": "Quadro emoldurado · ornamental", "nome_en": "Framed artwork · ornamental", "tamanho": null, "imagem": null, "preco_brl": null, "exemplo": true },
+    { "id": "ro01", "categoria": "roupas", "marca": "Temet Nosce", "nome_pt": "Camiseta oversized", "nome_en": "Oversized T-shirt", "tamanho": null, "imagem": null, "preco_brl": null, "exemplo": true },
+    { "id": "ro02", "categoria": "roupas", "marca": "Temet Nosce", "nome_pt": "Moletom oversized", "nome_en": "Oversized hoodie", "tamanho": null, "imagem": null, "preco_brl": null, "exemplo": true }
+  ],
+  "temetNosce": { "imagem": null, "data_drop": null }
+}

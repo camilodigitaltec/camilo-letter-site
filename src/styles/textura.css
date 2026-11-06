@@ -1,0 +1,11 @@
+/* Fatia G (03/11): textura e profundidade no modelo Schwarzmaler. Tudo ASSADO em imagem: sem filter/blend/mask.
+   (a) faixas alternadas: chumbo (hero, orçamento, portfólio) × void (agenda, quem sou, sessões, shop teaser);
+   (b) vinheta assada (vinheta.webp, alpha) como ::after de cada seção, z -1 dentro de isolation: fica acima do fundo
+       da seção e abaixo de todo o conteúdo, então nunca escurece texto;
+   (c) grão fino assado (grao-cartao.webp, opacidade .18 já no alpha) nos cartões do Shop e nos passos do Orçamento. */
+main > section { position: relative; isolation: isolate; }
+main > section::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(/img/vinheta.webp) center / 100% 100% no-repeat; }
+#orcamento.orc, #portfolio.pf { background: var(--cl-chumbo) url(/img/fundo-chumbo.webp) center / cover no-repeat; }
+#datas.datas, #quem-sou.qs, #sessoes.ses, #shop.steaser { background: var(--cl-void) url(/img/fundo-void.webp) center / cover no-repeat; }
+.orc__passo { background-image: url(/img/grao-cartao.webp); background-size: 256px 256px; }
+.pcard__in { background: url(/img/grao-cartao.webp) 0 0 / 256px 256px padding-box, linear-gradient(var(--cl-bg-2), var(--cl-bg-2)) padding-box, var(--cl-chrome-grad) border-box; }

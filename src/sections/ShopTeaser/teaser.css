@@ -1,0 +1,53 @@
+/* ShopTeaser v2 · home (REPAGINACAO-v2 §4/§7 painel-cyber). Palavra vazada = -webkit-text-stroke (texto).
+   brutal chrome 70vh atrás sangrando pela direita (parallax .15, só transform). Sem filter/blend/mask/clip-path. */
+.steaser { position: relative; overflow: hidden; padding: 140px 0 200px; color: var(--cl-fg); }
+.steaser .vazada { font-family: var(--cl-font-display); font-weight: 700; line-height: .8; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px var(--cl-line-strong); white-space: nowrap; pointer-events: none; user-select: none; }
+.steaser__word { position: absolute; z-index: 0; left: -2vw; top: 60px; font-size: 30vw; }
+.steaser__brutal { position: absolute; z-index: 0; right: -14vw; top: 50%; height: 70vh; width: auto; margin-top: -35vh; opacity: .9; pointer-events: none; will-change: transform; }
+.steaser__in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 74fr); gap: 56px; align-items: start; }
+.steaser__head { position: sticky; top: 120px; }
+.steaser__lead { margin-top: 24px; font-size: 20px; line-height: 1.45; color: var(--cl-fg); }
+.steaser__nota { margin-top: 48px; max-width: 26ch; font-size: 18px; line-height: 1.5; color: var(--cl-fg-60); }
+.steaser__cta { margin-top: 48px; }
+.steaser__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 8px; align-items: start; }
+.steaser__row .pcard:nth-child(2) { margin-top: 32px; }
+.steaser__row .pcard:nth-child(3) { margin-top: 64px; }
+.steaser__row .pcard:nth-child(4) { margin-top: 96px; }
+.steaser__row .pcard__name { font-size: 18px; }
+@media (max-width: 1023px) {
+  .steaser { padding: 80px 0 96px; }
+  .steaser__word { top: 40px; font-size: 38vw; }
+  .steaser__brutal { height: 52vh; margin-top: -26vh; right: -40vw; top: 38%; opacity: .55; }
+  .steaser__in { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .steaser__head { position: relative; top: 0; }
+  .steaser__nota { margin-top: 24px; }
+  .steaser__cta { margin-top: 28px; width: 100%; }
+  .steaser__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .steaser__row .pcard:nth-child(n) { margin-top: 0; }
+  .steaser__row .pcard__name { font-size: 16px; }
+  .steaser__row .pcard__body { padding: 12px; }
+}
+
+/* Fatia H: espinho em V girando (vídeo alpha, 50vh) à direita, atrás dos cartões, no lugar do raio. */
+.steaser__espinho { z-index: 0; right: -3vw; top: 50%; height: 50vh; width: auto; aspect-ratio: 406 / 720; margin-top: -25vh; background: transparent; object-fit: contain; opacity: .9; }
+@media (max-width: 1023px) { .steaser__espinho { right: -8vw; top: auto; bottom: 6%; height: 40vh; margin-top: 0; opacity: .55; } }
+/* Fatia H: faixa de fundo em vídeo (metal líquido), full-bleed, opacidade .55 + véu. Sem filter/blend. */
+/* 04/11: faixa de metal líquido removida do Shop (fica só no rodapé, pedido do Camilo). */
+
+/* ===== Fatia J (03/11): régua do Orçamento — título 11vw à esquerda (linha inteira), texto ≤ 60%, brutal chrome à direita
+   flutuando; nomes em caixa-alta Bodoni; "Ver o shop" com o botão novo. ===== */
+.steaser { padding: 120px 0 160px; }
+.steaser__in { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+.steaser__head { position: relative; top: 0; max-width: 60%; }
+.steaser__h2 { font-size: clamp(64px, 11vw, 180px); line-height: .9; }
+.steaser__nota { max-width: 40ch; margin-top: 24px; }
+.steaser__brutal { right: -4vw; top: 120px; margin-top: 0; height: 64vh; opacity: 1; }
+.steaser__row .pcard__name, .steaser .pcard__name { font-family: var(--cl-font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 15px; }
+@media (max-width: 1023px) {
+  .steaser { padding: 72px 0 96px; }
+  .steaser__in { gap: 40px; }
+  .steaser__head { max-width: none; }
+  .steaser__h2 { font-size: clamp(56px, 17vw, 96px); }
+  .steaser__brutal { top: 40px; right: -30vw; height: 40vh; opacity: .55; }
+  .steaser__row .pcard__name { font-size: 13px; }
+}

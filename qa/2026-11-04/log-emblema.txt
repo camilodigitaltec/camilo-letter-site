@@ -1,0 +1,166 @@
+{
+  "telas": {
+    "390": {
+      "vw": 390,
+      "vh": 844,
+      "scrollWidthMax": 390,
+      "semRolagemHorizontal": true,
+      "alturaPagina": 13097,
+      "agendaPin": false,
+      "agendaCanvas": true,
+      "videos": [
+        {
+          "cls": "hero__anel",
+          "src": "anel-neon.webm",
+          "ready": 4,
+          "w": 1080,
+          "h": 608
+        },
+        {
+          "cls": "datas__esp",
+          "src": "espinhoV-giro.webm",
+          "ready": 4,
+          "w": 406,
+          "h": 720
+        },
+        {
+          "cls": "e-obj ses__lamina",
+          "src": "lamina-giro.webm",
+          "ready": 4,
+          "w": 406,
+          "h": 720
+        },
+        {
+          "cls": "pf__esc",
+          "src": "escultura-giro.webm",
+          "ready": 4,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "cls": "e-obj steaser__espinho",
+          "src": "espinhoV-giro.webm",
+          "ready": 4,
+          "w": 406,
+          "h": 720
+        },
+        {
+          "cls": "rodape__video",
+          "src": "tex-rodape.webm",
+          "ready": 4,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "cls": "",
+          "src": "estrela-guia.webm",
+          "ready": 4,
+          "w": 480,
+          "h": 480
+        }
+      ],
+      "metalLiquido": [],
+      "quemSou": {
+        "foto": "story-retrato-600.webp",
+        "espinho": "espinhos-2k.webp",
+        "espinhoW": 1600
+      },
+      "orcamento": {
+        "cards": 4,
+        "sticky": "sticky",
+        "textos": [
+          "Você me conta a ideia pelo formulário: o que quer tatuar, em",
+          "Eu leio o pedido e respondo com o valor, o tempo de sessão e",
+          "Para garantir a data, um sinal. Valor e forma de pagamento: ",
+          "Com o sinal confirmado, a data fica marcada. Os últimos deta"
+        ]
+      },
+      "fps": 113
+    },
+    "1440": {
+      "vw": 1440,
+      "vh": 900,
+      "scrollWidthMax": 1440,
+      "semRolagemHorizontal": true,
+      "alturaPagina": 14823,
+      "agendaPin": true,
+      "agendaCanvas": true,
+      "videos": [
+        {
+          "cls": "hero__anel",
+          "src": "anel-neon.webm",
+          "ready": 4,
+          "w": 1080,
+          "h": 608
+        },
+        {
+          "cls": "datas__esp",
+          "src": "espinhoV-giro.webm",
+          "ready": 4,
+          "w": 406,
+          "h": 720
+        },
+        {
+          "cls": "e-obj ses__lamina",
+          "src": "lamina-giro.webm",
+          "ready": 4,
+          "w": 406,
+          "h": 720
+        },
+        {
+          "cls": "pf__esc",
+          "src": "escultura-giro.webm",
+          "ready": 4,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "cls": "e-obj steaser__espinho",
+          "src": "espinhoV-giro.webm",
+          "ready": 4,
+          "w": 406,
+          "h": 720
+        },
+        {
+          "cls": "rodape__video",
+          "src": "tex-rodape.webm",
+          "ready": 4,
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "cls": "",
+          "src": "estrela-guia.webm",
+          "ready": 4,
+          "w": 480,
+          "h": 480
+        }
+      ],
+      "metalLiquido": [],
+      "quemSou": {
+        "foto": "story-retrato-600.webp",
+        "espinho": "espinhos-2k.webp",
+        "espinhoW": 1600
+      },
+      "orcamento": {
+        "cards": 4,
+        "sticky": "sticky",
+        "textos": [
+          "Você me conta a ideia pelo formulário: o que quer tatuar, em",
+          "Eu leio o pedido e respondo com o valor, o tempo de sessão e",
+          "Para garantir a data, um sinal. Valor e forma de pagamento: ",
+          "Com o sinal confirmado, a data fica marcada. Os últimos deta"
+        ]
+      },
+      "agendaRoloY": "matrix(1, 0, 0, 1, 0, -497)",
+      "escultura": {
+        "top": 126,
+        "h": 648,
+        "paused": false,
+        "t": 4.9
+      },
+      "fps": 78
+    }
+  },
+  "erros": []
+}

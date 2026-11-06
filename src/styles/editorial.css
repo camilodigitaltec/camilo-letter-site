@@ -1,0 +1,33 @@
+/* Kit de microtipografia editorial (SINNER) · REPAGINACAO-v2 §2 "Microtipografia". Só CSS/HTML, sem filter. */
+.ed-cantos { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.ed-cruz { position: absolute; width: 12px; height: 12px; }
+.ed-cruz::before, .ed-cruz::after { content: ''; position: absolute; background: var(--cl-blood); }
+.ed-cruz::before { left: 0; right: 0; top: 50%; height: 1px; margin-top: -.5px; }
+.ed-cruz::after { top: 0; bottom: 0; left: 50%; width: 1px; margin-left: -.5px; }
+.ed-cruz--tl { left: 24px; top: 24px; } .ed-cruz--tr { right: 24px; top: 24px; }
+.ed-cruz--bl { left: 24px; bottom: 24px; } .ed-cruz--br { right: 24px; bottom: 24px; }
+@media (max-width: 1023px) { .ed-cruz--tl, .ed-cruz--bl { left: 12px; } .ed-cruz--tr, .ed-cruz--br { right: 12px; } .ed-cruz--tl, .ed-cruz--tr { top: 12px; } .ed-cruz--bl, .ed-cruz--br { bottom: 12px; } }
+
+/* Filete vermelho 1px acima do h2 */
+.filete-blood { position: relative; padding-top: 18px; }
+.filete-blood::before { content: ''; position: absolute; left: 0; top: 0; width: min(160px, 40%); height: 1px; background: var(--cl-blood); }
+
+/* Verbete de dicionário (coluna estreita) */
+.verbete { max-width: 300px; color: var(--cl-fg); }
+.verbete__termo { margin: 0; font-family: var(--cl-font-display); font-weight: 700; font-size: 22px; letter-spacing: .12em; line-height: 1.1; color: var(--cl-blood); text-transform: uppercase; }
+.verbete__fon { margin: 4px 0 0; font-family: var(--cl-font-text); font-style: italic; font-size: 16px; color: var(--cl-blood); }
+.verbete__classe { font-style: italic; margin-left: .4em; color: var(--cl-fg-60); }
+.verbete__def { margin: 10px 0 0; font-family: var(--cl-font-text); font-size: 15px; line-height: 1.5; color: var(--cl-fg-60); }
+.verbete__def .ex-seal { position: static; display: inline-flex; margin-left: 6px; vertical-align: middle; font-size: 10px; padding: 2px 8px; }
+
+/* Seta com linha apontando para um CTA */
+.seta-linha { display: inline-flex; align-items: center; gap: 12px; }
+.seta-linha::before { content: ''; flex: none; width: 48px; height: 1px; background: var(--cl-blood); }
+.seta-linha__p { color: var(--cl-blood); }
+
+/* Palavra gigante vazada atrás da seção */
+.vazada {
+  position: absolute; left: 50%; top: 0; z-index: 0; transform: translateX(-50%); pointer-events: none; user-select: none;
+  font-family: var(--cl-font-display); font-weight: 700; font-size: 30vw; line-height: .8; white-space: nowrap; text-transform: uppercase;
+  color: transparent; -webkit-text-stroke: 1px var(--cl-line);
+}

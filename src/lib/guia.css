@@ -1,0 +1,11 @@
+/* Estrela-guia v2 (src/lib/guia.js). Fatia G: vídeo estrela-guia.webm (alpha) 120/72 px; sombra assada removida. Movimento reduzido: cyber/estrela.webp. Só transform/opacity.
+   Camadas dentro do #app: --fundo (z -1, atrás das seções; aparece no hero transparente), --meio (z 0, sobre o fundo e atrás de retrato/cartões), sem classe = frente (z 35, abaixo do nav). */
+.guia2 { position: fixed; left: 0; top: 0; z-index: 35; width: 120px; height: 120px; margin: -60px 0 0 -60px; pointer-events: none; will-change: transform; }
+.guia2--fundo { z-index: -1; }
+.guia2--meio { z-index: 0; }
+.guia2__giro { width: 100%; height: 100%; will-change: transform, opacity; }
+.guia2__giro img, .guia2__giro video { display: block; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+@media (max-width: 1023px) { .guia2 { width: 72px; height: 72px; margin: -36px 0 0 -36px; } }
+html.guia-on .orc__passo::before { display: none; }
+/* v2-K: estrela sempre em pé (sem rotação Z); item marcado pela estrela. Contorno via outline. */
+#datas .row.is-guia, #sessoes .ses__card.is-guia { outline: 1px solid var(--cl-blood); outline-offset: 4px; }

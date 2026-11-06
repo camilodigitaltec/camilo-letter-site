@@ -1,0 +1,59 @@
+/* Rodapé · DESIGN §5.9 · 03/11: vídeo de textura do Flow (papel amassado → metal líquido → scanlines) em tela cheia como fundo, pedido do Camilo */
+.rodape { position: relative; margin-top: 80px; overflow: hidden; isolation: isolate; }
+.rodape__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .6; }
+.rodape__veu { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--cl-bg) 0%, rgba(11,11,12,.35) 30%, rgba(11,11,12,.55) 100%); pointer-events: none; }
+.rodape .container { position: relative; z-index: 1; }
+.rodape__in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 120px 0 64px; align-items: start; }
+.rodape__wm { display: flex; align-items: center; gap: 12px; }
+.rodape__wm .orn { width: 20px; height: 20px; color: var(--cl-blood); }
+.rodape .rule2 { border-color: var(--cl-bone); }
+.rodape__wmt { font-family: var(--cl-font-display); font-weight: 700; font-variation-settings: 'opsz' 22; font-size: 28px; letter-spacing: -.01em; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+.rodape__wmt > span { display: inline-block; transform: scaleY(1.22); transform-origin: 50% 100%; }
+.rodape__tag { margin-top: 12px; font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.rodape__b ul { display: flex; flex-direction: column; align-items: flex-start; }
+.rodape__b .tlink { font-size: 14px; letter-spacing: .16em; }
+.rodape__c { text-align: right; }
+.rodape__copy { font-weight: 700; font-size: 14px; letter-spacing: .16em; line-height: 48px; }
+.rodape__sign { font-style: italic; font-size: 16px; color: var(--cl-fg-60); }
+
+@media (max-width: 1023px) {
+  .rodape { margin-top: 48px; }
+  .rodape__in { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 48px 0 24px; gap: 24px; }
+  .rodape__b ul { align-items: center; }
+  .rodape__c { text-align: center; }
+  .rodape__wm { justify-content: center; }
+}
+
+/* Revisão 04/11 12h (Camilo): nome na gótica dos títulos (tratamento dos h2) + escultura chrome girando à direita da marca. */
+.rodape__wmt { font-family: var(--cl-font-gothic); font-weight: 400; font-variation-settings: normal; font-size: 56px; letter-spacing: 0; text-transform: none; color: var(--cl-bone); line-height: 1; }
+.rodape__wmt > span { transform: scaleY(1.24); }
+.rodape__in { position: relative; }
+.rodape__a { position: relative; z-index: 1; }
+.rodape__esc { position: absolute; z-index: 0; left: 30%; top: 24px; height: 34vh; width: auto; aspect-ratio: 1280 / 720; max-width: 40vw; object-fit: contain; background: transparent; pointer-events: none; }
+.rodape__b, .rodape__c { position: relative; z-index: 1; }
+@media (max-width: 1023px) {
+  .rodape__wmt { font-size: 36px; }
+  .rodape__esc { position: relative; left: auto; top: auto; height: 24vh; max-width: 100%; margin: 0 auto; order: 0; }
+  .rodape__a { order: -1; }
+}
+/* escultura em fluxo (coluna própria entre a marca e os links), sem sobrepor texto */
+@media (min-width: 1024px) {
+  .rodape__in { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 48px; align-items: center; padding: 72px 0 56px; }
+  .rodape__a { order: 0; } .rodape__esc { order: 1; position: relative; left: auto; top: auto; justify-self: center; max-width: 100%; }
+  .rodape__b { order: 2; } .rodape__c { order: 3; }
+}
+
+/* 04/11 13h30 (Camilo, voz): objeto novo "rodapé.mp4" (cortado a partir de 1,5 s, com alpha) À ESQUERDA do nome, no lugar da
+   escultura. Vertical (405×720): 36vh de altura no desktop, 22vh no celular. */
+.rodape__esc--objeto { aspect-ratio: 405 / 720; height: 36vh; max-width: none; width: auto; order: -1; justify-self: start; margin-right: -8px; }
+@media (min-width: 1024px) { .rodape__in { grid-template-columns: auto auto minmax(0, 1fr) auto; } .rodape__a { order: 0; } }
+@media (max-width: 1023px) { .rodape__esc--objeto { height: 22vh; order: -1; margin: 0 auto; } }
+/* 15h30 (Camilo): o objeto girando do rodapé em PRIMEIRO PLANO, com sombra de profundidade por baixo (radial no
+   invólucro; vídeo não aceita pseudo-elemento, e filter custa fps na GPU integrada). */
+.rodape__in { isolation: isolate; }
+.rodape__escw { position: relative; z-index: 3; display: block; order: -1; justify-self: start; line-height: 0; }
+.rodape__escw::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 56%; width: 150%; height: 70%; translate: -50% -50%; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .55) 45%, rgba(0, 0, 0, 0) 100%); }
+.rodape__esc--objeto { position: relative; z-index: 1; aspect-ratio: 405 / 720; height: 36vh; width: auto; max-width: none; margin: 0; }
+.rodape__a { position: relative; z-index: 2; }
+@media (max-width: 1023px) { .rodape__escw { order: -1; justify-self: center; } .rodape__esc--objeto { height: 22vh; } }

@@ -1,0 +1,432 @@
+{
+ "salto": {
+  "maior": 95,
+  "onde": {
+   "y": 8400,
+   "d": 95,
+   "de": "portfolio",
+   "para": "portfolio"
+  },
+  "acima120": []
+ },
+ "cob1440": [
+  {
+   "quem": "ESPIRAL",
+   "txt": "Resposta",
+   "el": "span.",
+   "y": 3240,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Preparo",
+   "el": "h3.cap ses__t",
+   "y": 6840,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Orientações para antes da",
+   "el": "p.ses__p",
+   "y": 6840,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "[A CARREGAR]",
+   "el": "span.ph",
+   "y": 6840,
+   "tz": "auto/static",
+   "vazio": true
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Orientações de preparo do",
+   "el": "span.",
+   "y": 6840,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "[A CARREGAR]",
+   "el": "span.ph",
+   "y": 7200,
+   "tz": "auto/static",
+   "vazio": true
+  },
+  {
+   "quem": "GUIA",
+   "txt": "Portfólio",
+   "el": "span.",
+   "y": 7560,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "GUIA",
+   "txt": "8",
+   "el": "span.pf__chip-n",
+   "y": 7920,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Costas",
+   "el": "span.pf__nw",
+   "y": 10440,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Sessões:",
+   "el": "span.pf__nw",
+   "y": 10440,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Tronco",
+   "el": "span.pf__nw",
+   "y": 10440,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "·",
+   "el": "p.cap pf__cap1",
+   "y": 10440,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Sessões:",
+   "el": "span.pf__nw",
+   "y": 10440,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Tronco",
+   "el": "span.pf__nw",
+   "y": 10800,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "·",
+   "el": "p.cap pf__cap1",
+   "y": 10800,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Dark Ornamental",
+   "el": "span.pf__nw",
+   "y": 10800,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Sessões:",
+   "el": "span.pf__nw",
+   "y": 10800,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "[A CARREGAR]",
+   "el": "span.pf__nw",
+   "y": 10800,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "GUIA",
+   "txt": "Print · lettering",
+   "el": "h3.pcard__name",
+   "y": 11880,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "GUIA",
+   "txt": "Preço a confirmar",
+   "el": "span.",
+   "y": 11880,
+   "tz": "auto/static",
+   "vazio": false
+  }
+ ],
+ "cob390": [
+  {
+   "quem": "ESPIRAL",
+   "txt": "29 OUT",
+   "el": "span.hero__d",
+   "y": 0,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Amsterdã",
+   "el": "p.cap row__city",
+   "y": 1690,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "18",
+   "el": "span.row__dt",
+   "y": 1690,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "04",
+   "el": "p.cap row__n",
+   "y": 1690,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Espanha",
+   "el": "span.",
+   "y": 1690,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Barcelona",
+   "el": "p.cap row__city",
+   "y": 1690,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "05",
+   "el": "p.cap row__n",
+   "y": 1690,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Brasil",
+   "el": "span.",
+   "y": 1690,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "05",
+   "el": "p.cap row__n",
+   "y": 2028,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Brasil",
+   "el": "span.",
+   "y": 2028,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Agenda reabre pelo formul",
+   "el": "p.cap row__city",
+   "y": 2028,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Pedir orçamento →",
+   "el": "a.tlink",
+   "y": 2028,
+   "tz": "auto/relative",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Vagas limitadas.",
+   "el": "p.datas__note",
+   "y": 2028,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Data",
+   "el": "span.",
+   "y": 3042,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "S",
+   "el": "span.dropcap",
+   "y": 4394,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "[A CARREGAR]",
+   "el": "span.ph ph--inline",
+   "y": 4394,
+   "tz": "auto/static",
+   "vazio": true
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "[A CARREGAR]",
+   "el": "span.ph",
+   "y": 4394,
+   "tz": "auto/static",
+   "vazio": true
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Preparo",
+   "el": "h3.cap ses__t",
+   "y": 7098,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "[A CARREGAR]",
+   "el": "span.ph",
+   "y": 7098,
+   "tz": "auto/static",
+   "vazio": true
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "VI",
+   "el": "span.ses__num",
+   "y": 7098,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Cuidados",
+   "el": "h3.cap ses__t",
+   "y": 7098,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Orientações para depois d",
+   "el": "p.ses__p",
+   "y": 7098,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "[A CARREGAR]",
+   "el": "span.ph",
+   "y": 7436,
+   "tz": "auto/static",
+   "vazio": true
+  },
+  {
+   "quem": "GUIA",
+   "txt": "Ombro",
+   "el": "span.pf__chip-t",
+   "y": 7774,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Pescoço",
+   "el": "span.pf__nw",
+   "y": 9802,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Sessões:",
+   "el": "span.pf__nw",
+   "y": 9802,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Tronco",
+   "el": "span.pf__nw",
+   "y": 9802,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "·",
+   "el": "p.cap pf__cap1",
+   "y": 9802,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Sessões:",
+   "el": "span.pf__nw",
+   "y": 9802,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "ESPIRAL",
+   "txt": "Sessões:",
+   "el": "span.pf__nw",
+   "y": 10140,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "GUIA",
+   "txt": "Roupas",
+   "el": "p.cap pcard__cat",
+   "y": 11154,
+   "tz": "auto/static",
+   "vazio": false
+  },
+  {
+   "quem": "GUIA",
+   "txt": "Camiseta oversized",
+   "el": "h3.pcard__name",
+   "y": 11154,
+   "tz": "auto/static",
+   "vazio": false
+  }
+ ]
+}

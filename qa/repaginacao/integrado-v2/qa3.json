@@ -1,0 +1,191 @@
+{
+ "chips": {
+  "tudo": 8,
+  "prints": 2,
+  "telas": 2,
+  "quadros": 2,
+  "roupas": 2
+ },
+ "selosRoupas": [
+  "TEMET NOSCE",
+  "TEMET NOSCE"
+ ],
+ "cardsRoupas": 2,
+ "dialogo": {
+  "abriu": true,
+  "focoDentro": {
+   "tag": "button",
+   "cls": "pdlg__x",
+   "data": null,
+   "noDialogo": true,
+   "outline": "none 3px rgb(246, 243, 236)",
+   "sombra": "none",
+   "focoVisivel": false,
+   "txt": "×Fechar"
+  },
+  "fechou": true,
+  "focoVolta": "ro01",
+  "opener": "ro01"
+ },
+ "tecladoShop": {
+  "chegouChip": {
+   "tag": "button",
+   "cls": "shop__chip cap",
+   "data": "tudo",
+   "noDialogo": false,
+   "outline": "solid 2px rgb(224, 38, 28)",
+   "sombra": "rgba(224, 38, 28, 0.45) 0px 0px 24px 0px",
+   "focoVisivel": true,
+   "txt": "Tudo"
+  },
+  "chegouBotao": {
+   "tag": "button",
+   "cls": "pcard__open",
+   "data": "pr01",
+   "noDialogo": false,
+   "outline": "solid 2px rgb(224, 38, 28)",
+   "sombra": "none",
+   "focoVisivel": true,
+   "txt": "Ver peça: Print · letteri"
+  },
+  "dialogoAbriu": true,
+  "focoNoDialogo": {
+   "tag": "button",
+   "cls": "pdlg__x",
+   "data": null,
+   "noDialogo": true,
+   "outline": "solid 2px rgb(224, 38, 28)",
+   "sombra": "none",
+   "focoVisivel": true,
+   "txt": "×Fechar"
+  },
+  "focoTab": {
+   "tag": "a",
+   "cls": "cl-button pdlg__cta",
+   "data": null,
+   "noDialogo": true,
+   "outline": "solid 2px rgb(224, 38, 28)",
+   "sombra": "none",
+   "focoVisivel": true,
+   "txt": "Pedir pelo formulário"
+  }
+ },
+ "errosShop": [],
+ "linkTeaser": [
+  "/shop/?lang=pt | Ver o shop"
+ ],
+ "linkChegouEm": "http://localhost:5197/shop/?lang=pt",
+ "linkTitulo": "Shop · Camilo Letter",
+ "reduzido": {
+  "hero": {
+   "visivel": true,
+   "op": "1",
+   "rect": [
+    0,
+    171,
+    1440,
+    242
+   ],
+   "loader": false
+  },
+  "guiaForaDoOrc": [
+   {
+    "g": {
+     "x": 0,
+     "y": 0,
+     "trecho": "hero"
+    },
+    "op": "0",
+    "rot": "none"
+   },
+   {
+    "g": {
+     "x": 0,
+     "y": 0,
+     "trecho": "hero"
+    },
+    "op": "0",
+    "rot": "none"
+   },
+   {
+    "g": {
+     "x": 0,
+     "y": 0,
+     "trecho": "hero"
+    },
+    "op": "0",
+    "rot": "none"
+   },
+   {
+    "g": {
+     "x": 93,
+     "y": 482,
+     "trecho": "orcamento"
+    },
+    "op": "1",
+    "rot": "none"
+   }
+  ],
+  "guiaPassos": [
+   {
+    "n": 1,
+    "a": "{\"x\":44,\"y\":450,\"trecho\":\"orcamento\"}",
+    "aposScroll25": "{\"x\":44,\"y\":425,\"trecho\":\"orcamento\"}",
+    "op": "1"
+   },
+   {
+    "n": 3,
+    "a": "{\"x\":142,\"y\":450,\"trecho\":\"orcamento\"}",
+    "aposScroll25": "{\"x\":142,\"y\":425,\"trecho\":\"orcamento\"}",
+    "op": "1"
+   }
+  ],
+  "retrato": {
+   "shards": 12,
+   "isShards": false,
+   "transformsUnicos": [
+    "none|none"
+   ],
+   "rect": [
+    576,
+    720
+   ],
+   "opPic": "1"
+  },
+  "anel": [
+   "rotateY(-12deg)",
+   "rotateY(-12deg)"
+  ],
+  "anel2": [
+   "rotateY(-12deg)",
+   "rotateY(-12deg)"
+  ],
+  "erros": []
+ },
+ "tecladoHome": {
+  "cta": {
+   "tag": "a",
+   "cls": "cl-button hero__cta",
+   "data": null,
+   "noDialogo": false,
+   "outline": "solid 2px rgb(224, 38, 28)",
+   "sombra": "none",
+   "focoVisivel": true,
+   "txt": "Peça seu orçamento"
+  },
+  "tabs": 10,
+  "seq": [
+   "a.skip",
+   "a.nav__brand",
+   "a.",
+   "a.",
+   "a.",
+   "a.",
+   "button.",
+   "button.",
+   "a.cl-button",
+   "a.cl-button"
+  ],
+  "erros": []
+ }
+}

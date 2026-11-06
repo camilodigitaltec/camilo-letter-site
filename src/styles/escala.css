@@ -1,0 +1,30 @@
+/* 06/11 (pedido 20261106-camilo-letter-site-1 E3): varredura de subtítulos/kickers. Nenhum texto funcional < 14 px no
+   desktop e < 13 px no celular. Prefixo `html body` para vencer o CSS das seções (carregado antes ou depois). Nav,
+   botao.css e selos EXEMPLO (.ph, .tn__ph, .pcard__marca) não mudam. Onde já era maior, não reduz. */
+html body .kicker { font-size: 20px; letter-spacing: .26em; }
+html body .qs__vb { font-size: 20px; }
+html body .ses__intro, html body .shop__lead, html body .steaser__lead, html body .orc__txt { font-size: 22px; line-height: 1.5; }
+html body .qs__p { font-size: 22px; line-height: 1.5; }
+html body .orc__quem, html body .pf__glabel, html body .shop__lbl { font-size: 15px; }
+html body .pcard__cat, html body .pdlg__cat, html body .pdlg__dl dt { font-size: 15px; }
+html body .pf__cap1, html body .pf__dlg-cap { font-size: 17px; }
+html body .pf__cap2, html body .pf__vazio-sub { font-size: 14px; }
+html body .pf__total, html body .pf__mostrando, html body .shop__count, html body .orc__idx { font-size: 16px; }
+html body .pf__chip, html body .pf__grupo .pf__chip, html body .shop__chip { font-size: 14px; min-height: 40px; }
+html body .pf__chip-n { font-size: 14px; }
+html body .pcard__open { font-size: 14px; }
+html body .rodape__tag, html body .rodape__b .tlink, html body .rodape__copy { font-size: 14px; }
+@media (max-width: 1023px) {
+  html body .kicker, html body .qs__vb { font-size: 15px; }
+  html body .ses__intro, html body .shop__lead, html body .steaser__lead, html body .orc__txt, html body .qs__p { font-size: 18px; }
+  html body .orc__quem, html body .pf__glabel, html body .shop__lbl, html body .pcard__cat, html body .pdlg__cat, html body .pdlg__dl dt { font-size: 14px; }
+  html body .pf__cap1, html body .pf__dlg-cap { font-size: 15px; }
+  html body .pf__cap2, html body .pf__vazio-sub { font-size: 13px; }
+  html body .pf__total, html body .pf__mostrando, html body .shop__count, html body .orc__idx { font-size: 14px; }
+  html body .pf__chip, html body .pf__grupo .pf__chip, html body .shop__chip, html body .pf__chip-n, html body .pcard__open { font-size: 13px; }
+  html body .rodape__tag, html body .rodape__b .tlink, html body .rodape__copy { font-size: 13px; }
+  html body .steaser__row .pcard__name { font-size: 14px; }
+}
+
+/* 06/11 Rodada 2: links de texto 13 → 14 px no desktop. */
+@media (min-width: 1024px) { html body a.tlink, html body button.tlink { font-size: 14px; } }

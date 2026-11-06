@@ -1,0 +1,189 @@
+/* Portfólio filtrável · DESIGN §5.7. Só cores do DS; sem filter/blend/mask/clip-path; animação só transform/opacity. */
+.pf { padding: 80px 0; margin-top: 80px; }
+
+/* Cabeçalho: bússola (par) · h2 · bússola, arabesco atrás (z 1) */
+.pf__head { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 24px; }
+.pf__arab { position: absolute; left: 50%; top: -8px; width: 420px; height: 148px; margin-left: -210px; color: var(--cl-fg); opacity: .5; pointer-events: none; z-index: 0; }
+.pf__title { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; }
+.pf__compass { width: 28px; height: 28px; }
+.pf__h2 > span { transform-origin: 50% 100%; }
+.pf__total { position: relative; z-index: 2; margin-top: 16px; font-size: 15px; line-height: 1.2; }
+
+/* Filtros: três linhas, rótulo 120 px à esquerda + chips */
+.pf__filtros { margin-top: 48px; display: grid; gap: 16px; }
+.pf__grupo { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 16px; }
+.pf__glabel { font-weight: 700; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; line-height: 1.2; }
+.pf__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf__chip {
+  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; flex: none;
+  border: 1px solid var(--cl-line-strong); border-radius: 12px; background: var(--cl-bg-2); color: var(--cl-fg);
+  font-family: var(--cl-font-display); font-weight: 700; font-variation-settings: 'opsz' 14; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; line-height: 1; white-space: nowrap;
+}
+.pf__chip-n { font-family: var(--cl-font-text); font-weight: 700; font-size: 12px; letter-spacing: .08em; }
+.pf__chip-n::before { content: '·'; margin-right: 8px; }
+.pf__chip.is-zero { border-style: dashed; }
+.pf__chip[aria-pressed="true"] { background: var(--cl-bg-3); color: var(--cl-fg); border: 1px solid var(--cl-blood); box-shadow: 0 0 0 1px var(--cl-blood), 0 0 18px var(--cl-blood-glow); }
+.pf__chip[aria-pressed="true"] .pf__chip-n { color: var(--cl-fg); } /* QA integrado 03/11: 3,9:1 em vermelho 12px; destaque fica na borda do chip */
+@media (hover: hover) and (pointer: fine) { .pf__chip:hover { border-color: var(--cl-fg); } }
+
+/* Linha de estado */
+.pf__status { margin-top: 24px; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--cl-rule); }
+.pf__mostrando { font-weight: 700; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; line-height: 1.2; }
+.pf__limpar[hidden] { display: none; }
+.pf .tlink { background: none; border: 0; padding: 0; }
+
+/* Grade: 3 × 384, gap 24, linha 40 */
+.pf__grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
+.pf__grid[hidden], .pf__item[hidden] { display: none; }
+.pf__card {
+  display: block; width: 100%; padding: 8px; border: 1px solid var(--cl-line); border-radius: 0;
+  background: var(--cl-bg-2); color: var(--cl-fg); box-shadow: var(--cl-shadow-card); cursor: zoom-in;
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.pf__mat { display: block; background: var(--cl-bg); }
+.pf__mat img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; }
+@media (hover: hover) and (pointer: fine) { .pf__card:hover { transform: translateY(-4px); box-shadow: var(--cl-shadow-lift); border-color: var(--cl-line-strong); } }
+.pf__cap1 { margin-top: 12px; font-size: 13px; line-height: 1.3; }
+.pf__nw { white-space: nowrap; }
+.pf__cap1, .pf__cap2 { overflow-wrap: normal; }
+.pf__cap2 { margin-top: 4px; font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.3; }
+
+/* Estado vazio */
+.pf__vazio { margin-top: 24px; min-height: 240px; padding: 32px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; border: 1px dashed var(--cl-line-strong); border-radius: 12px; }
+.pf__vazio[hidden] { display: none; }
+.pf__vazio-orn { width: 18px; height: 18px; }
+.pf__vazio-t { font-size: 20px; max-width: 52ch; }
+.pf__vazio-sub { font-size: 13px; line-height: 1.3; }
+.pf__vazio-sub[hidden] { display: none; }
+
+/* Foto ampliada (<dialog>): void + bone; Esc fecha, foco volta ao cartão */
+.pf__dlg { margin: auto; padding: 0; border: 0; background: transparent; color: var(--cl-fg); max-width: none; max-height: none; }
+.pf__dlg::backdrop { background: var(--cl-bg); opacity: .94; }
+.pf__dlg-in { position: relative; display: flex; flex-direction: column; align-items: center; padding: 56px 16px 16px; }
+.pf__dlg-img { display: block; width: auto; height: auto; max-height: calc(100vh - 140px); max-width: min(92vw, 720px); aspect-ratio: 4 / 5; object-fit: contain; background: var(--cl-bg); border: 1px solid var(--cl-line); }
+.pf__dlg-cap { margin-top: 16px; font-size: 13px; line-height: 1.3; color: var(--cl-bone); text-align: center; }
+.pf__dlg-x { position: absolute; top: 0; right: 16px; width: 48px; height: 48px; display: grid; place-items: center; border: 1.5px solid var(--cl-bone); border-radius: 12px; background: var(--cl-bg); color: var(--cl-bone); font-size: 28px; line-height: 1; }
+.pf__dlg :focus-visible { outline-color: var(--cl-bone); }
+
+@media (max-width: 1023px) {
+  .pf { padding: 48px 0; margin-top: 48px; }
+  .pf__arab { width: 300px; height: 106px; margin-left: -150px; top: 0; }
+  .pf__title { gap: 16px; }
+  .pf__compass { width: 22px; height: 22px; }
+  .pf__total { font-size: 14px; }
+  .pf__filtros { margin-top: 32px; gap: 20px; }
+  .pf__grupo { display: block; }
+  .pf__glabel { margin-bottom: 8px; }
+  /* Faixa de rolagem horizontal dentro do grupo, sem rolagem da página */
+  .pf__chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -24px; padding: 2px 24px 6px; scrollbar-width: none; }
+  .pf__chips::-webkit-scrollbar { display: none; }
+  .pf__chip { scroll-snap-align: start; }
+  .pf__grid { grid-template-columns: repeat(2, 1fr); gap: 24px 12px; }
+  .pf__card { padding: 6px; }
+  .pf__cap1 { font-size: 12px; margin-top: 10px; letter-spacing: .1em; }
+  .pf__cap2 { font-size: 11px; letter-spacing: .1em; }
+  .pf__vazio-t { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf__card:hover { transform: none !important; }
+  .pf__card { transition: none; }
+}
+
+/* ===== Repaginação v2 · fatia E: PORTFÓLIO vazado, tridente a nanquim, cartões com borda chrome, chips chanfrados ===== */
+.pf { position: relative; overflow: hidden; margin-top: 0; padding: 120px 0; background: #141315 url(/img/fundo-void.webp) center / cover; }
+.pf__vz { top: 48px; }
+.pf__in { position: relative; z-index: 1; }
+.pf__tri { z-index: 0; left: 50%; top: 50%; height: 40vh; width: auto; margin: -20vh 0 0 calc(-20vh * 386 / 884); opacity: .35; }
+.pf__h2 { font-size: clamp(72px, 12vw, 200px); white-space: nowrap; }
+.pf__h2 > span { transform: none; }
+.pf__compass { color: var(--cl-blood); }
+.pf__chip { clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); border-radius: 0; border: 1px solid var(--cl-line); background: #0B0B0C; }
+.pf__chip[aria-pressed="true"] { background: #E52B20; border-color: #E52B20; color: #000; box-shadow: none; }
+.pf__chip[aria-pressed="true"] .pf__chip-n { color: #000; }
+@media (hover: hover) and (pointer: fine) { .pf__chip:not([aria-pressed="true"]):hover { border-color: var(--cl-blood); } }
+/* Cartão 4:5: borda chrome 1px por pseudo (gradiente), sombra lift; hover scale 1.04 + borda vermelha */
+.pf__card { position: relative; padding: 1px; border: 0; background: var(--cl-chrome-grad); box-shadow: var(--cl-shadow-lift); }
+.pf__card::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border: 1px solid var(--cl-blood); opacity: 0; transition: opacity .3s ease; }
+.pf__mat { overflow: hidden; background: var(--cl-void); }
+.pf__mat img { object-fit: cover; transition: transform .4s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .pf__card:hover { transform: none; box-shadow: var(--cl-shadow-lift); }
+  .pf__card:hover .pf__mat img { transform: scale(1.04); }
+  .pf__card:hover::after { opacity: 1; }
+}
+@media (max-width: 1023px) {
+  .pf { padding: 72px 0; }
+  .pf__vz { top: 24px; }
+  .pf__tri { height: 28vh; margin: -14vh 0 0 calc(-14vh * 386 / 884); }
+  .pf__h2 { font-size: clamp(56px, 15vw, 96px); }
+}
+@media (prefers-reduced-motion: reduce) { .pf__card:hover .pf__mat img { transform: none; } .pf__mat img { transition: none; } }
+.pf__chip[aria-pressed="true"], .pf__chip[aria-pressed="true"] .pf__chip-t, .pf__chip[aria-pressed="true"] .pf__chip-n { color: #000 !important; }
+
+/* Fatia H: metal líquido (poster estático, imagem) a 18% atrás da grade e da palavra vazada. Sem blend. */
+.pf { isolation: isolate; }
+/* 04/11: metal líquido saiu do Portfólio (fica só no rodapé). No lugar, escultura chrome girando (vídeo alpha) presa à tela,
+   atrás da grade de fotos (z 0; .pf__in está em z 1): passa por trás dos cartões conforme a grade rola. */
+/* sticky não funciona aqui (.pf tem overflow hidden); o acompanhamento da tela é feito por GSAP em seguirEscultura(). */
+.pf__escwrap { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.pf > .pf__escwrap { z-index: 0; }
+.pf__esc { position: absolute; left: 50%; top: 14vh; display: block; height: 72vh; width: auto; max-width: 100vw; aspect-ratio: 1280 / 720; translate: -50% 0; opacity: .7; background: transparent; object-fit: contain; will-change: transform; }
+@media (max-width: 1023px) { .pf__esc { height: 44vh; top: 28vh; opacity: .5; } }
+
+/* ===== Fatia J (03/11): régua do Orçamento — título 11vw à esquerda, cabeçalho ≤ 60%, tridente chrome grande à direita
+   flutuando; chips em caixa-alta com hover vermelho (secundário escuro). ===== */
+.pf { padding: 120px 0; }
+.pf__head { align-items: flex-start; text-align: left; max-width: 60%; }
+.pf__title { gap: 20px; }
+.pf__title .pf__compass:first-child { display: none; }
+.pf__h2 { font-size: clamp(64px, 11vw, 180px); }
+.pf__tri { left: auto; right: 2vw; top: 0; height: 64vh; margin: 0; opacity: .9; }
+.pf__chip, .pf__chip-t { text-transform: uppercase; }
+@media (hover: hover) and (pointer: fine) {
+  .pf__chip:not([aria-pressed="true"]):hover { background: var(--cl-blood); border-color: #FF6A5E; color: #0B0B0C; box-shadow: 0 0 18px rgba(224, 38, 28, .45); }
+  .pf__chip:not([aria-pressed="true"]):hover .pf__chip-t, .pf__chip:not([aria-pressed="true"]):hover .pf__chip-n { color: #0B0B0C; }
+}
+@media (max-width: 1023px) {
+  .pf { padding: 72px 0; }
+  .pf__head { max-width: none; }
+  .pf__h2 { font-size: clamp(56px, 15vw, 96px); }
+  .pf__tri { right: -6vw; height: 30vh; opacity: .6; }
+}
+/* tridente posicionado pela borda direita do container (o cabeçalho ocupa 60%) */
+.pf__tri { right: -62%; top: -24px; }
+@media (max-width: 1023px) { .pf__tri { right: -4vw; top: 0; } }
+
+/* 04/11 03h20: topo do Portfólio nasce do preto das Sessões (continuidade; a logo flutua por cima) */
+/* (03h30) Portfólio e divisor já são chumbo: sem fade no topo. A transição void→chumbo é feita na base das Sessões (.ses::before). */
+
+/* 04/11 04h: topo do Portfólio nasce do tom flat do divisor (#09090A) */
+.pf::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 32vh; z-index: 0; pointer-events: none; background: linear-gradient(180deg, #09090A 0%, rgba(9, 9, 10, .85) 40%, rgba(9, 9, 10, 0) 100%); }
+
+/* ===== Revisão 04/11 12h (Camilo): grupos de filtro e peças em cartão chanfrado (modelo EKKO cartao.css, adaptado à
+   identidade Camilo Letter: preto, chrome, vermelho #E0261C). Chanfro no ::before; sombra por box-shadow; sem filter. ===== */
+.pf__filtros { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.pf__grupo, .pf__item { position: relative; isolation: isolate; min-width: 0; box-shadow: 0 18px 28px -18px rgb(0 0 0 / .9); }
+.pf__grupo::before, .pf__item::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 1px solid rgb(224 38 28 / .45);
+  background: radial-gradient(110% 90% at 92% 0%, rgb(71 12 20 / .55) 0%, rgb(71 12 20 / 0) 60%), linear-gradient(135deg, #1A1819 0%, #0B0B0C 100%);
+  clip-path: polygon(0 0, calc(100% - .9rem) 0, 100% .9rem, 100% 100%, .9rem 100%, 0 calc(100% - .9rem)); }
+.pf__grupo { display: block; padding: 22px 22px 24px; }
+.pf__glabel { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--cl-line); font-family: var(--cl-font-display); font-weight: 700; font-size: 14px; letter-spacing: .26em; color: var(--cl-bone); }
+.pf__grupo .pf__chip { height: 40px; padding: 0 14px; font-size: 12px; }
+.pf__status { margin-top: 20px; min-height: 44px; padding: 0 4px; border-top: 1px solid var(--cl-blood); border-bottom: 1px solid var(--cl-line); }
+.pf__item { padding: 12px 12px 0; display: flex; flex-direction: column; }
+.pf__card { background: var(--cl-chrome-grad); }
+.pf__cap1 { margin-top: 14px; padding: 0 4px; font-size: 14px; color: var(--cl-bone); }
+.pf__cap2 { margin-top: 6px; padding: 0 4px 14px; color: var(--cl-fg-60); }
+.pf__fil { display: block; margin: auto -12px 0; height: 2px; background: var(--cl-blood); opacity: .8; }
+@media (hover: hover) and (pointer: fine) { .pf__item:hover::before { border-color: rgb(224 38 28 / .95); } }
+@media (max-width: 1023px) {
+  .pf__filtros { grid-template-columns: 1fr; gap: 14px; }
+  .pf__grupo { padding: 18px 16px 18px; overflow: hidden; }
+  .pf__grupo .pf__chips { margin: 0 -16px; padding: 2px 16px 6px; }
+  .pf__item { padding: 8px 8px 0; }
+  .pf__fil { margin: auto -8px 0; }
+  .pf__cap1 { font-size: 12px; padding: 0 2px; }
+  .pf__cap2 { padding: 0 2px 10px; }
+}

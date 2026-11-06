@@ -1,0 +1,17 @@
+/* Uma cópia por seção (camada "meio"): z 0 dentro da seção isolada. Visível só na seção que está na tela.
+   04/11: tamanho maior (92vh) e posição toda por GSAP (x/y = centro, via xPercent/yPercent −50; rotação na imagem). */
+.espiral-fixa { position: fixed; z-index: 0; left: 0; top: 0; height: 92vh; width: auto; pointer-events: none; visibility: hidden; will-change: transform, opacity; }
+.espiral-fixa.is-on { visibility: visible; }
+.espiral-fixa img { display: block; height: 100%; width: auto; transform-origin: 50% 50%; will-change: transform; }
+@media (max-width: 1023px) { .espiral-fixa { height: 56vh; } }
+/* v2-N: todo bloco de conteúdo da seção (filhos diretos e o 1º nível dos wrappers .container/.sec__conteudo) fica em z 1,
+   acima da cópia da espiral (z 0). :where() zera a especificidade: regra da seção que já define position/z-index vence. */
+:where(#app main section[data-section]) > :where(:not(.espiral-fixa)),
+:where(#app main section[data-section] > .container, #app main section[data-section] > .sec__conteudo) > :where(*) { position: relative; z-index: 1; }
+
+/* 13h40 (Camilo, voz): na Agenda a espiral fica em PRIMEIRO PLANO até parar (estava passando atrás do título e depois vindo
+   para a frente). Mesma regra da head. */
+#datas .espiral-fixa { z-index: 4; }
+/* 15h30 (Camilo): a espiral fica em PRIMEIRO PLANO na página inteira, desde o topo (estava passando atrás do título e
+   atravessando no meio do movimento). z 4 vence o z 1 do conteúdo dentro de cada seção isolada. */
+.espiral-fixa { z-index: 4; }

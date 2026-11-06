@@ -1,0 +1,140 @@
+import './sessoes.css';
+import { videoFundo, videoTag } from '../../lib/videoFundo.js';
+import { orn } from '../../lib/ornaments.js';
+import { getLang, onLang, ctaHref } from '../../lib/i18n.js';
+import { ScrollTrigger, reveal, gsap, reducedMotion, isDesktop } from '../../lib/smooth.js';
+import { borrar } from '../../lib/borrar.js';
+import { parallax } from '../_fatiaE/cyber.js';
+
+// Como funcionam as sessões · DESIGN §5.6. Textos desta seção ficam aqui (não no dicionário geral).
+// Sem preço, sem número de vagas, sem prazo. O que depende do Camilo = [A CARREGAR] (ver A-SUBSTITUIR.md).
+const TX = {
+  pt: {
+    kicker: 'Sessões',
+    title: 'Como funciona', titleA: 'Como ', titleB: 'funciona',
+    intro: 'Do primeiro desenho na pele ao cuidado depois da sessão, o caminho é este.',
+    list: 'Etapas da sessão',
+    form: 'Abrir o formulário →',
+    conf: 'A CONFIRMAR',
+    ex: 'EXEMPLO',
+    itens: [
+      ['Freehand no corpo', 'O desenho é feito direto na pele, sem decalque, seguindo o encaixe do corpo.'],
+      ['Orçamento pelo formulário', 'Conte a ideia, a parte do corpo e as referências. A resposta vem pelo WhatsApp.'],
+      ['Sinal', 'Com o orçamento aprovado, a data é combinada.', 'Valor e regras do sinal'],
+      ['Diária · 1 cliente por dia', 'A sessão é uma diária: um único cliente no dia, com o tempo todo dedicado à sua peça.'],
+      ['Preparo', 'Orientações para antes da sessão.', 'Orientações de preparo do Camilo'],
+      ['Cuidados', 'Orientações para depois da sessão.', 'Passo a passo de cuidados do Camilo'],
+    ],
+  },
+  en: {
+    kicker: 'Sessions',
+    title: 'How it works', titleA: 'How it ', titleB: 'works',
+    intro: 'From the first line drawn on the skin to aftercare, this is how it works.',
+    list: 'Session steps',
+    form: 'Open the form →',
+    conf: 'TO CONFIRM',
+    ex: 'EXAMPLE',
+    itens: [
+      ['Freehand on the body', 'The design is drawn straight onto the skin, with no stencil, following the flow of the body.'],
+      ['Quote through the form', 'Share your idea, the body part and your references. The reply comes via WhatsApp.'],
+      ['Deposit', 'Once the quote is approved, the date is set.', 'Deposit amount and terms'],
+      ['Full day · one client per day', 'Each session takes the whole day: one client only, with all the time devoted to your piece.'],
+      ['Before the session', 'Guidance for before the session.', "Camilo's preparation guidance"],
+      ['Aftercare', 'Guidance for after the session.', "Camilo's aftercare step-by-step"],
+    ],
+  },
+};
+const EX = { 2: 'sessao-iii', 4: 'sessao-v', 5: 'sessao-vi' };
+const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// filete-estrela do DS (06 - Design System/ornamentos/filete-estrela.svg), inline, currentColor.
+const FILETE = '<svg class="ses__fil" viewBox="0 0 400 30" width="240" height="18" aria-hidden="true" focusable="false"><path d="M0 15H178M222 15H400" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M0-48C3-14 14-3 48 0 14 3 3 14 0 48-3 14-14 3-48 0-14-3-3-14 0-48Z" transform="translate(200 15) scale(.28)" fill="currentColor"/></svg>';
+
+export function mount() {
+  const el = document.createElement('section');
+  el.className = 'ses';
+  el.id = 'sessoes';
+  el.dataset.section = 'sessoes';
+  el.setAttribute('aria-labelledby', 'ses-h2');
+  el.innerHTML = `
+    <div class="ses__in" data-pin>
+      <img class="e-obj ses__asa" data-flutua src="/img/cyber/asa.webp" width="702" height="817" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="ses__col">
+        <div class="ses__txt" data-reveal>
+          <p class="kicker" data-reveal-item>${orn('star')}<span data-ses="kicker"></span>${orn('star')}</p>
+          <h2 id="ses-h2" class="gothic h2 e-h2 ses__h2" data-reveal-item><span><span data-ses="titleA"></span><span class="blood" data-ses="titleB"></span></span></h2>
+          <span class="filete-blood ses__fb" aria-hidden="true" data-reveal-item></span>
+          <p class="ses__intro" data-reveal-item data-ses="intro"></p>
+        </div>
+        <div class="ses__janela" data-janela><div class="ses__rolo" data-rolo>
+          <ol class="ses__grid" data-ses-list></ol>
+        </div></div>
+      </div>
+      <div class="ses__fig faixa-void" aria-hidden="true">
+        ${videoTag('ses__lamina', '/video/lamina-giro.webm', '/img/lamina-giro-poster.webp', { w: 406, h: 720 })}
+        <img class="ses__brutal" src="/img/cyber/brutal.webp" alt="" loading="lazy" decoding="async" data-flutua>
+      </div>
+    </div>`;
+  return el;
+}
+
+function render(el) {
+  const tx = TX[getLang()] || TX.pt;
+  el.querySelectorAll('[data-ses]').forEach((n) => { n.textContent = tx[n.dataset.ses]; });
+  const ol = el.querySelector('[data-ses-list]');
+  ol.setAttribute('aria-label', tx.list);
+  ol.innerHTML = tx.itens.map(([titulo, texto, falta], i) => `
+    <li class="ses__card${EX[i] ? ' has-ex' : ''}">
+      ${EX[i] ? `<span class="ex-seal" data-exemplo="${EX[i]}">${esc(tx.ex)}</span>` : ''}
+      <span class="ses__num" aria-hidden="true">${ROMANOS[i]}</span>
+      <h3 class="ses__t"><span class="sr-only">${i + 1}. </span>${esc(titulo)}</h3>
+      <p class="ses__p">${esc(texto)}${i === 1 ? ` <span class="ph ph--inline">${esc(tx.conf)}</span>` : ''}</p>
+      ${i === 1 ? `<a class="tlink ses__link" data-cta href="${ctaHref()}">${esc(tx.form)}</a>` : ''}
+      ${falta ? `<p class="ses__ph"><span class="ph">[A CARREGAR]</span><span>${esc(falta)}</span></p>` : ''}
+    </li>`).join('');
+}
+
+// 04/11 12h (Camilo): mesma receita da Agenda (pinAgenda). Desktop: cabeçalho + asa parados, só o rolo dos passos sobe
+// numa janela; cada passo entra em fromTo (opacity/y). Celular / movimento reduzido: fluxo normal.
+let pinTl = null;
+function pinSessoes(el) {
+  pinTl?.scrollTrigger?.kill(); pinTl?.kill(); pinTl = null;
+  const alvo = el.querySelector('[data-pin]');
+  const janela = el.querySelector('[data-janela]');
+  const rolo = el.querySelector('[data-rolo]');
+  const cards = [...rolo.querySelectorAll('.ses__card')];
+  gsap.set([rolo, ...cards], { clearProps: 'transform,opacity' });
+  if (reducedMotion || !isDesktop()) { el.classList.remove('is-pin'); return; }
+  el.classList.add('is-pin');
+  const curso = () => Math.max(0, rolo.scrollHeight - janela.clientHeight);
+  pinTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: alvo, pin: true, pinSpacing: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true,
+      start: 'top top+=88px',
+      end: () => '+=' + Math.round(curso() + window.innerHeight * 0.35),
+    },
+  });
+  const total = cards.length;
+  cards.forEach((c, i) => {
+    if (i === 0) return;
+    const at = 0.04 + ((i - 1) / Math.max(1, total - 1)) * 0.62;
+    pinTl.fromTo(c, { opacity: 0, y: 32 }, { opacity: 1, y: 0, ease: 'power1.out', duration: 0.22 }, at);
+  });
+  pinTl.fromTo(rolo, { y: 0 }, { y: () => -curso(), ease: 'none', duration: 1 }, 0);
+}
+
+export function init(el) {
+  videoFundo(el.querySelector('.ses__lamina'));
+  // Fatia J: flutuação leve do objeto chrome (y ±12px, yoyo ~7 s, só transform). Parada em movimento reduzido.
+  if (!reducedMotion) el.querySelectorAll('[data-flutua]').forEach((n) => gsap.fromTo(n, { y: -12 }, { y: 12, duration: 7, ease: 'sine.inOut', repeat: -1, yoyo: true }));
+
+  render(el);
+  // Re-render troca os cartões: o reveal já rodou (once), então os novos nascem visíveis.
+  onLang(() => { render(el); pinSessoes(el); ScrollTrigger.refresh(); });
+  reveal(el);
+  borrar(el.querySelector('.ses__h2'));
+  parallax(el);
+  pinSessoes(el);
+  let desk = isDesktop();
+  window.addEventListener('resize', () => { if (isDesktop() !== desk) { desk = isDesktop(); pinSessoes(el); ScrollTrigger.refresh(); } });
+}

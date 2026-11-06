@@ -1,0 +1,75 @@
+{
+ "erros": {
+  "390": [],
+  "1440": [],
+  "1440-shop": [],
+  "390-shop": [],
+  "reduzido": []
+ },
+ "fps": {
+  "390": [
+   {
+    "fps": 141.1,
+    "pior": 70.9,
+    "quadros": 1129
+   },
+   {
+    "fps": 141.1,
+    "pior": 70.9,
+    "quadros": 1128
+   }
+  ],
+  "1440": [
+   {
+    "fps": 138.3,
+    "pior": 48.3,
+    "quadros": 1106
+   },
+   {
+    "fps": 138.8,
+    "pior": 70.9,
+    "quadros": 1109
+   }
+  ]
+ },
+ "video": {
+  "390": [
+   {
+    "c": "hero__anel",
+    "src": "anel-neon.webm",
+    "paused": false,
+    "rs": 4,
+    "w": 390
+   },
+   {
+    "c": "guia2__giro",
+    "src": "estrela-guia.webm",
+    "paused": false,
+    "rs": 4,
+    "w": 72
+   }
+  ],
+  "1440": [
+   {
+    "c": "hero__anel",
+    "src": "anel-neon.webm",
+    "paused": false,
+    "rs": 4,
+    "w": 922
+   },
+   {
+    "c": "guia2__giro",
+    "src": "estrela-guia.webm",
+    "paused": false,
+    "rs": 4,
+    "w": 120
+   }
+  ],
+  "reduzido": [
+   {
+    "c": "hero__anel",
+    "paused": true
+   }
+  ]
+ }
+}
