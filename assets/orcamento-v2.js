@@ -28,9 +28,9 @@
   var ESTILOS = [['dark_ornamental', 'Dark Ornamental', 'Dark Ornamental'], ['dark_letter', 'Dark Letter', 'Dark Letter'], ['ambos', 'Os dois', 'Both']];
 
   var T = {
-    pt: { voltar: '← Camilo Letter', kicker: 'Peça seu orçamento', intro: 'Conte a ideia, escolha a cidade do guest spot e eu respondo com o orçamento.',
+    pt: { voltar: '← Camilo Letter', kicker: 'Peça seu orçamento', bloco1: 'Quem é você', bloco2: 'O guest spot', bloco3: 'A tattoo', bloco4: 'Enviar', intro: 'Conte a ideia, escolha a cidade do guest spot e eu respondo com o orçamento.',
       offTitulo: 'Em preparação', offTexto: 'O formulário de orçamento volta em breve. Enquanto isso, fale comigo pelo Instagram.',
-      nome: 'Nome', contato: 'Instagram ou e-mail', contatoDica: 'É por aqui que eu respondo.', cidade: 'Cidade do guest spot', parte: 'Parte do corpo',
+      nome: 'Nome', contato: 'Instagram ou e-mail', contatoDica: 'É por aqui que eu respondo.', contatoPh: '@seu.perfil · voce@email.com', cidade: 'Cidade do guest spot', parte: 'Parte do corpo',
       tamanho: 'Tamanho aproximado', estilo: 'Estilo', refs: 'Referências', opcional: '(opcional)', refsDica: 'Link de Pinterest, Drive ou post do Instagram.',
       mensagem: 'Sua ideia', consent: 'Autorizo o uso destes dados só para responder ao meu orçamento.', privacidade: 'Privacidade',
       enviar: 'Enviar pedido', enviando: 'Enviando…', obrigado: 'Pedido recebido', obrigadoTexto: 'Obrigado. Eu respondo pelo contato que você deixou.',
@@ -39,9 +39,9 @@
       erMsg: 'Conte a ideia em pelo menos 10 caracteres.', erConsent: 'Marque a autorização para enviar.', erEnvio: 'Não consegui enviar agora. Tente de novo ou fale pelo Instagram @camilo.letter.',
       erResumo: function (n) { return n + (n > 1 ? ' campos precisam de ajuste.' : ' campo precisa de ajuste.'); },
       faixa: 'MODO DEMONSTRAÇÃO · lead TESTE · nada é enviado', idioma: 'Idioma', meses: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'] },
-    en: { voltar: '← Camilo Letter', kicker: 'Request a quote', intro: 'Tell me the idea, pick the guest spot city and I will reply with a quote.',
+    en: { voltar: '← Camilo Letter', kicker: 'Request a quote', bloco1: 'Who you are', bloco2: 'The guest spot', bloco3: 'The tattoo', bloco4: 'Send', intro: 'Tell me the idea, pick the guest spot city and I will reply with a quote.',
       offTitulo: 'Coming soon', offTexto: 'The quote form will be back soon. In the meantime, reach me on Instagram.',
-      nome: 'Name', contato: 'Instagram or email', contatoDica: 'This is where I will reply.', cidade: 'Guest spot city', parte: 'Body part',
+      nome: 'Name', contato: 'Instagram or email', contatoDica: 'This is where I will reply.', contatoPh: '@your.handle · you@email.com', cidade: 'Guest spot city', parte: 'Body part',
       tamanho: 'Approximate size', estilo: 'Style', refs: 'References', opcional: '(optional)', refsDica: 'Pinterest, Drive or Instagram post link.',
       mensagem: 'Your idea', consent: 'I allow this data to be used only to reply to my quote.', privacidade: 'Privacy',
       enviar: 'Send request', enviando: 'Sending…', obrigado: 'Request received', obrigadoTexto: 'Thank you. I will reply through the contact you left.',
@@ -77,6 +77,7 @@
     document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
     document.title = (lang === 'en' ? 'Quote' : 'Orçamento') + ' · Camilo Letter';
     document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (typeof t[k] === 'string') el.textContent = t[k]; });
+    document.querySelectorAll('[data-ph]').forEach(function (el) { var k = el.getAttribute('data-ph'); if (typeof t[k] === 'string') el.placeholder = t[k]; });
     $('#voltar').href = '/?lang=' + lang;
     $('#idioma').setAttribute('aria-label', t.idioma);
     document.querySelectorAll('#idioma button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });

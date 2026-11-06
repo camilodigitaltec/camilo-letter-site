@@ -49,70 +49,81 @@
     <form id="form" novalidate autocomplete="on" hidden>
       <noscript><p class="semjs">Este formulário precisa de JavaScript. / This form needs JavaScript.</p></noscript>
 
-      <div class="cartao">
-        <label class="rot" for="f-nome" data-t="nome">Nome</label>
-        <input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="140" required aria-describedby="e-nome">
-        <p class="erro" id="e-nome" aria-live="polite"></p>
-      </div>
+      <section class="cartao bloco" aria-labelledby="b1">
+        <h2 class="bloco__tit" id="b1"><span class="num" aria-hidden="true">I</span><span data-t="bloco1">Quem é você</span></h2>
+        <div class="linha2">
+          <div class="campo">
+            <label class="rot" for="f-nome" data-t="nome">Nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="140" required aria-describedby="e-nome">
+            <p class="erro" id="e-nome" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label class="rot" for="f-contato" data-t="contato">Instagram ou e-mail</label>
+            <input id="f-contato" name="contato" type="text" autocomplete="email" maxlength="254" required aria-describedby="d-contato e-contato" placeholder="@seu.perfil · voce@email.com" data-ph="contatoPh">
+            <p class="erro" id="e-contato" aria-live="polite"></p>
+            <p class="dica" id="d-contato" data-t="contatoDica">É por aqui que eu respondo.</p>
+          </div>
+        </div>
+      </section>
 
-      <div class="cartao">
-        <label class="rot" for="f-contato" data-t="contato">Instagram ou e-mail</label>
-        <input id="f-contato" name="contato" type="text" autocomplete="email" maxlength="254" required aria-describedby="d-contato e-contato" placeholder="@seu.perfil · voce@email.com">
-        <p class="dica" id="d-contato" data-t="contatoDica">É por aqui que eu respondo.</p>
-        <p class="erro" id="e-contato" aria-live="polite"></p>
-      </div>
+      <section class="cartao bloco" aria-labelledby="b2">
+        <h2 class="bloco__tit" id="b2"><span class="num" aria-hidden="true">II</span><span data-t="bloco2">O guest spot</span></h2>
+        <div class="linha2">
+          <div class="campo">
+            <label class="rot" for="f-cidade" data-t="cidade">Cidade do guest spot</label>
+            <select id="f-cidade" name="cidade" required aria-describedby="e-cidade"></select>
+            <p class="erro" id="e-cidade" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label class="rot" for="f-parte" data-t="parte">Parte do corpo</label>
+            <select id="f-parte" name="parte" required aria-describedby="e-parte"></select>
+            <p class="erro" id="e-parte" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
 
-      <div class="cartao largo">
-        <label class="rot" for="f-cidade" data-t="cidade">Cidade do guest spot</label>
-        <select id="f-cidade" name="cidade" required aria-describedby="e-cidade"></select>
-        <p class="erro" id="e-cidade" aria-live="polite"></p>
-      </div>
+      <section class="cartao bloco" aria-labelledby="b3">
+        <h2 class="bloco__tit" id="b3"><span class="num" aria-hidden="true">III</span><span data-t="bloco3">A tattoo</span></h2>
+        <fieldset class="campo grupo" id="g-tamanho" aria-describedby="e-tamanho">
+          <legend class="rot" data-t="tamanho">Tamanho aproximado</legend>
+          <div class="ops" id="ops-tamanho"></div>
+          <p class="erro" id="e-tamanho" aria-live="polite"></p>
+        </fieldset>
+        <fieldset class="campo grupo" id="g-estilo" aria-describedby="e-estilo">
+          <legend class="rot" data-t="estilo">Estilo</legend>
+          <div class="ops ops--3" id="ops-estilo"></div>
+          <p class="erro" id="e-estilo" aria-live="polite"></p>
+        </fieldset>
+        <div class="campo">
+          <label class="rot" for="f-refs"><span data-t="refs">Referências</span> <span class="opc" data-t="opcional">(opcional)</span></label>
+          <input id="f-refs" name="referencias" type="url" inputmode="url" maxlength="500" placeholder="https://" aria-describedby="d-refs e-refs">
+          <p class="dica" id="d-refs" data-t="refsDica">Link de Pinterest, Drive ou post do Instagram.</p>
+          <p class="erro" id="e-refs" aria-live="polite"></p>
+        </div>
+        <div class="campo">
+          <label class="rot" for="f-msg" data-t="mensagem">Sua ideia</label>
+          <textarea id="f-msg" name="mensagem" maxlength="2000" rows="6" required aria-describedby="e-msg"></textarea>
+          <p class="erro" id="e-msg" aria-live="polite"></p>
+        </div>
+      </section>
 
-      <div class="cartao">
-        <label class="rot" for="f-parte" data-t="parte">Parte do corpo</label>
-        <select id="f-parte" name="parte" required aria-describedby="e-parte"></select>
-        <p class="erro" id="e-parte" aria-live="polite"></p>
-      </div>
-
-      <fieldset class="cartao" id="g-tamanho" aria-describedby="e-tamanho">
-        <legend data-t="tamanho">Tamanho aproximado</legend>
-        <div class="ops" id="ops-tamanho"></div>
-        <p class="erro" id="e-tamanho" aria-live="polite"></p>
-      </fieldset>
-
-      <fieldset class="cartao largo" id="g-estilo" aria-describedby="e-estilo">
-        <legend data-t="estilo">Estilo</legend>
-        <div class="ops" id="ops-estilo"></div>
-        <p class="erro" id="e-estilo" aria-live="polite"></p>
-      </fieldset>
-
-      <div class="cartao largo">
-        <label class="rot" for="f-refs"><span data-t="refs">Referências</span> <span class="opc" data-t="opcional">(opcional)</span></label>
-        <input id="f-refs" name="referencias" type="url" inputmode="url" maxlength="500" placeholder="https://" aria-describedby="d-refs e-refs">
-        <p class="dica" id="d-refs" data-t="refsDica">Link de Pinterest, Drive ou post do Instagram.</p>
-        <p class="erro" id="e-refs" aria-live="polite"></p>
-      </div>
-
-      <div class="cartao largo">
-        <label class="rot" for="f-msg" data-t="mensagem">Sua ideia</label>
-        <textarea id="f-msg" name="mensagem" maxlength="2000" rows="6" required aria-describedby="e-msg"></textarea>
-        <p class="erro" id="e-msg" aria-live="polite"></p>
-      </div>
-
-      <div class="cartao largo">
-        <label class="aceite" for="f-consent">
-          <input type="checkbox" id="f-consent" required aria-describedby="e-consent">
-          <span><span data-t="consent">Autorizo o uso destes dados só para responder ao meu orçamento.</span> <a href="/privacidade" target="_blank" rel="noopener" data-t="privacidade">Privacidade</a></span>
-        </label>
-        <p class="erro" id="e-consent" aria-live="polite"></p>
-      </div>
+      <section class="cartao bloco" aria-labelledby="b4">
+        <h2 class="bloco__tit" id="b4"><span class="num" aria-hidden="true">IV</span><span data-t="bloco4">Enviar</span></h2>
+        <div class="campo">
+          <label class="aceite" for="f-consent">
+            <input type="checkbox" id="f-consent" required aria-describedby="e-consent">
+            <span><span data-t="consent">Autorizo o uso destes dados só para responder ao meu orçamento.</span> <a href="/privacidade" target="_blank" rel="noopener" data-t="privacidade">Privacidade</a></span>
+          </label>
+          <p class="erro" id="e-consent" aria-live="polite"></p>
+        </div>
+        <div class="acoes">
+          <button type="submit" class="cl-button" id="enviar"><span class="cl-button__text" data-t="enviar">Enviar pedido</span><span class="cl-button__icon" aria-hidden="true"></span></button>
+        </div>
+        <p class="erro" id="e-envio" role="alert"></p>
+      </section>
 
       <div class="hp" aria-hidden="true"><label>Website <input type="text" name="hp" id="f-hp" tabindex="-1" autocomplete="off"></label></div>
 
-      <div class="acoes largo">
-        <button type="submit" class="cl-button" id="enviar"><span class="cl-button__text" data-t="enviar">Enviar pedido</span><span class="cl-button__icon" aria-hidden="true"></span></button>
-      </div>
-      <p class="erro largo" id="e-envio" role="alert"></p>
     </form>
 
     <section class="fim" id="fim" hidden>
