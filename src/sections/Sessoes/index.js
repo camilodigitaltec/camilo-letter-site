@@ -58,7 +58,6 @@ export function mount() {
   el.setAttribute('aria-labelledby', 'ses-h2');
   el.innerHTML = `
     <div class="ses__in" data-pin>
-      <img class="e-obj ses__asa" data-flutua src="/img/cyber/asa.webp" width="702" height="817" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="ses__col">
         <div class="ses__txt" data-reveal>
           <p class="kicker" data-reveal-item>${orn('star')}<span data-ses="kicker"></span>${orn('star')}</p>
@@ -71,7 +70,6 @@ export function mount() {
         </div></div>
       </div>
       <div class="ses__fig faixa-void" aria-hidden="true">
-        ${videoTag('ses__lamina', '/video/lamina-giro.webm', '/img/lamina-giro-poster.webp', { w: 406, h: 720 })}
         <img class="ses__brutal" src="/img/cyber/brutal.webp" alt="" loading="lazy" decoding="async" data-flutua>
       </div>
     </div>`;
@@ -124,7 +122,7 @@ function pinSessoes(el) {
 }
 
 export function init(el) {
-  videoFundo(el.querySelector('.ses__lamina'));
+  // 07/11 (Camilo): em Como funciona só o CYBER-09 (bloco brutal) fica na tela; asa (CYBER-08) e lâmina (CYBER-07) saíram.
   // Fatia J: flutuação leve do objeto chrome (y ±12px, yoyo ~7 s, só transform). Parada em movimento reduzido.
   if (!reducedMotion) el.querySelectorAll('[data-flutua]').forEach((n) => gsap.fromTo(n, { y: -12 }, { y: 12, duration: 7, ease: 'sine.inOut', repeat: -1, yoyo: true }));
 

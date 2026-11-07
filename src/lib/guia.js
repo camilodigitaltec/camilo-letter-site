@@ -26,7 +26,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const GRUPOS = {
   agenda: { itens: '#datas .dl > .row', ref: '.row__p span', lado: 'direita', nome: 'agenda', camada: 'frente', escala: 1, classe: 'is-guia' },
   orcamento: { itens: '#orcamento .orc__passo', ref: null, lado: 'direita', nome: 'orcamento', camada: 'frente', escala: 0.95, classe: 'is-ativo' },
-  sessoes: { itens: '#sessoes .ses__card', ref: '.ses__num', lado: 'esquerda', nome: 'sessoes', camada: 'frente', escala: 1, classe: 'is-guia' },
+  // 07/11 (Camilo): a estrela-guia não para nas Sessões (lá só o CYBER-09 fica na tela).
 };
 
 export function iniciarGuia() {
@@ -146,7 +146,6 @@ export function iniciarGuia() {
       const d = doc(txt); const sc = d.top + 120 - vh * 0.4;
       push({ s: sc, x: xm(m ? vw - 40 : d.cx), y: vh * 0.45, camada: 'fundo', escala: 0.9, nome: 'quem-sou' });
     }
-    grupo(GRUPOS.sessoes);
 
     // Portfólio: borda direita da grade, sem parar
     const grid = $('#portfolio .pf__grid');
