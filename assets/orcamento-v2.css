@@ -20,6 +20,8 @@ body { margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--cl-bone); 
 .tela::before { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--cl-void) url(/img/fundo-void.webp) center / cover no-repeat; }
 .sprite { position: absolute; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* F1c (06/11): o atributo hidden precisa vencer o display:grid do form (antes, aviso e form apareciam juntos com o form inativo) */
+[hidden] { display: none !important; }
 a { color: var(--cl-bone); text-decoration-color: var(--cl-blood); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, h2:focus-visible { outline: 2px solid var(--cl-blood); outline-offset: 3px; }
 
@@ -147,3 +149,23 @@ input::placeholder, textarea::placeholder { color: rgba(246, 243, 236, .45); opa
   .fim p, .aviso-off p { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* F1c (06/11, ordem do Camilo "os cards podem ficar vermelhos"): só a pele dos 4 cartões; estrutura da F1b intacta */
+.cartao::before { background: rgba(224, 38, 28, .85); }
+.cartao::after { background:
+  linear-gradient(#E0261C, #E0261C) 0 0 / 100% 3px no-repeat,
+  radial-gradient(120% 100% at 100% 0%, rgba(224, 38, 28, .28) 0%, rgba(224, 38, 28, 0) 55%),
+  linear-gradient(135deg, #2A0B0D 0%, #0B0B0C 100%); }
+.bloco__tit { color: #F6F3EC; }
+.bloco__tit .num { color: #FF5A50; }
+.bloco .rot { color: #F6F3EC; }
+.bloco input[type=text], .bloco input[type=email], .bloco input[type=url], .bloco select, .bloco textarea { border-bottom-color: rgba(246, 243, 236, .32); }
+.bloco input[type=text]:focus, .bloco input[type=email]:focus, .bloco input[type=url]:focus, .bloco select:focus, .bloco textarea:focus { border-bottom-color: #E0261C; box-shadow: 0 1px 0 0 #E0261C; }
+.bloco [aria-invalid="true"] { border-bottom-color: #FF5A50; }
+
+/* ===== Correção revisor final (06/11) ===== */
+/* rf 3: cruzes fixas dos cantos ficavam sobre os cartões no celular */
+@media (max-width: 639px) { .canto { display: none; } }
+/* rf 4: área de toque >= 44 px sem mudar o texto (vale em todas as larguras) */
+.aviso-off a[href*="instagram.com"] { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+.aceite a[href="/privacidade"] { display: inline-block; padding: 12px 0; margin: -12px 0; min-height: 44px; box-sizing: border-box; }

@@ -1,0 +1,167 @@
+/* ===== 06/11 · Rodada 2 mobile (pedido 20261106-camilo-letter-site-1, itens 1-9). Importado por último em main.js.
+   Itens 1-7: só < 1024 px. Itens 8 (hero cabe na tela) e 9 (cards perto do CTA) valem também no desktop. Sem filter/blend. ===== */
+
+/* ---------- Item 8 · Hero inteiro em 100svh − nav (todas as viewports) ---------- */
+.hero { min-height: 0; max-height: none; }
+.hero__emblema { width: auto !important; max-width: min(80vw, 1100px);
+  height: auto; max-height: clamp(120px, calc(100svh - 72px - 470px), 520px); object-fit: contain; }
+.hero__nome { font-size: clamp(40px, min(7vw, 7svh), 96px); line-height: 1; }
+.hero__card { padding: 16px 20px; }
+@media (max-width: 1023px) {
+  .hero__emblema { max-width: 92vw; max-height: clamp(110px, calc(100svh - 60px - 520px), 260px); }
+  .hero__nome { font-size: clamp(36px, 11vw, 56px); }
+  .hero__card { padding: 16px 20px; }
+}
+
+/* ---------- Item 3 · subtítulo do hero em grade 2×2, sem losango solto ---------- */
+@media (max-width: 1023px) {
+  .hero__sub { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; justify-items: center;
+    font-size: 12px; letter-spacing: .14em; line-height: 1.3; margin-bottom: 12px; }
+  .hero__sub > .hero__sub-x, .hero__sub .hero__sub-dot { display: none; }
+  .hero__sub-g { gap: 0; }
+  .hero .e-canto, .hero [class*="canto"] { z-index: 0; }
+}
+
+/* ---------- Item 2 · Agenda: cena estática depois do CTA, nada chrome sobre texto ---------- */
+@media (max-width: 1023px) {
+  .datas__scene { position: static !important; top: auto !important; height: auto !important; max-height: 56vw;
+    aspect-ratio: auto !important; margin: 24px 0 !important; overflow: hidden; z-index: 0; }
+  .datas__esp { height: 56vw !important; max-height: 56vw; width: 100%; object-fit: contain; }
+  .datas__top, .datas__l, .datas__txt, .datas__h2, .datas__cta, .datas .kicker { position: relative; z-index: 3; }
+  .datas__obj--escultura { z-index: 0 !important; opacity: .28 !important; pointer-events: none; }
+}
+
+/* ---------- Item 1 + 9 · Orçamento: pilha estática no celular; cards colados ao CTA ---------- */
+@media (max-width: 1023px) {
+  .orc__passos { gap: 16px !important; perspective: none; }
+  .orc__passo, .orc__passo:nth-child(n) { position: relative !important; top: auto !important; margin: 0 !important; }
+  .orc__passo:last-child { margin-bottom: 0 !important; }
+  .orc__fil { display: none; }
+  .orc__cta { margin-top: 20px; }
+  .orc__garra { z-index: 0; opacity: .35; }
+  .orc__card { z-index: 2; }
+}
+/* desktop preso: a janela dos cards tem a altura da pilha (JS grava --pilha-h); CTA logo abaixo */
+.orc.is-pin .orc__passos { height: var(--pilha-h, clamp(280px, 42vh, 480px)); }
+.orc.is-pin .orc__fil { display: none; }
+.orc.is-pin .orc__cta { margin-top: 20px; }
+
+/* ---------- Item 4 · Quem sou: verbete e kicker sem cortar, selo dentro da foto ---------- */
+@media (max-width: 1023px) {
+  .qs__vb { display: block; white-space: normal !important; overflow-wrap: anywhere; max-width: 100%; }
+  .qs__vb b, .qs__vb i { white-space: normal; }
+  #quem-sou .kicker { flex-wrap: wrap; justify-content: center; text-align: center; white-space: normal !important; max-width: 100%; row-gap: 4px; }
+  .qs__fig, .qs__pic, .qs__frame { width: 100%; max-width: 100%; }
+  .qs__fig { position: relative; }
+  .qs__seal { right: 12px !important; bottom: 12px !important; left: auto; top: auto; width: 72px !important; height: 72px !important; }
+  .qs__espinho { z-index: 0 !important; opacity: .4; pointer-events: none; }
+  .qs__txt, .qs__body { position: relative; z-index: 2; }
+}
+
+/* ---------- Item 5 · Sessões: chrome atrás do conteúdo ---------- */
+@media (max-width: 1023px) {
+  .ses__asa { z-index: 0 !important; opacity: .5 !important; pointer-events: none; }
+  .ses__in, .ses__intro, .ses__col, .ses__grid { position: relative; z-index: 2; }
+}
+@media (max-width: 639px) { .ses__asa, .qs__espinho { display: none; } }
+
+/* ---------- Item 6 · Divisores: vídeo inteiro, sem corte ---------- */
+@media (max-width: 1023px) {
+  .divisor { background: #141315; }
+  .divisor .divisor__video, .divisor--anel .divisor__video, .divisor--logo .divisor__video {
+    width: 100vw !important; height: 42vw !important; max-height: none; aspect-ratio: auto !important; margin: 0 !important; object-fit: contain !important; }
+}
+
+/* ---------- Item 7 · Portfólio/Shop/Rodapé: toque ≥ 44 px, sem rolagem lateral ---------- */
+@media (max-width: 1023px) {
+  .pf__chip, .pf__grupo .pf__chip { height: 44px; min-height: 44px; }
+  footer, .rodape { overflow-x: clip; }
+}
+
+/* Barra fixa "Peça seu orçamento" (celular): estourava 24 px pela direita (largura mínima herdada do .cl-button) */
+@media (max-width: 1023px) {
+  .cta-fixo { min-width: 0 !important; max-width: calc(100vw - 48px); box-sizing: border-box; }
+  /* item 5: espiral decorativa atrás do conteúdo no celular (no desktop segue em primeiro plano, regra de 04/11) */
+  .espiral-fixa, #datas .espiral-fixa { z-index: 0; opacity: .5; }
+}
+
+/* ===== Rodada 2 mobile · correção do QA (06/11) ===== */
+/* QA item 9 (desktop preso): folga card→botão ≤ 22 px e botão com folga até a base da moldura */
+.orc.is-pin .orc__cta { margin-top: 15px; }
+.orc.is-pin .orc__card { padding-bottom: 16px; }
+@media (max-width: 1023px) {
+  /* QA falha 1: disco do ícone contido no botão a 390 px */
+  .orc__cta, .orc__cta.cl-button { box-sizing: border-box; max-width: 100%; padding: 0 10px 0 18px; gap: 10px; }
+  .orc__cta .cl-button__text { min-width: 0; letter-spacing: .14em; overflow: hidden; text-overflow: clip; }
+  .orc__cta .cl-button__icon { flex-shrink: 0; }
+  /* QA observação: vazio depois do CTA; botão dentro da moldura */
+  .orc { padding-bottom: 32px; }
+  .orc__card { padding-bottom: 8px; }
+  /* QA falha 3: estrela-guia atrás de cartões e textos (que têm z-index 2), nunca por cima */
+  .guia2, .guia2:not(.guia2--fundo):not(.guia2--meio) { z-index: 1; }
+}
+/* spec item 7: Portfólio e Shop em 1 coluna abaixo de 640 px */
+@media (max-width: 639px) {
+  .pf__grid, .shop__grid, .steaser__row { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 1023px) {
+  /* a estrela-guia (fixa, z 1) passa por trás das seções Orçamento e Quem sou, que têm texto na faixa onde ela para */
+  #orcamento, #quem-sou { position: relative; z-index: 2; }
+}
+@media (max-width: 1023px) {
+  /* vazio depois do CTA do Orçamento: topo de Quem sou mais curto (selo EXEMPLO segue no canto, top 12 px) */
+  #quem-sou { padding-top: 44px; }
+}
+
+/* ===== Correção revisor final (06/11) · só < 1024 px, exceto área de toque do form ===== */
+@media (max-width: 1023px) {
+  /* rf 1: espiral cromada atrás do conteúdo do hero */
+  .hero__info, .hero__card, .hero__sub { position: relative; z-index: 2; }
+  /* rf 2: grade 2x2 com a mesma largura e o mesmo recuo lateral do cartão, centrada no eixo dele */
+  .hero__sub { box-sizing: border-box; width: 100%; margin-inline: auto; padding-inline: 0; justify-content: center; }
+  /* rf 5: chips do Portfólio quebram em linhas, sem rolagem lateral */
+  .pf__chips, .pf__grupo .pf__chips { flex-wrap: wrap !important; overflow-x: visible !important; margin: 0 !important; padding: 2px 0 6px !important; }
+  .pf__chip { flex: 0 0 auto; }
+}
+@media (max-width: 639px) {
+  /* rf 1: no celular a espiral fixa encostava no "D" e no cartão "Próxima parada" */
+  .espiral-fixa, #datas .espiral-fixa { display: none !important; }
+}
+
+/* ===== r2b (06/11) · item 1/9 desktop: a espiral fixa (z 4, primeiro plano por regra de 04/11) pousava sobre o
+   texto dos cartões presos. Pilha e CTA recuam para a direita da faixa da espiral (~19vw da borda da tela). ===== */
+@media (min-width: 1024px) {
+  .orc.is-pin { --orc-rec: max(0px, calc(19vw - (100vw - 1200px) / 2)); }
+  .orc.is-pin .orc__passos { margin-left: var(--orc-rec); width: min(64%, calc(100% - var(--orc-rec) - 8%)); }
+  .orc.is-pin .orc__cta { margin-left: var(--orc-rec); }
+}
+
+/* ===== r2c (06/11) · volta do revisor-final ===== */
+/* item 1 desktop: kicker e título também recuam para fora da faixa da espiral fixa */
+@media (min-width: 1024px) {
+  .orc.is-pin .orc__kicker, .orc.is-pin .orc__h2 { margin-left: var(--orc-rec); }
+  .orc.is-pin { justify-content: flex-start; padding-top: 72px; }
+  .orc.is-pin .orc__cta { margin-top: 12px; }
+}
+/* item 2: selo EXEMPLO do cartão III em linha com o texto, fora do numeral */
+.orc__passo .ex-seal { position: static; display: inline-flex; margin: 6px 0 0 4px; vertical-align: middle; }
+/* item 3: uma seta só no CTA do Orçamento (o texto já traz "→"; o disco duplicava) */
+.orc__cta .cl-button__icon { display: none; }
+.orc__cta, .orc__cta.cl-button { justify-content: center; }
+@media (max-width: 1023px) {
+  .orc__cta, .orc__cta.cl-button { padding: 0 18px; }
+  /* estrela-guia e selo EXEMPLO de Quem sou ficam dentro da moldura do Orçamento */
+  .orc { padding-bottom: 96px; }
+  #quem-sou > .ex-seal { top: 16px; }
+}
+/* item 4: barra fixa sólida e espaço reservado no fim da página para nunca esconder texto */
+@media (max-width: 1023px) {
+  .cta-fixo { box-shadow: 0 0 0 8px #0B0B0C, 0 8px 20px rgba(0, 0, 0, .5); }
+  body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  #datas, #quem-sou, #sessoes { scroll-margin-bottom: 96px; }
+}
+/* item 5: painel da lâmina não ocupa espaço no celular */
+@media (max-width: 639px) { .ses__fig { display: none !important; } }
+/* item 6: kicker em 2 linhas equilibradas, quebra depois do "×" */
+.kicker .nw { white-space: nowrap; }
+@media (max-width: 1023px) { #quem-sou .kicker [data-qs="kicker"] { text-align: center; } }

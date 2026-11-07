@@ -73,7 +73,14 @@ function render(el) {
   el.querySelectorAll('[data-qs]').forEach((n) => {
     const k = n.dataset.qs;
     if (k === 'alt') n.setAttribute('alt', tx.alt);
-    else n.textContent = tx[k];
+    else if (k === 'kicker' && tx[k].includes(' × ')) {
+      // r2c 06/11: quebra equilibrada no "×" (texto igual, só dois blocos sem quebra interna)
+      const [a, b] = tx[k].split(' × ');
+      n.innerHTML = '';
+      const s1 = document.createElement('span'); s1.className = 'nw'; s1.textContent = a + ' ×';
+      const s2 = document.createElement('span'); s2.className = 'nw'; s2.textContent = b;
+      n.append(s1, ' ', s2);
+    } else n.textContent = tx[k];
   });
   el.querySelector('[data-qs-cap]').textContent = tx.p1[0];
   el.querySelector('[data-qs-rest]').textContent = tx.p1.slice(1);

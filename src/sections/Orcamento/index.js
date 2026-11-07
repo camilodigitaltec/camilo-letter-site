@@ -56,17 +56,10 @@ function initPilha(el) {
   const cards = [...el.querySelectorAll('[data-pilha]')];
   if (reducedMotion || !cards.length) return;
   if (isDesktop()) return pinPilha(el, cards);
-  cards.forEach((c, i) => {
-    gsap.fromTo(c, { opacity: 0, y: 80, rotateX: -8, transformOrigin: '50% 0' }, {
-      opacity: 1, y: 0, rotateX: 0, ease: 'power2.out',
-      scrollTrigger: { trigger: c, start: 'top 92%', end: 'top 62%', scrub: 0.5 },
-    });
-    const prox = cards[i + 1];
-    if (!prox) return;
-    gsap.to(c, {
-      scale: 0.94, opacity: 0.55, transformOrigin: '50% 0', ease: 'none',
-      scrollTrigger: { trigger: prox, start: 'top 85%', end: 'top 30%', scrub: 0.5 },
-    });
+  // 06/11 rodada 2 mobile: sem pin/sticky; cada card entra só por opacidade (uma vez), empilhado estático.
+  cards.forEach((c) => {
+    gsap.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.out',
+      scrollTrigger: { trigger: c, start: 'top 90%', once: true } });
   });
 }
 
@@ -78,6 +71,15 @@ function pinPilha(el, cards) {
   el.classList.add('is-pin');
   const janela = el.querySelector('.orc__passos');
   const alt = () => janela.clientHeight;
+  // 06/11 item 9: janela com a altura da pilha (card mais alto + degraus), sem vão até o CTA
+  const medir = () => { const h = Math.max(...cards.map((c) => c.offsetHeight)); el.style.setProperty('--pilha-h', `${h + (cards.length - 1) * 28 + 4}px`); };
+  medir(); window.addEventListener('resize', medir); document.fonts?.ready.then(() => { medir(); ScrollTrigger.refresh(); });
+  // r2c 06/11: base do card i dentro da janela (degrau 28 px + altura + 4 da sombra/borda)
+  const baseCard = (i) => i * 28 + cards[i].offsetHeight + 4;
+  const pilhaH = () => Math.max(...cards.map((c, i) => baseCard(i)));
+  gsap.set(janela, { height: () => baseCard(0) });
+  // fontes/resize mudam a altura do card 1: reajusta a janela enquanto a pilha está no início
+  ScrollTrigger.addEventListener('refresh', () => { if (pilhaTl && pilhaTl.progress() < 0.01) gsap.set(janela, { height: baseCard(0) }); });
   pilhaTl = gsap.timeline({
     scrollTrigger: {
       trigger: el, pin: true, pinSpacing: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true,
@@ -88,10 +90,12 @@ function pinPilha(el, cards) {
   cards.forEach((c, i) => {
     if (i === 0) return;
     const at = 0.06 + (i - 1) * 0.3;
-    pilhaTl.fromTo(c, { y: () => alt() + 60, rotateX: -10, opacity: 1, transformOrigin: '50% 0' }, // opaco: cobre o anterior sem texto vazando
+    pilhaTl.fromTo(c, { y: () => baseCard(i - 1) - i * 28, rotateX: -10, opacity: 1, transformOrigin: '50% 0' }, // opaco: cobre o anterior sem texto vazando
       { y: 0, rotateX: 0, opacity: 1, ease: 'power2.out', duration: 0.24 }, at);
     // o anterior recua e ESCURECE por um véu (--dim no ::after), não por opacity: com opacity o texto do card de baixo vazava
     pilhaTl.to(cards[i - 1], { scale: 0.94, '--dim': 0.62, transformOrigin: '50% 0', ease: 'none', duration: 0.24 }, at);
+    // r2c 06/11: a janela cresce até a base do card que chega; o botão (logo abaixo) acompanha, folga <= 24 px
+    pilhaTl.to(janela, { height: () => baseCard(i), ease: 'power2.out', duration: 0.24 }, at);
   });
 }
 

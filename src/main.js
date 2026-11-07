@@ -20,6 +20,7 @@ import * as Portfolio from './sections/Portfolio/index.js';    // F3 · #portfol
 import * as ShopTeaser from './sections/ShopTeaser/index.js'; // fatia C: teaser; página em /shop/
 import { divisor } from './sections/Divisor/index.js'; // 04/11: divisores com vídeo (anel e logo)
 import './styles/escala.css'; // 06/11: varredura de escala (pedido 20261106-camilo-letter-site-1)
+import './styles/mobile-r2.css'; // 06/11: rodada 2 mobile, itens 1-9 (pedido 20261106-camilo-letter-site-1)
 const DivisorAnel = divisor({ id: 'divisor-anel', cls: 'divisor--anel', video: '/video/anel-neon.webm', mp4: '/video/anel-neon.mp4', poster: '/img/anel-neon-poster.webp', w: 1080, h: 608 });
 // 04/11 12h (revisão do Camilo): a logo girando passa a ser o arquivo novo "Metallic liquid chrome sculpture (NOVO)" (New wave).
 const DivisorLogo = divisor({ id: 'divisor-logo', cls: 'divisor--logo', video: '/video/logo-liquida.webm', mp4: '/video/logo-liquida.mp4', poster: '/img/logo-liquida-poster.webp', w: 1280, h: 720 });
