@@ -1,6 +1,6 @@
 import './datas.css';
 import { orn } from '../../lib/ornaments.js';
-import { t, getLang, onLang, ctaHref, dateRange } from '../../lib/i18n.js';
+import { t, getLang, onLang, ctaHref, dateRange, pick } from '../../lib/i18n.js';
 import { agenda } from '../../lib/agenda.js';
 import { gsap, ScrollTrigger, reducedMotion, reveal, isDesktop } from '../../lib/smooth.js';
 
@@ -49,7 +49,6 @@ export function mount() {
 }
 
 function render(el) {
-  const en = getLang() === 'en';
   const linhas = agenda().map((d, i) => {
     const h = esc(d.estudio);
     const tag = d.proxima
@@ -57,8 +56,8 @@ function render(el) {
       : d.encerrada ? `<span class="cap tag tag--done">${esc(t('datas.done'))}</span>` : '';
     return `<li class="row${d.encerrada ? ' is-done' : ''}${d.proxima ? ' is-next' : ''}">
       <i class="row__rule" aria-hidden="true"></i>
-      <div class="row__a"><p class="cap row__k"><span class="row__n">${String(i + 1).padStart(2, '0')}</span>${tag}</p><p class="gothic row__p"><span class="row__pt">${esc(en ? d.pais_en : d.pais_pt)}</span><span class="row__psh" aria-hidden="true">${esc(en ? d.pais_en : d.pais_pt)}</span></p><p class="row__dt">${dateRange(d.inicio, d.fim)}</p></div>
-      <div class="row__m"><p class="cap row__city">${esc(en ? d.cidade_en : d.cidade_pt)}<span class="row__cp"> · ${esc(en ? d.pais_en : d.pais_pt)}</span></p><a class="row__st" href="https://instagram.com/${h}" target="_blank" rel="noopener" aria-label="${esc(t('datas.insta', { h: '@' + d.estudio }))}"><b>@</b>${h}</a></div>
+      <div class="row__a"><p class="cap row__k"><span class="row__n">${String(i + 1).padStart(2, '0')}</span>${tag}</p><p class="gothic row__p${pick(d, 'pais').length > 11 ? ' is-longo' : ''}"><span class="row__pt">${esc(pick(d, 'pais'))}</span><span class="row__psh" aria-hidden="true">${esc(pick(d, 'pais'))}</span></p><p class="row__dt">${dateRange(d.inicio, d.fim)}</p></div>
+      <div class="row__m"><p class="cap row__city">${esc(pick(d, 'cidade'))}<span class="row__cp"> · ${esc(pick(d, 'pais'))}</span></p><a class="row__st" href="https://instagram.com/${h}" target="_blank" rel="noopener" aria-label="${esc(t('datas.insta', { h: '@' + d.estudio }))}"><b>@</b>${h}</a></div>
     </li>`;
   }).join('');
   const brasil = `<li class="row row--br">

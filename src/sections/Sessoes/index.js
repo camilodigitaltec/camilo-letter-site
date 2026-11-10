@@ -1,7 +1,7 @@
 import './sessoes.css';
 import { videoFundo, videoTag } from '../../lib/videoFundo.js';
 import { orn } from '../../lib/ornaments.js';
-import { getLang, onLang, ctaHref } from '../../lib/i18n.js';
+import { getLang, onLang, ctaHref, txOf } from '../../lib/i18n.js';
 import { ScrollTrigger, reveal, gsap, reducedMotion, isDesktop } from '../../lib/smooth.js';
 import { borrar } from '../../lib/borrar.js';
 import { parallax } from '../_fatiaE/cyber.js';
@@ -43,6 +43,74 @@ const TX = {
       ['Aftercare', 'Guidance for after the session.', "Camilo's aftercare step-by-step"],
     ],
   },
+  de: {
+    kicker: 'Sessions',
+    title: 'Der Ablauf', titleA: 'Der ', titleB: 'Ablauf',
+    intro: 'Von der ersten Linie auf der Haut bis zur Pflege nach der Session: So sieht der Weg aus.',
+    list: 'Ablauf der Session',
+    form: 'Zum Formular →',
+    conf: 'NOCH OFFEN',
+    ex: 'BEISPIEL',
+    itens: [
+      ['Freehand auf dem Körper', 'Das Motiv entsteht direkt auf der Haut, ohne Stencil, und folgt der Form des Körpers.'],
+      ['Anfrage über das Formular', 'Erzähl mir deine Idee, die Körperstelle und deine Referenzen. Die Antwort kommt per WhatsApp.'],
+      ['Anzahlung', 'Sobald das Angebot steht, wird der Termin vereinbart.', 'Höhe und Bedingungen der Anzahlung'],
+      ['Ganzer Tag · ein Kunde pro Tag', 'Die Session dauert einen ganzen Tag: nur ein Kunde an diesem Tag, die ganze Zeit für dein Stück.'],
+      ['Vorbereitung', 'Hinweise für die Zeit vor der Session.', 'Vorbereitungshinweise von Camilo'],
+      ['Pflege', 'Hinweise für die Zeit nach der Session.', 'Pflegeanleitung von Camilo, Schritt für Schritt'],
+    ],
+  },
+  es: {
+    kicker: 'Sesiones',
+    title: 'Cómo funciona', titleA: 'Cómo ', titleB: 'funciona',
+    intro: 'Desde el primer trazo en la piel hasta los cuidados después de la sesión, este es el camino.',
+    list: 'Etapas de la sesión',
+    form: 'Abrir el formulario →',
+    conf: 'POR CONFIRMAR',
+    ex: 'EJEMPLO',
+    itens: [
+      ['Freehand sobre el cuerpo', 'El diseño se dibuja directamente sobre la piel, sin calco, siguiendo la forma del cuerpo.'],
+      ['Presupuesto por el formulario', 'Cuéntame la idea, la parte del cuerpo y tus referencias. La respuesta llega por WhatsApp.'],
+      ['Señal', 'Con el presupuesto aprobado, se acuerda la fecha.', 'Importe y condiciones de la señal'],
+      ['Jornada completa · 1 cliente por día', 'La sesión ocupa el día entero: un único cliente ese día, con todo el tiempo dedicado a tu pieza.'],
+      ['Preparación', 'Indicaciones para antes de la sesión.', 'Indicaciones de preparación de Camilo'],
+      ['Cuidados', 'Indicaciones para después de la sesión.', 'Paso a paso de cuidados de Camilo'],
+    ],
+  },
+  nl: {
+    kicker: 'Sessies',
+    title: 'Zo werkt het', titleA: 'Zo werkt ', titleB: 'het',
+    intro: 'Van de eerste lijn op de huid tot de nazorg na de sessie: dit is de route.',
+    list: 'Stappen van de sessie',
+    form: 'Open het formulier →',
+    conf: 'NOG TE BEVESTIGEN',
+    ex: 'VOORBEELD',
+    itens: [
+      ['Freehand op het lichaam', 'Het ontwerp wordt direct op de huid getekend, zonder stencil, en volgt de vorm van het lichaam.'],
+      ['Offerte via het formulier', 'Vertel je idee, de plek op het lichaam en je referenties. Het antwoord komt via WhatsApp.'],
+      ['Aanbetaling', 'Is de offerte akkoord, dan spreken we de datum af.', 'Bedrag en voorwaarden van de aanbetaling'],
+      ['Hele dag · 1 klant per dag', 'Een sessie duurt een hele dag: één klant die dag, met alle tijd voor jouw stuk.'],
+      ['Voorbereiding', 'Richtlijnen voor vóór de sessie.', 'Voorbereidingsrichtlijnen van Camilo'],
+      ['Nazorg', 'Richtlijnen voor na de sessie.', 'Nazorg van Camilo, stap voor stap'],
+    ],
+  },
+  fr: {
+    kicker: 'Séances',
+    title: 'Comment ça se passe', titleA: 'Comment ça ', titleB: 'se passe',
+    intro: 'Du premier trait sur la peau aux soins après la séance, voici le chemin.',
+    list: 'Étapes de la séance',
+    form: 'Ouvrir le formulaire →',
+    conf: 'À CONFIRMER',
+    ex: 'EXEMPLE',
+    itens: [
+      ['Freehand sur le corps', 'Le dessin est réalisé directement sur la peau, sans stencil, en suivant les lignes du corps.'],
+      ['Devis via le formulaire', 'Décrivez l’idée, l’endroit du corps et vos références. La réponse arrive par WhatsApp.'],
+      ['Acompte', 'Une fois le devis accepté, la date est fixée.', 'Montant et conditions de l’acompte'],
+      ['Journée complète · 1 client par jour', 'La séance dure toute la journée : un seul client ce jour-là, tout le temps consacré à votre pièce.'],
+      ['Préparation', 'Conseils pour avant la séance.', 'Conseils de préparation de Camilo'],
+      ['Soins', 'Conseils pour après la séance.', 'Les soins pas à pas, par Camilo'],
+    ],
+  },
 };
 const EX = { 2: 'sessao-iii', 4: 'sessao-v', 5: 'sessao-vi' };
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -77,7 +145,7 @@ export function mount() {
 }
 
 function render(el) {
-  const tx = TX[getLang()] || TX.pt;
+  const tx = txOf(TX);
   el.querySelectorAll('[data-ses]').forEach((n) => { n.textContent = tx[n.dataset.ses]; });
   const ol = el.querySelector('[data-ses-list]');
   ol.setAttribute('aria-label', tx.list);

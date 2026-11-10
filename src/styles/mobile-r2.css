@@ -165,3 +165,8 @@
 /* item 6: kicker em 2 linhas equilibradas, quebra depois do "×" */
 .kicker .nw { white-space: nowrap; }
 @media (max-width: 1023px) { #quem-sou .kicker [data-qs="kicker"] { text-align: center; } }
+
+/* 10/11 · BUG-01: CTA fixa estourava a 360 px em NL/FR (nowrap + .22em); BUG-02: chips da Shop com 44 px de toque */
+@media (max-width: 1023px) {
+  .cta-fixo .cl-button__text { letter-spacing: .12em; }
+}

@@ -1,4 +1,5 @@
-// Idioma da home: PT padrão; EN por ?lang=en ou pelo seletor. Memória em localStorage['cl-lang'].
+// Idiomas (09/11): PT (padrão), EN, DE, ES, NL, FR. Escolha por ?lang=xx ou pelo seletor (memória em localStorage['cl-lang']);
+// sem escolha salva, detecta pelo navigator.languages (idioma fora da lista = EN).
 // Um idioma por vez na tela. Termos fixos sem tradução: Camilo Letter, Dark Ornamental, Dark Letter, freehand, guest spot.
 
 const DICT = {
@@ -16,6 +17,7 @@ const DICT = {
     'nav.menu': 'Menu',
     'nav.menuAria': 'Menu do site',
     'lang.aria': 'Idioma',
+    'lang.atual': 'Idioma: {l}',
     'lang.pt': 'Português',
     'lang.en': 'Inglês',
     'cta.main': 'Peça seu orçamento',
@@ -76,6 +78,7 @@ const DICT = {
     'nav.menu': 'Menu',
     'nav.menuAria': 'Site menu',
     'lang.aria': 'Language',
+    'lang.atual': 'Language: {l}',
     'lang.pt': 'Portuguese',
     'lang.en': 'English',
     'cta.main': 'Get a quote',
@@ -122,35 +125,333 @@ const DICT = {
     'foot.sign': 'Freehand · guest spot',
     months: ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'],
   },
+  de: {
+    'meta.title': 'Camilo Letter · Dark Ornamental × Dark Letter · Guest Europe',
+    'meta.desc': 'Camilo Letter: Freehand-Tattoos in Dark Ornamental und Dark Letter. Guest Spots in Deutschland, Belgien, den Niederlanden und Spanien. Jetzt Angebot anfragen.',
+    skip: 'Zum Inhalt springen',
+    'nav.aria': 'Hauptnavigation',
+    'nav.home': 'Camilo Letter, zurück zum Anfang',
+    'nav.datas': 'Termine',
+    'nav.sessoes': 'Sessions',
+    'nav.portfolio': 'Portfolio',
+    'nav.shop': 'Shop',
+    'nav.cta': 'Anfrage',
+    'nav.menu': 'Menü',
+    'nav.menuAria': 'Seitenmenü',
+    'lang.aria': 'Sprache',
+    'lang.atual': 'Sprache: {l}',
+    'lang.pt': 'Portugiesisch',
+    'lang.en': 'Englisch',
+    'cta.main': 'Angebot anfragen',
+    'cta.fixa': 'Anfrage',
+    'hero.text': 'Freehand direkt auf der Haut, in Dark Ornamental und Dark Letter. Diese Saison als Guest Spot quer durch Europa.',
+    'hero.alt': 'Dark-Ornamental-Tattoo an Hals und Brust, in Schwarz-Weiß',
+    'hero.next': 'Nächster Stopp',
+    'hero.vbClasse': 'Subst.',
+    'hero.vbDef': 'Gotische Buchstaben in sattem Schwarz, freihand direkt auf den Körper gezeichnet und an die Anatomie angepasst.',
+    'hero.all': 'Alle Termine ansehen ↓',
+    'hero.countries': 'Deutschland · Belgien · Niederlande · Spanien',
+    'datas.over': 'Nächste Termine',
+    'datas.title': 'Termine',
+    'datas.text': 'Die Anfrage läuft über das Formular, der Termin wird nach der Zusage vereinbart.',
+    'datas.list': 'Termine der Saison',
+    'datas.tag': 'Nächster Stopp',
+    'datas.done': 'Beendet',
+    'datas.from': 'Ab',
+    'datas.to': 'bis',
+    'datas.brazil': 'Brasilien',
+    'datas.brazilText': 'Anfragen wieder über das Formular',
+    'datas.brazilLink': 'Angebot anfragen →',
+    'datas.note': 'Begrenzte Plätze.',
+    'datas.insta': '{h} auf Instagram (öffnet in neuem Tab)',
+    'orc.kicker': 'Nächster Schritt',
+    'orc.title': 'Anfrage',
+    'orc.text': 'Erzähl mir deine Idee über das Formular: was du dir tätowieren lassen möchtest, an welcher Körperstelle, die ungefähre Größe und deine Referenzen.',
+    'orc.quem1': 'Dein Schritt', 'orc.quem2': 'Meine Antwort', 'orc.quem3': 'Termin sichern', 'orc.quem4': 'Session',
+    'orc.p2t': 'Ich lese deine Anfrage und antworte mit dem Preis, der Dauer der Session und den möglichen Terminen.',
+    'orc.p4t': 'Sobald die Anzahlung bestätigt ist, steht dein Termin. Die letzten Details klären wir vor der Session, und das Motiv entsteht freihand auf der Haut.',
+    'orc.sub': 'Antwort per WhatsApp.',
+    'selo.conf': 'NOCH OFFEN',
+    'orc.p1': 'Formular', 'orc.p2': 'Antwort', 'orc.p3': 'Anzahlung', 'orc.p4': 'Termin',
+    'orc.p3t': 'Eine Anzahlung sichert deinen Termin. Betrag und Zahlungsart: [A CARREGAR].',
+    'orc.passos': 'So läuft die Anfrage ab',
+    'selo.ex': 'BEISPIEL',
+    'loader': 'Lädt',
+    'orc.cta': 'Angebot anfragen →',
+    'foot.aria': 'Links im Footer',
+    'foot.insta': 'Instagram @camilo.letter',
+    'foot.orc': 'Anfrage',
+    'foot.priv': 'Datenschutz',
+    'foot.copy': '© 2026 Camilo Letter',
+    'foot.sign': 'Freehand · guest spot',
+    months: ['JAN', 'FEB', 'MÄR', 'APR', 'MAI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEZ'],
+  },
+  es: {
+    'meta.title': 'Camilo Letter · Dark Ornamental × Dark Letter · Guest Europe',
+    'meta.desc': 'Camilo Letter: tatuajes freehand en Dark Ornamental y Dark Letter. Guest spots en Alemania, Bélgica, Países Bajos y España. Pide tu presupuesto.',
+    skip: 'Saltar al contenido',
+    'nav.aria': 'Navegación principal',
+    'nav.home': 'Camilo Letter, volver al inicio',
+    'nav.datas': 'Fechas',
+    'nav.sessoes': 'Sesiones',
+    'nav.portfolio': 'Portafolio',
+    'nav.shop': 'Shop',
+    'nav.cta': 'Presupuesto',
+    'nav.menu': 'Menú',
+    'nav.menuAria': 'Menú del sitio',
+    'lang.aria': 'Idioma',
+    'lang.atual': 'Idioma: {l}',
+    'lang.pt': 'Portugués',
+    'lang.en': 'Inglés',
+    'cta.main': 'Pide tu presupuesto',
+    'cta.fixa': 'Presupuesto',
+    'hero.text': 'Freehand directo sobre el cuerpo, en Dark Ornamental y Dark Letter. Esta temporada, en guest spots por Europa.',
+    'hero.alt': 'Tatuaje Dark Ornamental en el cuello y el pecho, en blanco y negro',
+    'hero.next': 'Próxima parada',
+    'hero.vbClasse': 's.',
+    'hero.vbDef': 'Letras góticas en negro sólido, dibujadas a mano alzada directamente sobre el cuerpo y adaptadas a la anatomía.',
+    'hero.all': 'Ver todas las fechas ↓',
+    'hero.countries': 'Alemania · Bélgica · Países Bajos · España',
+    'datas.over': 'Próximas fechas',
+    'datas.title': 'Agenda',
+    'datas.text': 'El presupuesto se pide por el formulario y la fecha se acuerda tras la aprobación.',
+    'datas.list': 'Fechas de la temporada',
+    'datas.tag': 'Próxima parada',
+    'datas.done': 'Finalizado',
+    'datas.from': 'Desde el',
+    'datas.to': 'al',
+    'datas.brazil': 'Brasil',
+    'datas.brazilText': 'La agenda se reabre por el formulario',
+    'datas.brazilLink': 'Pedir presupuesto →',
+    'datas.note': 'Plazas limitadas.',
+    'datas.insta': '{h} en Instagram (se abre en una pestaña nueva)',
+    'orc.kicker': 'Siguiente paso',
+    'orc.title': 'Presupuesto',
+    'orc.text': 'Cuéntame tu idea en el formulario: qué quieres tatuarte, en qué parte del cuerpo, el tamaño aproximado y tus referencias.',
+    'orc.quem1': 'Tu paso', 'orc.quem2': 'Mi respuesta', 'orc.quem3': 'Reserva de la fecha', 'orc.quem4': 'Sesión',
+    'orc.p2t': 'Leo tu solicitud y te respondo con el precio, la duración de la sesión y las fechas posibles.',
+    'orc.p4t': 'Con la señal confirmada, la fecha queda reservada. Los últimos detalles los cerramos antes de la sesión, y el diseño nace en la piel, a mano alzada.',
+    'orc.sub': 'Respuesta por WhatsApp.',
+    'selo.conf': 'POR CONFIRMAR',
+    'orc.p1': 'Formulario', 'orc.p2': 'Respuesta', 'orc.p3': 'Señal', 'orc.p4': 'Fecha',
+    'orc.p3t': 'Para asegurar la fecha, una señal. Importe y forma de pago: [A CARREGAR].',
+    'orc.passos': 'Cómo funciona el presupuesto',
+    'selo.ex': 'EJEMPLO',
+    'loader': 'Cargando',
+    'orc.cta': 'Pide tu presupuesto →',
+    'foot.aria': 'Enlaces del pie de página',
+    'foot.insta': 'Instagram @camilo.letter',
+    'foot.orc': 'Presupuesto',
+    'foot.priv': 'Privacidad',
+    'foot.copy': '© 2026 Camilo Letter',
+    'foot.sign': 'Freehand · guest spot',
+    months: ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'],
+  },
+  nl: {
+    'meta.title': 'Camilo Letter · Dark Ornamental × Dark Letter · Guest Europe',
+    'meta.desc': 'Camilo Letter: freehand tattoos in Dark Ornamental en Dark Letter. Guest spots in Duitsland, België, Nederland en Spanje. Vraag je offerte aan.',
+    skip: 'Naar de inhoud',
+    'nav.aria': 'Hoofdnavigatie',
+    'nav.home': 'Camilo Letter, terug naar boven',
+    'nav.datas': 'Data',
+    'nav.sessoes': 'Sessies',
+    'nav.portfolio': 'Portfolio',
+    'nav.shop': 'Shop',
+    'nav.cta': 'Offerte',
+    'nav.menu': 'Menu',
+    'nav.menuAria': 'Sitemenu',
+    'lang.aria': 'Taal',
+    'lang.atual': 'Taal: {l}',
+    'lang.pt': 'Portugees',
+    'lang.en': 'Engels',
+    'cta.main': 'Vraag je offerte aan',
+    'cta.fixa': 'Offerte',
+    'hero.text': 'Freehand direct op het lichaam, in Dark Ornamental en Dark Letter. Dit seizoen op guest spots door heel Europa.',
+    'hero.alt': 'Dark Ornamental-tattoo op de nek en de borst, in zwart-wit',
+    'hero.next': 'Volgende stop',
+    'hero.vbClasse': 'zn.',
+    'hero.vbDef': 'Gotische letters in diep zwart, uit de vrije hand direct op het lichaam getekend en afgestemd op de anatomie.',
+    'hero.all': 'Bekijk alle data ↓',
+    'hero.countries': 'Duitsland · België · Nederland · Spanje',
+    'datas.over': 'Komende data',
+    'datas.title': 'Agenda',
+    'datas.text': 'De offerte loopt via het formulier; de datum spreken we af na goedkeuring.',
+    'datas.list': 'Data van het seizoen',
+    'datas.tag': 'Volgende stop',
+    'datas.done': 'Afgelopen',
+    'datas.from': 'Vanaf',
+    'datas.to': 'tot',
+    'datas.brazil': 'Brazilië',
+    'datas.brazilText': 'Aanvragen weer via het formulier',
+    'datas.brazilLink': 'Offerte aanvragen →',
+    'datas.note': 'Beperkt aantal plekken.',
+    'datas.insta': '{h} op Instagram (opent in een nieuw tabblad)',
+    'orc.kicker': 'Volgende stap',
+    'orc.title': 'Offerte',
+    'orc.text': 'Vertel me je idee via het formulier: wat je wilt laten tatoeëren, op welke plek, de geschatte grootte en je referenties.',
+    'orc.quem1': 'Jouw stap', 'orc.quem2': 'Mijn antwoord', 'orc.quem3': 'Datum vastleggen', 'orc.quem4': 'Sessie',
+    'orc.p2t': 'Ik lees je aanvraag en antwoord met de prijs, de duur van de sessie en de mogelijke data.',
+    'orc.p4t': 'Zodra de aanbetaling binnen is, staat je datum vast. De laatste details stemmen we vóór de sessie af, en het ontwerp ontstaat op de huid, uit de vrije hand.',
+    'orc.sub': 'Antwoord via WhatsApp.',
+    'selo.conf': 'NOG TE BEVESTIGEN',
+    'orc.p1': 'Formulier', 'orc.p2': 'Antwoord', 'orc.p3': 'Aanbetaling', 'orc.p4': 'Datum',
+    'orc.p3t': 'Een aanbetaling legt je datum vast. Bedrag en betaalwijze: [A CARREGAR].',
+    'orc.passos': 'Zo werkt de offerte',
+    'selo.ex': 'VOORBEELD',
+    'loader': 'Laden',
+    'orc.cta': 'Vraag je offerte aan →',
+    'foot.aria': 'Links in de footer',
+    'foot.insta': 'Instagram @camilo.letter',
+    'foot.orc': 'Offerte',
+    'foot.priv': 'Privacy',
+    'foot.copy': '© 2026 Camilo Letter',
+    'foot.sign': 'Freehand · guest spot',
+    months: ['JAN', 'FEB', 'MRT', 'APR', 'MEI', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC'],
+  },
+  fr: {
+    'meta.title': 'Camilo Letter · Dark Ornamental × Dark Letter · Guest Europe',
+    'meta.desc': 'Camilo Letter : tatouage freehand en Dark Ornamental et Dark Letter. Guest spots en Allemagne, en Belgique, aux Pays-Bas et en Espagne. Demandez votre devis.',
+    skip: 'Aller au contenu',
+    'nav.aria': 'Navigation principale',
+    'nav.home': 'Camilo Letter, retour en haut',
+    'nav.datas': 'Dates',
+    'nav.sessoes': 'Séances',
+    'nav.portfolio': 'Portfolio',
+    'nav.shop': 'Shop',
+    'nav.cta': 'Devis',
+    'nav.menu': 'Menu',
+    'nav.menuAria': 'Menu du site',
+    'lang.aria': 'Langue',
+    'lang.atual': 'Langue : {l}',
+    'lang.pt': 'Portugais',
+    'lang.en': 'Anglais',
+    'cta.main': 'Demandez votre devis',
+    'cta.fixa': 'Devis',
+    'hero.text': 'Du freehand directement sur le corps, en Dark Ornamental et Dark Letter. Cette saison, en guest spots à travers l’Europe.',
+    'hero.alt': 'Tatouage Dark Ornamental sur le cou et la poitrine, en noir et blanc',
+    'hero.next': 'Prochaine étape',
+    'hero.vbClasse': 'n.',
+    'hero.vbDef': 'Lettres gothiques en noir plein, dessinées à main levée directement sur le corps et ajustées à l’anatomie.',
+    'hero.all': 'Voir toutes les dates ↓',
+    'hero.countries': 'Allemagne · Belgique · Pays-Bas · Espagne',
+    'datas.over': 'Prochaines dates',
+    'datas.title': 'Agenda',
+    'datas.text': 'Le devis se demande via le formulaire, et la date est fixée après validation.',
+    'datas.list': 'Dates de la saison',
+    'datas.tag': 'Prochaine étape',
+    'datas.done': 'Terminé',
+    'datas.from': 'À partir du',
+    'datas.to': 'au',
+    'datas.brazil': 'Brésil',
+    'datas.brazilText': 'Les demandes rouvrent via le formulaire',
+    'datas.brazilLink': 'Demander un devis →',
+    'datas.note': 'Places limitées.',
+    'datas.insta': '{h} sur Instagram (s’ouvre dans un nouvel onglet)',
+    'orc.kicker': 'Prochaine étape',
+    'orc.title': 'Devis',
+    'orc.text': 'Racontez-moi votre idée via le formulaire : ce que vous voulez vous faire tatouer, à quel endroit du corps, la taille approximative et vos références.',
+    'orc.quem1': 'Votre étape', 'orc.quem2': 'Ma réponse', 'orc.quem3': 'Réservation de la date', 'orc.quem4': 'Séance',
+    'orc.p2t': 'Je lis votre demande et vous réponds avec le prix, la durée de la séance et les dates possibles.',
+    'orc.p4t': 'Une fois l’acompte confirmé, la date est réservée. Les derniers détails, on les règle avant la séance, et le dessin naît sur la peau, à main levée.',
+    'orc.sub': 'Réponse par WhatsApp.',
+    'selo.conf': 'À CONFIRMER',
+    'orc.p1': 'Formulaire', 'orc.p2': 'Réponse', 'orc.p3': 'Acompte', 'orc.p4': 'Date',
+    'orc.p3t': 'Un acompte garantit votre date. Montant et mode de paiement : [A CARREGAR].',
+    'orc.passos': 'Comment se passe le devis',
+    'selo.ex': 'EXEMPLE',
+    'loader': 'Chargement',
+    'orc.cta': 'Demandez votre devis →',
+    'foot.aria': 'Liens du pied de page',
+    'foot.insta': 'Instagram @camilo.letter',
+    'foot.orc': 'Devis',
+    'foot.priv': 'Confidentialité',
+    'foot.copy': '© 2026 Camilo Letter',
+    'foot.sign': 'Freehand · guest spot',
+    months: ['JAN', 'FÉV', 'MAR', 'AVR', 'MAI', 'JUIN', 'JUIL', 'AOÛ', 'SEP', 'OCT', 'NOV', 'DÉC'],
+  },
 };
 
+export const LANGS = ['pt', 'en', 'de', 'es', 'nl', 'fr'];
+export const NOMES = { pt: 'Português', en: 'English', de: 'Deutsch', es: 'Español', nl: 'Nederlands', fr: 'Français' };
+export const HTML_LANG = { pt: 'pt-BR', en: 'en', de: 'de', es: 'es', nl: 'nl', fr: 'fr' };
 const KEY = 'cl-lang';
 const ouvintes = new Set();
+const valido = (l) => LANGS.includes(l);
 
-function inicial() {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'pt' || q === 'en') { guardar(q); return q; }
-  try { const m = localStorage.getItem(KEY); if (m === 'pt' || m === 'en') return m; } catch { /* sem storage */ }
-  return 'pt';
+// Ordem: ?lang= (salva) → escolha salva → idioma do navegador (não salva) → EN.
+export function detectar() {
+  const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  if (valido(q)) return { lang: q, url: true };
+  try { const m = localStorage.getItem(KEY); if (valido(m)) return { lang: m }; } catch { /* sem storage */ }
+  const nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+  for (const n of nav) { const p = String(n).slice(0, 2).toLowerCase(); if (valido(p)) return { lang: p }; }
+  return { lang: 'en' };
 }
+function inicial() { const d = detectar(); if (d.url) guardar(d.lang); return d.lang; }
 function guardar(l) { try { localStorage.setItem(KEY, l); } catch { /* sem storage */ } }
 
 let lang = inicial();
 
 export const getLang = () => lang;
 export const t = (k, vars) => {
-  let s = DICT[lang][k] ?? DICT.pt[k] ?? k;
+  let s = DICT[lang][k] ?? DICT.en[k] ?? DICT.pt[k] ?? k;
   if (vars && typeof s === 'string') for (const [a, b] of Object.entries(vars)) s = s.replace(`{${a}}`, b);
   return s;
 };
+// Campo localizado de dado (JSON): obj.cidade_de → cidade_en → cidade_pt.
+export const pick = (obj, base) => (obj ? obj[`${base}_${lang}`] ?? obj[`${base}_en`] ?? obj[`${base}_pt`] : undefined);
+// Textos de seção: TX[lang] → TX.en → TX.pt.
+export const txOf = (TX) => TX[lang] || TX.en || TX.pt;
 export const ctaHref = () => `/orcamento/?lang=${lang}`;
 export const onLang = (fn) => { ouvintes.add(fn); return () => ouvintes.delete(fn); };
 
+// Seletor compacto (6 siglas). >= 1024: siglas em linha. < 1024: botão com a sigla atual abre a lista.
+export function langSwitcherHTML(id = 'lang-lista') {
+  return `<div class="lang" data-lang-sw>
+      <button type="button" class="lang__cur" aria-expanded="false" aria-controls="${id}"><span data-lang-cur>${lang.toUpperCase()}</span><span class="lang__car" aria-hidden="true"></span></button>
+      <div class="lang__list" id="${id}" role="group" data-i18n-aria="lang.aria">
+        ${LANGS.map((l) => `<button type="button" data-lang="${l}" lang="${HTML_LANG[l]}" aria-label="${NOMES[l]}">${l.toUpperCase()}</button>`).join('')}
+      </div>
+    </div>`;
+}
+export function initLangSwitcher(root) {
+  const sw = root.querySelector('[data-lang-sw]');
+  if (!sw) return;
+  const cur = sw.querySelector('.lang__cur');
+  const botoes = sw.querySelectorAll('[data-lang]');
+  const aberto = () => cur.getAttribute('aria-expanded') === 'true';
+  const fechar = (foco) => { if (!aberto()) return; cur.setAttribute('aria-expanded', 'false'); sw.classList.remove('is-open'); if (foco) cur.focus(); };
+  const marcar = () => {
+    botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    sw.querySelector('[data-lang-cur]').textContent = lang.toUpperCase();
+    cur.setAttribute('aria-label', t('lang.atual', { l: NOMES[lang] }));
+  };
+  cur.addEventListener('click', () => {
+    const abrir = !aberto();
+    cur.setAttribute('aria-expanded', String(abrir));
+    sw.classList.toggle('is-open', abrir);
+    if (abrir) (sw.querySelector('[data-lang][aria-pressed="true"]') || botoes[0]).focus();
+  });
+  botoes.forEach((b) => b.addEventListener('click', () => {
+    const modoLista = getComputedStyle(cur).display !== 'none';
+    setLang(b.dataset.lang);
+    fechar(modoLista);
+  }));
+  sw.addEventListener('keydown', (e) => { if (e.key === 'Escape' && aberto()) { e.preventDefault(); e.stopPropagation(); fechar(true); } });
+  document.addEventListener('click', (e) => { if (aberto() && !sw.contains(e.target)) fechar(false); });
+  sw.addEventListener('focusout', (e) => { if (aberto() && e.relatedTarget && !sw.contains(e.relatedTarget)) fechar(false); });
+  marcar();
+  onLang(marcar);
+}
+
 // Aplica textos estáticos marcados no DOM: data-i18n (texto), data-i18n-aria (aria-label), data-i18n-alt, data-cta (href).
+// Página com meta própria (shop) marca <body data-meta-propria> e cuida do title/description.
 export function apply(root = document) {
-  document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
-  document.title = t('meta.title');
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.desc'));
+  document.documentElement.lang = HTML_LANG[lang];
+  if (!document.body?.hasAttribute('data-meta-propria')) {
+    document.title = t('meta.title');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.desc'));
+  }
   root.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   root.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   root.querySelectorAll('[data-i18n-alt]').forEach((el) => el.setAttribute('alt', t(el.dataset.i18nAlt)));
@@ -158,7 +459,7 @@ export function apply(root = document) {
 }
 
 export function setLang(l) {
-  if (l !== 'pt' && l !== 'en' || l === lang) return;
+  if (!valido(l) || l === lang) return;
   lang = l;
   guardar(l);
   const u = new URL(location.href);

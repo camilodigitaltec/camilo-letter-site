@@ -1,7 +1,7 @@
 import './portfolio.css';
 import dados from '../../data/portfolio.json';
 import { orn } from '../../lib/ornaments.js';
-import { getLang, onLang } from '../../lib/i18n.js';
+import { getLang, onLang, pick, txOf } from '../../lib/i18n.js';
 import { gsap, ScrollTrigger, reducedMotion, reveal, lenis } from '../../lib/smooth.js';
 import { TXT, ESTILO } from './textos.js';
 import { borrar } from '../../lib/borrar.js';
@@ -22,7 +22,7 @@ const GRUPOS = [
   { key: 'estilo', label: 'gEstilo', all: 'todos', opts: ESTILOS },
 ];
 
-const tx = () => TXT[getLang()] || TXT.pt;
+const tx = () => txOf(TXT);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // sessoes: null = [A CARREGAR]; número (1, 3, 7...) ou faixa já escrita ("2-3").
@@ -120,7 +120,6 @@ export function mount() {
 
 function textos(el) {
   const T = tx();
-  const en = getLang() === 'en';
   el.querySelectorAll('[data-pf]').forEach((n) => {
     const k = n.dataset.pf;
     if (k === 'total') n.textContent = T.total(TOTAL);
@@ -131,7 +130,7 @@ function textos(el) {
   el.querySelector('[data-dlg]').setAttribute('aria-label', T.dialog);
   PECAS.forEach((p) => {
     const li = el.querySelector(`.pf__item[data-id="${p.id}"]`);
-    const alt = en ? p.alt_en : p.alt_pt;
+    const alt = pick(p, 'alt');
     li.querySelector('img').alt = alt;
     li.querySelector('.pf__card').setAttribute('aria-label', T.ampliar(alt));
     // Termos inteiros (sem quebra no meio): cada termo em span nowrap; a linha só quebra entre termos.
@@ -216,7 +215,7 @@ function dialogo(el) {
     const li = b.closest('.pf__item');
     origem = b;
     img.src = p.src;
-    img.alt = getLang() === 'en' ? p.alt_en : p.alt_pt;
+    img.alt = pick(p, 'alt');
     cap.textContent = `${li.querySelector('.pf__cap1').textContent} · ${li.querySelector('.pf__cap2').textContent}`;
     lenis?.stop();
     dlg.showModal();

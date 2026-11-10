@@ -113,3 +113,8 @@
 .pcard__name { font-family: var(--cl-font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 16px; }
 .pdlg__cta { border-radius: 0; overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .pcard:hover .pcard__in { transform: none; } }
+
+/* Volta 2 (10/11): BUG-02 movido de mobile-r2.css (só a home carregava). Alvo de toque 44 px abaixo de 1024 px; vence escala.css e a regra base. */
+@media (max-width: 1023px) {
+  html body .shop__chip, html body .shop__chips .shop__chip { height: 44px; min-height: 44px; }
+}

@@ -7,6 +7,7 @@
 //   (f) some no Quem sou / Como funciona e volta só no Portfólio (em pé, à esquerda); sai antes do Shop.
 // Camada "meio": as seções são isolation:isolate, então uma cópia fixa vive dentro de cada seção em z 0 (acima do fundo,
 // abaixo do texto); só a cópia da seção mais alta na tela fica visível. Todas recebem os mesmos x/y/opacity/rotation.
+// 10/11 (Camilo): primeiro plano sempre: >= 1024 px vale uma cópia global no fim do #app (z 25), mesma timeline; as cópias por seção ficam só < 1024.
 // Só transform/opacity. Movimento reduzido: parada no canto, sem rota.
 import './espiral.css';
 import { gsap, ScrollTrigger, reducedMotion } from './smooth.js';
@@ -27,6 +28,14 @@ export function montarEspiral() {
     acimaDaEspiral(sec);
     return el;
   });
+  const glob = document.createElement('div');
+  glob.className = 'espiral-fixa espiral-fixa--glob is-on';
+  glob.setAttribute('aria-hidden', 'true');
+  glob.innerHTML = HTML;
+  // Volta 1: vai como último filho de #app (contexto z 1, sem transform/filter): z 25 fica acima das seções do main e
+  // abaixo do guia2 (35) e do nav (40), que estão no mesmo contexto; loader (z 100) e CTA no body seguem por cima.
+  (document.getElementById('app') || document.body).appendChild(glob);
+  const todas = [...copias, glob];
   // 04/11: fica ligada a cópia da seção que está sob o CENTRO da espiral (não mais a seção mais alta na tela): a cópia da
   // seção mais alta ficava escondida pela seção seguinte durante a transição, e a rota tem paradas justamente aí.
   let ligada = null;
@@ -43,9 +52,9 @@ export function montarEspiral() {
   let uy = -1;
   gsap.ticker.add(() => { if (window.scrollY !== uy) { uy = window.scrollY; ligar(); } });
 
-  const imgs = copias.map((c) => c.firstElementChild);
+  const imgs = todas.map((c) => c.firstElementChild);
   if (reducedMotion) {
-    gsap.set(copias, { xPercent: -50, yPercent: -50, x: 70, y: window.innerHeight * 0.5, opacity: 0.9 });
+    gsap.set(todas, { xPercent: -50, yPercent: -50, x: 70, y: window.innerHeight * 0.5, opacity: 0.9 });
     return copias;
   }
 
@@ -128,12 +137,12 @@ export function montarEspiral() {
     assinatura = sig;
     window.__espiralRota = K.map((p) => [Math.round(p.s), Math.round(p.x), Math.round(p.y), p.rot, p.op]);
     tl?.scrollTrigger?.kill(); tl?.kill();
-    gsap.set(copias, { xPercent: -50, yPercent: -50, x: K[0].x, y: K[0].y, opacity: K[0].op, overwrite: true });
+    gsap.set(todas, { xPercent: -50, yPercent: -50, x: K[0].x, y: K[0].y, opacity: K[0].op, overwrite: true });
     gsap.set(imgs, { rotation: K[0].rot, scale: K[0].sc ?? 1, rotationY: K[0].ry ?? 0, transformPerspective: 900, overwrite: true });
     tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { start: 0, end: K[K.length - 1].s, scrub: 0.5 } });
     for (let i = 0; i < K.length - 1; i++) {
       const a = K[i]; const b = K[i + 1]; const d = b.s - a.s;
-      tl.to(copias, { x: b.x, y: b.y, opacity: b.op, duration: d }, a.s);
+      tl.to(todas, { x: b.x, y: b.y, opacity: b.op, duration: d }, a.s);
       tl.to(imgs, { rotation: b.rot, scale: b.sc ?? 1, rotationY: b.ry ?? (a.ry ?? 0), duration: d }, a.s);
     }
   };

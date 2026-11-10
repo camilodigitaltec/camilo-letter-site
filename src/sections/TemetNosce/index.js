@@ -1,6 +1,6 @@
 import './temetnosce.css';
 import { orn } from '../../lib/ornaments.js';
-import { getLang, onLang } from '../../lib/i18n.js';
+import { getLang, onLang, txOf } from '../../lib/i18n.js';
 import { reveal, ScrollTrigger } from '../../lib/smooth.js';
 import DATA from '../../data/shop.json';
 
@@ -16,6 +16,26 @@ const TX = {
     ex: 'EXAMPLE', kicker: 'Clothing brand', title: 'Temet Nosce',
     p: 'Streetwear with a premium positioning, released in exclusive drops.',
     drop: 'Next drop:', cta: 'Discover the brand', ph: 'Temet Nosce image',
+  },
+  de: {
+    ex: 'BEISPIEL', kicker: 'Modemarke', title: 'Temet Nosce',
+    p: 'Streetwear mit Premium-Anspruch, in exklusiven Drops.',
+    drop: 'Nächster Drop:', cta: 'Die Marke entdecken', ph: 'Bild von Temet Nosce',
+  },
+  es: {
+    ex: 'EJEMPLO', kicker: 'Marca de ropa', title: 'Temet Nosce',
+    p: 'Streetwear con posicionamiento premium, en drops exclusivos.',
+    drop: 'Próximo drop:', cta: 'Conocer la marca', ph: 'Imagen de Temet Nosce',
+  },
+  nl: {
+    ex: 'VOORBEELD', kicker: 'Kledingmerk', title: 'Temet Nosce',
+    p: 'Streetwear met een premium positionering, in exclusieve drops.',
+    drop: 'Volgende drop:', cta: 'Ontdek het merk', ph: 'Beeld van Temet Nosce',
+  },
+  fr: {
+    ex: 'EXEMPLE', kicker: 'Marque de vêtements', title: 'Temet Nosce',
+    p: 'Du streetwear au positionnement premium, en drops exclusifs.',
+    drop: 'Prochain drop :', cta: 'Découvrir la marque', ph: 'Image de Temet Nosce',
   },
 };
 const PH = '<span class="tn__ph">[A CARREGAR]</span>';
@@ -50,7 +70,7 @@ export function mount() {
 }
 
 function render(el) {
-  const tx = TX[getLang()] || TX.pt;
+  const tx = txOf(TX);
   el.querySelectorAll('[data-tn]').forEach((n) => { n.textContent = tx[n.dataset.tn]; });
 }
 

@@ -1,6 +1,6 @@
 import './shop.css';
 import { orn } from '../../lib/ornaments.js';
-import { getLang, onLang, ctaHref } from '../../lib/i18n.js';
+import { getLang, onLang, ctaHref, txOf } from '../../lib/i18n.js';
 import { reveal, ScrollTrigger, lenis } from '../../lib/smooth.js';
 import { MOEDAS, moedaSalva, salvarMoeda, lerCache, obterTaxas, formatarPreco, formatarData, TTL_MS } from '../../lib/cambio.js';
 import { PRODUTOS, CATS, TEM_PRECO, cartao, renderCards, txc, nome } from './cards.js';
@@ -28,8 +28,48 @@ const TX = {
     loading: 'Updating exchange rate…', erro: 'Exchange rate unavailable. Prices in BRL.',
     ref: 'Reference rate: {d}.', refVelho: 'Reference rate: {d} (last saved rate).',
   },
+  de: {
+    kicker: 'Camilo Letter', title: 'Shop', intro: 'Prints, Leinwände, gerahmte Bilder und Kleidung. Bald verfügbar.',
+    filtro: 'Nach Kategorie filtern', gridAria: 'Artikel im Shop', vazio: 'In dieser Kategorie gibt es noch keine Artikel.',
+    contagem: '{n} Artikel', tam: 'Größe / Variante', desc: 'Beschreibung', fechar: 'Schließen',
+    descTxt: '[A CARREGAR] Beschreibung des Artikels.', pedir: 'Über das Formular anfragen',
+    pedirNota: 'Noch kein Onlinekauf: Bestellungen laufen über das Formular, die Antwort kommt per WhatsApp.',
+    moeda: 'Währung', nomes: { BRL: 'Brasilianischer Real', USD: 'US-Dollar', EUR: 'Euro' },
+    loading: 'Wechselkurs wird aktualisiert…', erro: 'Wechselkurs gerade nicht verfügbar. Preise in Real (BRL).',
+    ref: 'Referenzkurs: {d}.', refVelho: 'Referenzkurs: {d} (zuletzt gespeicherter Kurs).',
+  },
+  es: {
+    kicker: 'Camilo Letter', title: 'Shop', intro: 'Prints, lienzos, cuadros y ropa. Muy pronto.',
+    filtro: 'Filtrar por categoría', gridAria: 'Piezas del shop', vazio: 'Todavía no hay piezas en esta categoría.',
+    contagem: '{n} piezas', tam: 'Tamaño / variante', desc: 'Descripción', fechar: 'Cerrar',
+    descTxt: '[A CARREGAR] Descripción de la pieza.', pedir: 'Pedir por el formulario',
+    pedirNota: 'Todavía sin compra online: el pedido se hace por el formulario y la respuesta llega por WhatsApp.',
+    moeda: 'Moneda', nomes: { BRL: 'Real brasileño', USD: 'Dólar estadounidense', EUR: 'Euro' },
+    loading: 'Actualizando el tipo de cambio…', erro: 'Tipo de cambio no disponible ahora. Precios en reales (BRL).',
+    ref: 'Tipo de cambio de referencia: {d}.', refVelho: 'Tipo de cambio de referencia: {d} (última cotización guardada).',
+  },
+  nl: {
+    kicker: 'Camilo Letter', title: 'Shop', intro: 'Prints, doeken, ingelijste werken en kleding. Binnenkort.',
+    filtro: 'Filteren op categorie', gridAria: 'Items in de shop', vazio: 'Nog geen items in deze categorie.',
+    contagem: '{n} items', tam: 'Maat / variant', desc: 'Beschrijving', fechar: 'Sluiten',
+    descTxt: '[A CARREGAR] Beschrijving van het item.', pedir: 'Aanvragen via het formulier',
+    pedirNota: 'Nog geen online aankoop: bestellen gaat via het formulier, het antwoord komt via WhatsApp.',
+    moeda: 'Valuta', nomes: { BRL: 'Braziliaanse real', USD: 'Amerikaanse dollar', EUR: 'Euro' },
+    loading: 'Wisselkoers bijwerken…', erro: 'Wisselkoers nu niet beschikbaar. Prijzen in real (BRL).',
+    ref: 'Referentiekoers: {d}.', refVelho: 'Referentiekoers: {d} (laatst opgeslagen koers).',
+  },
+  fr: {
+    kicker: 'Camilo Letter', title: 'Shop', intro: 'Prints, toiles, tableaux et vêtements. Bientôt disponible.',
+    filtro: 'Filtrer par catégorie', gridAria: 'Pièces du shop', vazio: 'Aucune pièce dans cette catégorie pour l’instant.',
+    contagem: '{n} pièces', tam: 'Taille / variante', desc: 'Description', fechar: 'Fermer',
+    descTxt: '[A CARREGAR] Description de la pièce.', pedir: 'Commander via le formulaire',
+    pedirNota: 'Pas encore d’achat en ligne : la commande passe par le formulaire, et la réponse arrive par WhatsApp.',
+    moeda: 'Devise', nomes: { BRL: 'Réal brésilien', USD: 'Dollar américain', EUR: 'Euro' },
+    loading: 'Mise à jour du taux de change…', erro: 'Taux de change indisponible pour le moment. Prix en réais (BRL).',
+    ref: 'Taux de référence : {d}.', refVelho: 'Taux de référence : {d} (dernier taux enregistré).',
+  },
 };
-const tx = () => TX[getLang()] || TX.pt;
+const tx = () => txOf(TX);
 const FILTROS = ['tudo', ...CATS];
 
 export function mount() {

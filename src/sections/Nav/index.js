@@ -1,6 +1,6 @@
 import './nav.css';
 import { orn } from '../../lib/ornaments.js';
-import { getLang, setLang, onLang, ctaHref } from '../../lib/i18n.js';
+import { ctaHref, langSwitcherHTML, initLangSwitcher } from '../../lib/i18n.js';
 import { reducedMotion, lenis } from '../../lib/smooth.js';
 
 // Menu do celular (< 1024): disclosure com as mesmas âncoras + Orçamento.
@@ -65,10 +65,7 @@ export function mount() {
         <ul>${LINKS.map(([id, k, url]) => `<li${url ? '' : ` data-alvo="${id}"`}><a href="${url || `#${id}`}" data-i18n="${k}"></a></li>`).join('')}</ul>
       </nav>
       <div class="nav__r">
-        <div class="lang" role="group" data-i18n-aria="lang.aria">
-          <button type="button" data-lang="pt" data-i18n-aria="lang.pt">PT</button>
-          <button type="button" data-lang="en" data-i18n-aria="lang.en">EN</button>
-        </div>
+        ${langSwitcherHTML('lang-lista')}
         <a class="cl-button cl-button--s nav__cta" data-cta href="${ctaHref()}">
           <span class="cl-button__icon"></span><span class="cl-button__text" data-i18n="nav.cta"></span>
         </a>
@@ -104,12 +101,8 @@ export function mount() {
 }
 
 export function init(el) {
-  // Seletor PT/EN
-  const botoes = el.querySelectorAll('[data-lang]');
-  const marcar = () => botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === getLang())));
-  botoes.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  marcar();
-  onLang(marcar);
+  // Seletor de idioma (6 siglas; < 1024 vira lista recolhida)
+  initLangSwitcher(el);
 
   // Links sem alvo ficam ocultos até a fatia existir
   el.querySelectorAll('[data-alvo]').forEach((li) => { li.hidden = !document.getElementById(li.dataset.alvo); });

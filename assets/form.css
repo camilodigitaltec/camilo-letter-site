@@ -265,3 +265,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,.pergunta:focus-visibl
 /* v2: titulo EN "Quote request" em 1 linha (nao cobre o cabecalho); PT intacto */
 html[lang="en"] .gotico{white-space:nowrap;font-size:min(72px,14.5vw)}
 @media (min-width:768px){html[lang="en"] .gotico{font-size:92px}}
+
+/* 09/11 · 6 idiomas na página de privacidade: siglas compactas; no celular, grade 3 x 2. */
+.idioma button{width:44px;padding:0;letter-spacing:.08em}
+@media (max-width:600px){.topo{height:auto;min-height:64px;padding-top:8px;padding-bottom:8px}.idioma{display:grid;grid-template-columns:repeat(3,44px)}.idioma button{height:44px}}

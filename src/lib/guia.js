@@ -169,10 +169,15 @@ export function iniciarGuia() {
   };
 
   let atual = '';
-  const camada = (c) => { if (c === atual) return; atual = c; g.classList.toggle('guia2--fundo', c === 'fundo'); g.classList.toggle('guia2--meio', c === 'meio'); };
+  // Volta 1 (10/11): com a lista da Agenda na tela a estrela fica SEMPRE na frente (z 35), inclusive na saída do hero
+  // (trecho hero→sSai é 'fundo' e a lista já aparece embaixo). Só a camada muda; rota, escala e vídeo intactos.
+  const listaAgenda = () => { const l = document.querySelector('#datas .dl'); if (!l) return false; const r = l.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+  const camada = (c0, naLista = listaAgenda()) => { const c = naLista ? 'frente' : c0; if (c === atual) return; atual = c; g.classList.toggle('guia2--fundo', c === 'fundo'); g.classList.toggle('guia2--meio', c === 'meio'); };
   const sincronizar = () => {
+    const naLista = listaAgenda();
     const y = window.scrollY; let i = 0; while (i < A.length - 2 && A[i + 1].s <= y) i++;
-    const b = A[Math.min(i + 1, A.length - 1)]; if (b) { camada(b.camada); estado.trecho = b.nome; }
+    const b = A[Math.min(i + 1, A.length - 1)]; if (b) { camada(b.camada, naLista); estado.trecho = b.nome; }
+    g.classList.toggle('guia2--agenda', estado.trecho === 'agenda' || naLista);
     marcar(paradaEm(y));
   };
 

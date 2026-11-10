@@ -2,7 +2,7 @@
 // Fatia I (03/11): hero clean, sem foto. Pilha vertical: título 19vw > anel neon 72vw (protagonista) > colunas abaixo do anel.
 // Espiral (esq.) e lâmina (dir.) flutuam. Parallax por data-depth (GSAP, scrub). Sem filter/blend/mask.
 import './hero.css';
-import { t, getLang, onLang, ctaHref, dateRange } from '../../lib/i18n.js';
+import { t, getLang, onLang, ctaHref, dateRange, pick } from '../../lib/i18n.js';
 import { proxima } from '../../lib/agenda.js';
 import { gsap, reducedMotion, isDesktop } from '../../lib/smooth.js';
 import { cantos } from '../../lib/editorial.js';
@@ -46,10 +46,9 @@ export function mount() {
 
 function render(el) {
   const p = proxima();
-  const en = getLang() === 'en';
   if (p) {
     el.querySelector('[data-hero-d]').innerHTML = dateRange(p.inicio, p.fim);
-    el.querySelector('[data-hero-c]').textContent = `${en ? p.cidade_en : p.cidade_pt} · ${en ? p.pais_en : p.pais_pt}`;
+    el.querySelector('[data-hero-c]').textContent = `${pick(p, 'cidade')} · ${pick(p, 'pais')}`;
     const st = el.querySelector('[data-hero-st]');
     if (st) st.innerHTML = p.estudio ? `<b>@</b>${String(p.estudio).replace(/[&<>"']/g, '')}` : '';
   }

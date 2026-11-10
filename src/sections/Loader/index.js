@@ -1,5 +1,6 @@
 import './loader.css';
 import { lenis, reducedMotion, ScrollTrigger } from '../../lib/smooth.js';
+import { t } from '../../lib/i18n.js';
 
 // Overlay de carregamento. Progresso real: fontes (document.fonts.ready) + imagens do hero decodificadas.
 // Fatia J (v2): fundo = vídeo loader-estrela-anel (fundo preto próprio, sem alpha) em tela cheia.
@@ -8,8 +9,7 @@ import { lenis, reducedMotion, ScrollTrigger } from '../../lib/smooth.js';
 const MIN_MS = 1800; const ALVO_S = 2.0; const TETO_MS = 4000; // 03/11 (Camilo): só os 2,2 s finais do vídeo (explosão); loader curto
 export function iniciar() {
   window.__loader = { done: false };
-  const lang = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('cl-lang') || 'pt') === 'en' ? 'en' : 'pt';
-  const rot = lang === 'en' ? 'Loading' : 'Carregando';
+  const rot = t('loader');
   const el = document.createElement('div');
   el.className = 'loader';
   el.setAttribute('role', 'status');

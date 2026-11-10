@@ -1,4 +1,4 @@
-/* /orcamento v2 (06/11/2026). Formulário de uma página, PT/EN (o i18n do site só tem PT/EN).
+/* /orcamento v2 (06/11/2026). Formulário de uma página em PT/EN/DE/ES/NL/FR (09/11, mesmo conjunto do site).
    Ativo se CL_CONFIG.FORM_ATIVO === true OU (FORM_ATIVO_PREVIA === true e host de prévia: localhost/127.0.0.1/*.vercel.app).
    Envio: POST JSON para CL_CONFIG.WEBHOOK_URL. Sem URL válida ou com ?teste=1 = MODO DEMONSTRAÇÃO (nada sai do navegador).
    Payload: EKKO/dev/20261106-camilo-letter-hub-form-trafego-1/payload-form.md */
@@ -16,16 +16,38 @@
 
   /* Cópia de src/data/datas.json (06/11). Atualizar junto quando a agenda mudar. */
   var DATAS = [
-    { id: 'alemanha', pt: 'Frankenberg · Alemanha', en: 'Frankenberg · Germany', estudio: 'schwarzmaler_tattoo', inicio: '2026-10-29', fim: '2026-11-05' },
-    { id: 'belgica', pt: 'Bruxelas · Bélgica', en: 'Brussels · Belgium', estudio: 'n13supply', inicio: '2026-11-06', fim: '2026-11-17' },
-    { id: 'holanda', pt: 'Amsterdã · Holanda', en: 'Amsterdam · Netherlands', estudio: 'thefoxdenamsterdam', inicio: '2026-11-18', fim: '2026-11-23' },
-    { id: 'espanha', pt: 'Barcelona · Espanha', en: 'Barcelona · Spain', estudio: 'bhorn.tattoo', inicio: '2026-11-24', fim: '' }
+    { id: 'alemanha', pt: 'Frankenberg · Alemanha', en: 'Frankenberg · Germany', de: 'Frankenberg · Deutschland', es: 'Frankenberg · Alemania', nl: 'Frankenberg · Duitsland', fr: 'Frankenberg · Allemagne', estudio: 'schwarzmaler_tattoo', inicio: '2026-10-29', fim: '2026-11-05' },
+    { id: 'belgica', pt: 'Bruxelas · Bélgica', en: 'Brussels · Belgium', de: 'Brüssel · Belgien', es: 'Bruselas · Bélgica', nl: 'Brussel · België', fr: 'Bruxelles · Belgique', estudio: 'n13supply', inicio: '2026-11-06', fim: '2026-11-17' },
+    { id: 'holanda', pt: 'Amsterdã · Holanda', en: 'Amsterdam · Netherlands', de: 'Amsterdam · Niederlande', es: 'Ámsterdam · Países Bajos', nl: 'Amsterdam · Nederland', fr: 'Amsterdam · Pays-Bas', estudio: 'thefoxdenamsterdam', inicio: '2026-11-18', fim: '2026-11-23' },
+    { id: 'espanha', pt: 'Barcelona · Espanha', en: 'Barcelona · Spain', de: 'Barcelona · Spanien', es: 'Barcelona · España', nl: 'Barcelona · Spanje', fr: 'Barcelona · Espagne', estudio: 'bhorn.tattoo', inicio: '2026-11-24', fim: '' }
   ];
-  var PARTES = [['pescoco', 'Pescoço', 'Neck'], ['braco', 'Braço', 'Arm'], ['antebraco', 'Antebraço', 'Forearm'], ['mao', 'Mão', 'Hand'],
-    ['peito', 'Peito', 'Chest'], ['costas', 'Costas', 'Back'], ['costela', 'Costela', 'Ribs'], ['barriga', 'Barriga', 'Stomach'],
-    ['coxa', 'Coxa', 'Thigh'], ['canela', 'Canela', 'Shin'], ['panturrilha', 'Panturrilha', 'Calf'], ['rosto_cabeca', 'Rosto / cabeça', 'Face / head'], ['outras', 'Outra área', 'Other area']];
-  var TAMANHOS = [['p', 'Pequena · palma da mão', 'Small · palm-sized'], ['m', 'Média · parte da área', 'Medium · part of the area'], ['g', 'Grande · área inteira', 'Large · whole area'], ['nao_sei', 'Não sei', 'Not sure']];
-  var ESTILOS = [['dark_ornamental', 'Dark Ornamental', 'Dark Ornamental'], ['dark_letter', 'Dark Letter', 'Dark Letter'], ['ambos', 'Os dois', 'Both']];
+  /* Opções: [id, pt, en, de, es, nl, fr] (índice = LANGS.indexOf(lang) + 1). */
+  var PARTES = [
+    ['pescoco', 'Pescoço', 'Neck', 'Hals', 'Cuello', 'Nek', 'Cou'],
+    ['braco', 'Braço', 'Arm', 'Arm', 'Brazo', 'Arm', 'Bras'],
+    ['antebraco', 'Antebraço', 'Forearm', 'Unterarm', 'Antebrazo', 'Onderarm', 'Avant-bras'],
+    ['mao', 'Mão', 'Hand', 'Hand', 'Mano', 'Hand', 'Main'],
+    ['peito', 'Peito', 'Chest', 'Brust', 'Pecho', 'Borst', 'Poitrine'],
+    ['costas', 'Costas', 'Back', 'Rücken', 'Espalda', 'Rug', 'Dos'],
+    ['costela', 'Costela', 'Ribs', 'Rippen', 'Costillas', 'Ribben', 'Côtes'],
+    ['barriga', 'Barriga', 'Stomach', 'Bauch', 'Abdomen', 'Buik', 'Ventre'],
+    ['coxa', 'Coxa', 'Thigh', 'Oberschenkel', 'Muslo', 'Dij', 'Cuisse'],
+    ['canela', 'Canela', 'Shin', 'Schienbein', 'Espinilla', 'Scheen', 'Tibia'],
+    ['panturrilha', 'Panturrilha', 'Calf', 'Wade', 'Gemelo', 'Kuit', 'Mollet'],
+    ['rosto_cabeca', 'Rosto / cabeça', 'Face / head', 'Gesicht / Kopf', 'Cara / cabeza', 'Gezicht / hoofd', 'Visage / tête'],
+    ['outras', 'Outra área', 'Other area', 'Andere Stelle', 'Otra zona', 'Andere plek', 'Autre zone']];
+  var TAMANHOS = [
+    ['p', 'Pequena · palma da mão', 'Small · palm-sized', 'Klein · handflächengroß', 'Pequeño · tamaño palma', 'Klein · handpalmgroot', 'Petite · taille de la paume'],
+    ['m', 'Média · parte da área', 'Medium · part of the area', 'Mittel · Teil der Stelle', 'Mediano · parte de la zona', 'Middel · deel van de plek', 'Moyenne · une partie de la zone'],
+    ['g', 'Grande · área inteira', 'Large · whole area', 'Groß · ganze Stelle', 'Grande · zona completa', 'Groot · hele plek', 'Grande · toute la zone'],
+    ['nao_sei', 'Não sei', 'Not sure', 'Weiß ich nicht', 'No lo sé', 'Weet ik niet', 'Je ne sais pas']];
+  var ESTILOS = [
+    ['dark_ornamental', 'Dark Ornamental', 'Dark Ornamental', 'Dark Ornamental', 'Dark Ornamental', 'Dark Ornamental', 'Dark Ornamental'],
+    ['dark_letter', 'Dark Letter', 'Dark Letter', 'Dark Letter', 'Dark Letter', 'Dark Letter', 'Dark Letter'],
+    ['ambos', 'Os dois', 'Both', 'Beides', 'Los dos', 'Allebei', 'Les deux']];
+  var LANGS = ['pt', 'en', 'de', 'es', 'nl', 'fr'];
+  var HTML_LANG = { pt: 'pt-BR', en: 'en', de: 'de', es: 'es', nl: 'nl', fr: 'fr' };
+  function rotulo(it) { return it[LANGS.indexOf(lang) + 1] || it[2]; }
 
   var T = {
     pt: { voltar: '← Camilo Letter', kicker: 'Peça seu orçamento', bloco1: 'Quem é você', bloco2: 'O guest spot', bloco3: 'A tattoo', bloco4: 'Enviar', intro: 'Conte a ideia, escolha a cidade do guest spot e eu respondo com o orçamento.',
@@ -49,11 +71,62 @@
       erObrig: 'Please fill in this field.', erContato: 'Use an Instagram @handle or a valid email.', erEscolha: 'Please choose an option.', erUrl: 'Paste a full link starting with https://',
       erMsg: 'Describe the idea in at least 10 characters.', erConsent: 'Tick the consent box to send.', erEnvio: 'Could not send right now. Try again or message @camilo.letter on Instagram.',
       erResumo: function (n) { return n + (n > 1 ? ' fields need attention.' : ' field needs attention.'); },
-      faixa: 'DEMO MODE · TEST lead · nothing is sent', idioma: 'Language', meses: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] }
+      faixa: 'DEMO MODE · TEST lead · nothing is sent', idioma: 'Language', meses: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },
+    de: { voltar: '← Camilo Letter', kicker: 'Angebot anfragen', bloco1: 'Wer du bist', bloco2: 'Der Guest Spot', bloco3: 'Das Tattoo', bloco4: 'Senden', intro: 'Erzähl mir deine Idee, wähl die Stadt des Guest Spots, und ich antworte mit einem Angebot.',
+      offTitulo: 'In Vorbereitung', offTexto: 'Das Anfrageformular ist bald wieder da. Bis dahin erreichst du mich auf Instagram.',
+      nome: 'Name', contato: 'Instagram oder E-Mail', contatoDica: 'Hierüber antworte ich dir.', contatoPh: '@dein.profil · du@email.com', cidade: 'Stadt des Guest Spots', parte: 'Körperstelle',
+      tamanho: 'Ungefähre Größe', estilo: 'Stil', refs: 'Referenzen', opcional: '(optional)', refsDica: 'Link zu Pinterest, Drive oder einem Instagram-Post.',
+      mensagem: 'Deine Idee', consent: 'Ich erlaube, dass diese Daten nur zur Beantwortung meiner Anfrage verwendet werden.', privacidade: 'Datenschutz',
+      enviar: 'Anfrage senden', enviando: 'Wird gesendet…', obrigado: 'Anfrage erhalten', obrigadoTexto: 'Danke. Ich antworte dir über den Kontakt, den du angegeben hast.',
+      escolha: 'Auswählen…', encerrada: 'beendet', aPartir: 'ab', naoSei: 'Ich weiß die Stadt noch nicht',
+      erObrig: 'Bitte fülle dieses Feld aus.', erContato: 'Gib ein Instagram-@profil oder eine gültige E-Mail an.', erEscolha: 'Bitte wähle eine Option.', erUrl: 'Füge einen vollständigen Link ein, der mit https:// beginnt',
+      erMsg: 'Beschreibe die Idee in mindestens 10 Zeichen.', erConsent: 'Setz das Häkchen bei der Einwilligung, um zu senden.', erEnvio: 'Senden hat gerade nicht geklappt. Versuch es noch einmal oder schreib mir auf Instagram @camilo.letter.',
+      erResumo: function (n) { return n + (n > 1 ? ' Felder müssen angepasst werden.' : ' Feld muss angepasst werden.'); },
+      faixa: 'DEMO-MODUS · TEST-Lead · es wird nichts gesendet', idioma: 'Sprache', meses: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'] },
+    es: { voltar: '← Camilo Letter', kicker: 'Pide tu presupuesto', bloco1: 'Quién eres', bloco2: 'El guest spot', bloco3: 'El tatuaje', bloco4: 'Enviar', intro: 'Cuéntame la idea, elige la ciudad del guest spot y te respondo con el presupuesto.',
+      offTitulo: 'En preparación', offTexto: 'El formulario de presupuesto vuelve pronto. Mientras tanto, escríbeme por Instagram.',
+      nome: 'Nombre', contato: 'Instagram o e-mail', contatoDica: 'Te respondo por aquí.', contatoPh: '@tu.perfil · tu@email.com', cidade: 'Ciudad del guest spot', parte: 'Parte del cuerpo',
+      tamanho: 'Tamaño aproximado', estilo: 'Estilo', refs: 'Referencias', opcional: '(opcional)', refsDica: 'Enlace de Pinterest, Drive o una publicación de Instagram.',
+      mensagem: 'Tu idea', consent: 'Autorizo el uso de estos datos solo para responder a mi presupuesto.', privacidade: 'Privacidad',
+      enviar: 'Enviar solicitud', enviando: 'Enviando…', obrigado: 'Solicitud recibida', obrigadoTexto: 'Gracias. Te respondo por el contacto que dejaste.',
+      escolha: 'Elige…', encerrada: 'finalizado', aPartir: 'desde el', naoSei: 'Todavía no sé la ciudad',
+      erObrig: 'Rellena este campo.', erContato: 'Usa tu @perfil de Instagram o un e-mail válido.', erEscolha: 'Elige una opción.', erUrl: 'Pega un enlace completo que empiece por https://',
+      erMsg: 'Cuenta la idea en al menos 10 caracteres.', erConsent: 'Marca la autorización para enviar.', erEnvio: 'No se pudo enviar ahora. Inténtalo de nuevo o escríbeme por Instagram @camilo.letter.',
+      erResumo: function (n) { return n + (n > 1 ? ' campos necesitan ajustes.' : ' campo necesita ajustes.'); },
+      faixa: 'MODO DEMO · lead de PRUEBA · no se envía nada', idioma: 'Idioma', meses: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] },
+    nl: { voltar: '← Camilo Letter', kicker: 'Vraag je offerte aan', bloco1: 'Wie je bent', bloco2: 'De guest spot', bloco3: 'De tattoo', bloco4: 'Versturen', intro: 'Vertel je idee, kies de stad van de guest spot en ik antwoord met een offerte.',
+      offTitulo: 'In voorbereiding', offTexto: 'Het offerteformulier is binnenkort terug. Neem in de tussentijd contact op via Instagram.',
+      nome: 'Naam', contato: 'Instagram of e-mail', contatoDica: 'Hier antwoord ik je.', contatoPh: '@jouw.profiel · jij@email.com', cidade: 'Stad van de guest spot', parte: 'Plek op het lichaam',
+      tamanho: 'Geschatte grootte', estilo: 'Stijl', refs: 'Referenties', opcional: '(optioneel)', refsDica: 'Link naar Pinterest, Drive of een Instagram-post.',
+      mensagem: 'Jouw idee', consent: 'Ik geef toestemming om deze gegevens alleen te gebruiken om op mijn offerteaanvraag te reageren.', privacidade: 'Privacy',
+      enviar: 'Aanvraag versturen', enviando: 'Bezig met versturen…', obrigado: 'Aanvraag ontvangen', obrigadoTexto: 'Bedankt. Ik antwoord via het contact dat je hebt opgegeven.',
+      escolha: 'Kies…', encerrada: 'afgelopen', aPartir: 'vanaf', naoSei: 'Ik weet de stad nog niet',
+      erObrig: 'Vul dit veld in.', erContato: 'Gebruik je Instagram-@profiel of een geldig e-mailadres.', erEscolha: 'Kies een optie.', erUrl: 'Plak een volledige link die begint met https://',
+      erMsg: 'Beschrijf het idee in minstens 10 tekens.', erConsent: 'Vink de toestemming aan om te versturen.', erEnvio: 'Versturen lukt nu niet. Probeer het opnieuw of stuur een bericht via Instagram @camilo.letter.',
+      erResumo: function (n) { return n + (n > 1 ? ' velden moeten worden aangepast.' : ' veld moet worden aangepast.'); },
+      faixa: 'DEMOMODUS · TEST-lead · er wordt niets verstuurd', idioma: 'Taal', meses: ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'] },
+    fr: { voltar: '← Camilo Letter', kicker: 'Demandez votre devis', bloco1: 'Qui vous êtes', bloco2: 'Le guest spot', bloco3: 'Le tatouage', bloco4: 'Envoyer', intro: 'Décrivez votre idée, choisissez la ville du guest spot et je vous réponds avec un devis.',
+      offTitulo: 'En préparation', offTexto: 'Le formulaire de devis revient bientôt. En attendant, écrivez-moi sur Instagram.',
+      nome: 'Nom', contato: 'Instagram ou e-mail', contatoDica: 'C’est par ici que je vous réponds.', contatoPh: '@votre.profil · vous@email.com', cidade: 'Ville du guest spot', parte: 'Endroit du corps',
+      tamanho: 'Taille approximative', estilo: 'Style', refs: 'Références', opcional: '(facultatif)', refsDica: 'Lien Pinterest, Drive ou d’une publication Instagram.',
+      mensagem: 'Votre idée', consent: 'J’autorise l’utilisation de ces données uniquement pour répondre à ma demande de devis.', privacidade: 'Confidentialité',
+      enviar: 'Envoyer la demande', enviando: 'Envoi…', obrigado: 'Demande reçue', obrigadoTexto: 'Merci. Je vous réponds via le contact que vous avez laissé.',
+      escolha: 'Choisir…', encerrada: 'terminé', aPartir: 'à partir du', naoSei: 'Je ne connais pas encore la ville',
+      erObrig: 'Veuillez remplir ce champ.', erContato: 'Indiquez votre @profil Instagram ou un e-mail valide.', erEscolha: 'Veuillez choisir une option.', erUrl: 'Collez un lien complet commençant par https://',
+      erMsg: 'Décrivez l’idée en au moins 10 caractères.', erConsent: 'Cochez l’autorisation pour envoyer.', erEnvio: 'Impossible d’envoyer pour le moment. Réessayez ou écrivez-moi sur Instagram @camilo.letter.',
+      erResumo: function (n) { return n + (n > 1 ? ' champs sont à corriger.' : ' champ est à corriger.'); },
+      faixa: 'MODE DÉMO · lead TEST · rien n’est envoyé', idioma: 'Langue', meses: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] }
   };
 
   var $ = function (s) { return document.querySelector(s); };
-  var lang = q.get('lang') === 'en' ? 'en' : (q.get('lang') === 'pt' ? 'pt' : (localStorage.getItem('cl-lang') === 'en' ? 'en' : 'pt'));
+  var lang = (function () {
+    var ql = (q.get('lang') || '').toLowerCase();
+    if (LANGS.indexOf(ql) >= 0) return ql;
+    try { var m = localStorage.getItem('cl-lang'); if (LANGS.indexOf(m) >= 0) return m; } catch (e) {}
+    var nav = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < nav.length; i++) { var p2 = String(nav[i]).slice(0, 2).toLowerCase(); if (LANGS.indexOf(p2) >= 0) return p2; }
+    return 'en';
+  })();
   var hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
   function data(d) { var p = d.split('-'); return +p[2] + ' ' + T[lang].meses[+p[1] - 1]; }
@@ -68,14 +141,14 @@
   function preencherOps(box, nome, itens) {
     var atual = (box.querySelector('input:checked') || {}).value;
     box.innerHTML = itens.map(function (it) {
-      return '<label class="op"><input type="radio" name="' + nome + '" value="' + it[0] + '"' + (it[0] === atual ? ' checked' : '') + '><span>' + (lang === 'en' ? it[2] : it[1]) + '</span></label>';
+      return '<label class="op"><input type="radio" name="' + nome + '" value="' + it[0] + '"' + (it[0] === atual ? ' checked' : '') + '><span>' + rotulo(it) + '</span></label>';
     }).join('');
   }
 
   function render() {
     var t = T[lang];
-    document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
-    document.title = (lang === 'en' ? 'Quote' : 'Orçamento') + ' · Camilo Letter';
+    document.documentElement.lang = HTML_LANG[lang];
+    document.title = ({ pt: 'Orçamento', en: 'Quote', de: 'Anfrage', es: 'Presupuesto', nl: 'Offerte', fr: 'Devis' })[lang] + ' · Camilo Letter';
     document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (typeof t[k] === 'string') el.textContent = t[k]; });
     document.querySelectorAll('[data-ph]').forEach(function (el) { var k = el.getAttribute('data-ph'); if (typeof t[k] === 'string') el.placeholder = t[k]; });
     $('#voltar').href = '/?lang=' + lang;
@@ -83,11 +156,11 @@
     document.querySelectorAll('#idioma button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     var cid = DATAS.map(function (d) {
       var enc = d.fim && hoje > d.fim;
-      return { v: d.id, t: (lang === 'en' ? d.en : d.pt) + ' · ' + faixaDatas(d) + (enc ? ' (' + t.encerrada + ')' : ''), dis: enc };
+      return { v: d.id, t: (d[lang] || d.en) + ' · ' + faixaDatas(d) + (enc ? ' (' + t.encerrada + ')' : ''), dis: enc };
     });
     cid.push({ v: 'nao_sei', t: t.naoSei });
     preencherSelect($('#f-cidade'), cid, $('#f-cidade').value);
-    preencherSelect($('#f-parte'), PARTES.map(function (p) { return { v: p[0], t: lang === 'en' ? p[2] : p[1] }; }), $('#f-parte').value);
+    preencherSelect($('#f-parte'), PARTES.map(function (p) { return { v: p[0], t: rotulo(p) }; }), $('#f-parte').value);
     preencherOps($('#ops-tamanho'), 'tamanho', TAMANHOS);
     preencherOps($('#ops-estilo'), 'estilo', ESTILOS);
     var f = $('#faixa'); if (DEMO && ATIVO) { f.hidden = false; f.textContent = t.faixa; } else f.hidden = true;

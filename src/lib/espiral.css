@@ -15,3 +15,9 @@
 /* 15h30 (Camilo): a espiral fica em PRIMEIRO PLANO na página inteira, desde o topo (estava passando atrás do título e
    atravessando no meio do movimento). z 4 vence o z 1 do conteúdo dentro de cada seção isolada. */
 .espiral-fixa { z-index: 4; }
+
+/* 10/11 (Camilo): primeiro plano SEMPRE. >= 1024 px: uma cópia global em #app (fora de main e de qualquer isolation),
+   z 25 (abaixo de guia 30, grão 35, nav/CTA 40, loader 100). Cópias por seção só abaixo de 1024 px. */
+.espiral-fixa.espiral-fixa--glob { z-index: 25; }
+@media (min-width: 1024px) { .espiral-fixa:not(.espiral-fixa--glob) { display: none; } }
+@media (max-width: 1023px) { .espiral-fixa.espiral-fixa--glob { display: none; } }

@@ -169,3 +169,15 @@ input::placeholder, textarea::placeholder { color: rgba(246, 243, 236, .45); opa
 /* rf 4: área de toque >= 44 px sem mudar o texto (vale em todas as larguras) */
 .aviso-off a[href*="instagram.com"] { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
 .aceite a[href="/privacidade"] { display: inline-block; padding: 12px 0; margin: -12px 0; min-height: 44px; box-sizing: border-box; }
+
+/* 09/11 · 6 idiomas: siglas em linha; no celular, grade 3 x 2 (alvo 44 px) para não empurrar o "voltar". */
+.idioma button { min-width: 44px; }
+@media (max-width: 600px) {
+  .topo { align-items: flex-start; }
+  .voltar { font-size: 13px; letter-spacing: .14em; }
+  .idioma { display: grid; grid-template-columns: repeat(3, 44px); flex: none; }
+  .idioma button { min-width: 44px; min-height: 44px; }
+  /* rótulo do envio mais longo em NL/FR: quebra em vez de vazar */
+  .cl-button { max-width: 100%; }
+  .cl-button__text { white-space: normal; font-size: 16px; letter-spacing: .16em; }
+}

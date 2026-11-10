@@ -81,7 +81,7 @@ export function obterTaxas({ forcar = false } = {}) {
   return emCurso;
 }
 
-const LOCALE = { pt: 'pt-BR', en: 'en-GB' };
+const LOCALE = { pt: 'pt-BR', en: 'en-GB', de: 'de-DE', es: 'es-ES', nl: 'nl-NL', fr: 'fr-BE' };
 
 // Valor em BRL convertido e formatado. Acima de 100 sem centavos. Convertido leva "≈".
 export function formatarPreco(brl, moeda, taxas, lang = 'pt') {

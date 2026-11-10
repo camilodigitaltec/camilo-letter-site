@@ -343,3 +343,7 @@
 }
 /* 1440: "A PARTIR DE 24 NOV" estourava a coluna (718 > 624 px) com nowrap → 3.7vw (53 px a 1440, 604 px). */
 @media (min-width: 1024px) { .datas .row__dt { font-size: clamp(40px, 3.7vw, 56px); } }
+
+/* 09/11 · idiomas: país com nome longo (ex.: "Países Bajos") cabe na coluna sem quebrar. */
+.row__p.is-longo { font-size: 52px; }
+@media (max-width: 1023px) { .row__p.is-longo { font-size: 40px; } }

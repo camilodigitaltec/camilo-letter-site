@@ -95,3 +95,26 @@
   .nav__plist .orn, .nav__pfilete { color: var(--cl-blood); }
   .nav__veu { background: rgba(11, 11, 12, .6); }
 }
+
+/* 09/11 · 6 idiomas (PT EN DE ES NL FR). >= 1024: siglas em linha, compactas. < 1024: botão com a sigla atual
+   abre a lista em 2 x 3 sob o nav (sem filter/blend; só opacity/transform). */
+.lang { position: relative; border: 0; overflow: visible; }
+.lang__cur { display: none; }
+.lang__list { display: flex; border: 1px solid var(--cl-chrome-mid); }
+.lang__list button { width: 36px; height: 44px; letter-spacing: .06em; }
+.lang__list button + button { border-left: 1px solid rgba(255, 255, 255, .08); }
+@media (max-width: 1023px) {
+  .lang__cur { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 60px; height: 44px; padding: 0; border: 1px solid var(--cl-chrome-mid); background: transparent; font-family: var(--cl-font-display); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: var(--cl-bone); }
+  .lang__car { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; }
+  .lang__cur[aria-expanded="true"] { background: var(--cl-blood); color: #0B0B0C; }
+  .lang__cur[aria-expanded="true"] .lang__car { transform: translateY(2px) rotate(-135deg); }
+  .lang__list { position: absolute; top: calc(100% + 8px); right: 0; z-index: 45; display: grid; grid-template-columns: repeat(3, 48px); background: #0B0B0C; box-shadow: 0 10px 24px rgba(0, 0, 0, .5);
+    opacity: 0; transform: translateY(-6px); visibility: hidden; transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; }
+  .lang.is-open .lang__list { opacity: 1; transform: none; visibility: visible; transition: opacity .18s ease, transform .18s ease; }
+  .lang__list button { width: 48px; height: 48px; }
+  .lang__list button::before { display: none; }
+  .lang__list button + button { border-left: 0; }
+  .lang__list button:nth-child(n+4) { border-top: 1px solid rgba(255, 255, 255, .08); }
+  .lang__list button:not(:nth-child(3n+1)) { border-left: 1px solid rgba(255, 255, 255, .08); }
+}
+@media (prefers-reduced-motion: reduce) { .lang__list, .lang__car { transition: none !important; } }

@@ -1,7 +1,7 @@
 // Cartão de produto compartilhado (página /shop/ e ShopTeaser da home).
 // Técnica emprestada do Shop Schwarzmaler (grade, textura, sombra em 2 camadas, hover que levanta); identidade do Camilo.
 import { seal } from '../../lib/ornaments.js';
-import { getLang } from '../../lib/i18n.js';
+import { pick, txOf } from '../../lib/i18n.js';
 import DATA from '../../data/shop.json';
 
 export const PRODUTOS = DATA.produtos || [];
@@ -14,9 +14,17 @@ export const TXC = {
     cats: { tudo: 'Tudo', prints: 'Prints', telas: 'Telas', quadros: 'Quadros', roupas: 'Roupas' } },
   en: { ex: 'EXAMPLE', soon: 'SOON', aConf: 'Price to be confirmed', ver: 'View piece',
     cats: { tudo: 'All', prints: 'Prints', telas: 'Canvases', quadros: 'Framed', roupas: 'Apparel' } },
+  de: { ex: 'BEISPIEL', soon: 'BALD', aConf: 'Preis folgt', ver: 'Ansehen',
+    cats: { tudo: 'Alle', prints: 'Prints', telas: 'Leinwände', quadros: 'Gerahmt', roupas: 'Kleidung' } },
+  es: { ex: 'EJEMPLO', soon: 'PRONTO', aConf: 'Precio por confirmar', ver: 'Ver pieza',
+    cats: { tudo: 'Todo', prints: 'Prints', telas: 'Lienzos', quadros: 'Cuadros', roupas: 'Ropa' } },
+  nl: { ex: 'VOORBEELD', soon: 'BINNENKORT', aConf: 'Prijs volgt', ver: 'Bekijk item',
+    cats: { tudo: 'Alles', prints: 'Prints', telas: 'Doeken', quadros: 'Ingelijst', roupas: 'Kleding' } },
+  fr: { ex: 'EXEMPLE', soon: 'BIENTÔT', aConf: 'Prix à confirmer', ver: 'Voir la pièce',
+    cats: { tudo: 'Tout', prints: 'Prints', telas: 'Toiles', quadros: 'Tableaux', roupas: 'Vêtements' } },
 };
-export const txc = () => TXC[getLang()] || TXC.pt;
-export const nome = (p) => (getLang() === 'en' ? p.nome_en : p.nome_pt) || '[A CARREGAR]';
+export const txc = () => txOf(TXC);
+export const nome = (p) => pick(p, 'nome') || '[A CARREGAR]';
 
 // Texto do cartão é preenchido por renderCards() (troca de idioma sem remontar).
 export function cartao(p, { botao = true } = {}) {

@@ -1,7 +1,7 @@
 import '../Shop/shop.css';
 import './teaser.css';
 import { orn } from '../../lib/ornaments.js';
-import { getLang, onLang } from '../../lib/i18n.js';
+import { getLang, onLang, txOf } from '../../lib/i18n.js';
 import { reveal, gsap, reducedMotion } from '../../lib/smooth.js';
 import { parallax } from '../_fatiaE/cyber.js';
 import { videoFundo, videoTag } from '../../lib/videoFundo.js';
@@ -12,6 +12,10 @@ import { PRODUTOS, CATS, cartao, renderCards } from '../Shop/cards.js';
 const TX = {
   pt: { kicker: 'Shop', intro: 'Prints, telas, quadros e roupas.', nota: 'Peças em preparação. O pedido é feito pelo formulário.', cta: 'Ver o shop' },
   en: { kicker: 'Shop', intro: 'Prints, canvases, framed art and apparel.', nota: 'Pieces in preparation. Orders go through the form.', cta: 'Visit the shop' },
+  de: { kicker: 'Shop', intro: 'Prints, Leinwände, gerahmte Bilder und Kleidung.', nota: 'Artikel in Vorbereitung. Bestellungen laufen über das Formular.', cta: 'Zum Shop' },
+  es: { kicker: 'Shop', intro: 'Prints, lienzos, cuadros y ropa.', nota: 'Piezas en preparación. El pedido se hace por el formulario.', cta: 'Ver el shop' },
+  nl: { kicker: 'Shop', intro: 'Prints, doeken, ingelijste werken en kleding.', nota: 'Items in voorbereiding. Bestellen gaat via het formulier.', cta: 'Naar de shop' },
+  fr: { kicker: 'Shop', intro: 'Prints, toiles, tableaux et vêtements.', nota: 'Pièces en préparation. La commande passe par le formulaire.', cta: 'Voir le shop' },
 };
 const PECAS = CATS.map((c) => PRODUTOS.find((p) => p.categoria === c)).filter(Boolean).slice(0, 4);
 const href = () => `/shop/?lang=${getLang()}`;
@@ -40,7 +44,7 @@ export function mount() {
 }
 
 function render(el) {
-  const t = TX[getLang()] || TX.pt;
+  const t = txOf(TX);
   el.querySelectorAll('[data-t]').forEach((n) => { n.textContent = t[n.dataset.t]; });
   el.querySelector('[data-shop-href]').href = href();
   renderCards(el);
