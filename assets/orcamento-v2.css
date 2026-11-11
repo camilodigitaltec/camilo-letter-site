@@ -2,7 +2,7 @@
    4 blocos com numeral romano, contraste). Valores de src/styles/tokens.css + theme-dark.css + botao.css + hero.css (.hero__card).
    Sem filter / mix-blend-mode / mask-image; clip-path só no chanfro dos 4 cartões e do botão. Grão e vinheta ASSADOS em
    /img/fundo-void.webp, /img/grao-cartao.webp e /img/vinheta.webp. */
-@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700;6..96,900&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
 
 :root {
   --cl-void: #0B0B0C; --cl-bg-3: #1C1B1E;
@@ -203,3 +203,58 @@ input::placeholder, textarea::placeholder { color: rgba(246, 243, 236, .45); opa
 .cd__n i { display: block; margin-top: 8px; font: 700 12px/1.2 var(--cl-font-display); font-style: normal; letter-spacing: .18em; text-transform: uppercase; color: var(--cl-fg-70); }
 .fim.cd p.cd__q { margin: 0 0 10px; font: 700 16px/1.4 var(--cl-font-display); letter-spacing: .1em; text-transform: uppercase; }
 .fim.cd p.cd__t { margin: 0; color: var(--cl-fg-70); font-size: 18px; }
+
+/* 11/11/2026 · escala de leitura (pedido do Camilo: "os subtítulos são muito pequenos", no desktop e no celular).
+   Só tamanho, espaçamento e contraste dos textos de apoio; estrutura e cores da identidade intactas.
+   Backup: _backup/20261111-escala-form/. Base = celular; desktop no bloco min-width 900. */
+.voltar { font-size: 15px; letter-spacing: .14em; }
+.idioma button { font-size: 16px; }
+.kicker { font-size: 17px; letter-spacing: .2em; }
+.sub { font-size: 16px; letter-spacing: .2em; color: rgba(246, 243, 236, .82); }
+.intro { font-size: 20px; text-wrap: balance; }
+.destino { width: min(640px, 100%); }
+.destino button { min-height: 60px; font-size: 15px; letter-spacing: .1em; }
+.bloco__tit { font-size: 22px; }
+.bloco__tit .num { font-size: 24px; }
+.rot { font-size: 17px; letter-spacing: .12em; margin-bottom: 8px; }
+.dica { font-size: 17px; color: rgba(246, 243, 236, .8); }
+.erro { font-size: 17px; }
+input[type=text], input[type=email], input[type=url], select, textarea { font-size: 20px; }
+.op span { min-height: 52px; font-size: 17px; }
+.aceite { font-size: 18px; }
+.cl-button__text { font-size: 17px; }
+.fim.cd p.cd__k { font-size: 18px; letter-spacing: .16em; text-wrap: balance; }
+.cd__n { max-width: 640px; }
+.cd__n b { font-size: clamp(40px, 11vw, 76px); }
+.cd__n i { margin-top: 10px; font-size: 13px; letter-spacing: .12em; color: rgba(246, 243, 236, .85); }
+.fim.cd p.cd__q { font-size: 18px; letter-spacing: .08em; text-wrap: balance; }
+.fim.cd p.cd__t { font-size: 19px; color: rgba(246, 243, 236, .85); text-wrap: balance; }
+.fim p, .aviso-off p { font-size: 20px; }
+@media (max-width: 600px) { .cl-button__text { font-size: 17px; } }
+/* texto escuro sobre vermelho: peso 900 para as hastes finas da Bodoni não sumirem */
+.destino button[aria-pressed="true"], .idioma button[aria-pressed="true"], .cl-button__text, .faixa { font-weight: 900; }
+@media (min-width: 900px) {
+  .voltar { font-size: 18px; letter-spacing: .18em; }
+  .idioma button { min-width: 52px; font-size: 17px; }
+  .kicker { font-size: 24px; letter-spacing: .24em; }
+  .sub { font-size: 19px; letter-spacing: .22em; }
+  .intro { max-width: 44ch; font-size: 26px; }
+  .destino { width: min(760px, 100%); }
+  .destino button { min-height: 64px; font-size: 19px; letter-spacing: .14em; white-space: nowrap; }
+  .bloco__tit { font-size: 26px; }
+  .bloco__tit .num { font-size: 28px; }
+  .rot { font-size: 19px; letter-spacing: .14em; margin-bottom: 10px; }
+  .dica { font-size: 19px; }
+  .erro { font-size: 18px; }
+  input[type=text], input[type=email], input[type=url], select, textarea { font-size: 23px; }
+  .op span { min-height: 56px; padding: 0 16px; font-size: 19px; }
+  .aceite { font-size: 20px; }
+  .cl-button__text { font-size: 20px; }
+  .fim.cd p.cd__k { margin-bottom: 26px; font-size: 22px; letter-spacing: .22em; }
+  .cd__n { gap: 14px; margin-bottom: 30px; }
+  .cd__n span { padding: 20px 4px 16px; }
+  .cd__n i { font-size: 16px; letter-spacing: .18em; }
+  .fim.cd p.cd__q { margin-bottom: 14px; font-size: 22px; letter-spacing: .1em; }
+  .fim.cd p.cd__t { font-size: 22px; }
+  .fim p, .aviso-off p { font-size: 23px; }
+}
