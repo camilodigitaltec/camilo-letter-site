@@ -258,3 +258,5 @@ input[type=text], input[type=email], input[type=url], select, textarea { font-si
   .fim.cd p.cd__t { font-size: 22px; }
   .fim p, .aviso-off p { font-size: 23px; }
 }
+/* 11/11: sem style embutido (a CSP do site bloqueia); cada metade do subtítulo não quebra no meio */
+.nq { white-space: nowrap; }
