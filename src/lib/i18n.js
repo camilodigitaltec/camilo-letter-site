@@ -39,6 +39,7 @@ const DICT = {
     'datas.to': 'a',
     'datas.brazil': 'Brasil',
     'datas.brazilText': 'Agenda reabre pelo formulário',
+    'datas.brazilAbre': 'Agenda abre em',
     'datas.brazilLink': 'Pedir orçamento →',
     'datas.note': 'Vagas limitadas.',
     'datas.insta': '{h} no Instagram (abre em nova aba)',
@@ -100,6 +101,7 @@ const DICT = {
     'datas.to': 'to',
     'datas.brazil': 'Brazil',
     'datas.brazilText': 'Quote requests reopen through the form',
+    'datas.brazilAbre': 'Bookings open in',
     'datas.brazilLink': 'Request a quote →',
     'datas.note': 'Limited spots.',
     'datas.insta': '{h} on Instagram (opens in a new tab)',
@@ -161,6 +163,7 @@ const DICT = {
     'datas.to': 'bis',
     'datas.brazil': 'Brasilien',
     'datas.brazilText': 'Anfragen wieder über das Formular',
+    'datas.brazilAbre': 'Termine öffnen in',
     'datas.brazilLink': 'Angebot anfragen →',
     'datas.note': 'Begrenzte Plätze.',
     'datas.insta': '{h} auf Instagram (öffnet in neuem Tab)',
@@ -222,6 +225,7 @@ const DICT = {
     'datas.to': 'al',
     'datas.brazil': 'Brasil',
     'datas.brazilText': 'La agenda se reabre por el formulario',
+    'datas.brazilAbre': 'La agenda abre en',
     'datas.brazilLink': 'Pedir presupuesto →',
     'datas.note': 'Plazas limitadas.',
     'datas.insta': '{h} en Instagram (se abre en una pestaña nueva)',
@@ -283,6 +287,7 @@ const DICT = {
     'datas.to': 'tot',
     'datas.brazil': 'Brazilië',
     'datas.brazilText': 'Aanvragen weer via het formulier',
+    'datas.brazilAbre': 'De agenda opent over',
     'datas.brazilLink': 'Offerte aanvragen →',
     'datas.note': 'Beperkt aantal plekken.',
     'datas.insta': '{h} op Instagram (opent in een nieuw tabblad)',
@@ -344,6 +349,7 @@ const DICT = {
     'datas.to': 'au',
     'datas.brazil': 'Brésil',
     'datas.brazilText': 'Les demandes rouvrent via le formulaire',
+    'datas.brazilAbre': 'L’agenda ouvre dans',
     'datas.brazilLink': 'Demander un devis →',
     'datas.note': 'Places limitées.',
     'datas.insta': '{h} sur Instagram (s’ouvre dans un nouvel onglet)',
@@ -456,6 +462,7 @@ export function apply(root = document) {
   root.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   root.querySelectorAll('[data-i18n-alt]').forEach((el) => el.setAttribute('alt', t(el.dataset.i18nAlt)));
   root.querySelectorAll('[data-cta]').forEach((el) => el.setAttribute('href', ctaHref()));
+  root.querySelectorAll('[data-cta-br]').forEach((el) => el.setAttribute('href', ctaHref() + '&destino=brasil'));
 }
 
 export function setLang(l) {

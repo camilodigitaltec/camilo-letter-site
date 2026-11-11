@@ -347,3 +347,8 @@
 /* 09/11 · idiomas: país com nome longo (ex.: "Países Bajos") cabe na coluna sem quebrar. */
 .row__p.is-longo { font-size: 52px; }
 @media (max-width: 1023px) { .row__p.is-longo { font-size: 40px; } }
+
+/* 11/11: contagem do Brasil não "dança" a cada segundo. */
+[data-br-cd] { font-variant-numeric: tabular-nums lining-nums; }
+[data-br-cd] .row__cd { display: block; white-space: nowrap; color: var(--cl-blood); }
+[data-br-cd] .row__cd:empty { display: none; }

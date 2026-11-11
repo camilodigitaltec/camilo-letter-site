@@ -51,6 +51,8 @@
 
   var T = {
     pt: { voltar: '← Camilo Letter', kicker: 'Peça seu orçamento', bloco1: 'Quem é você', bloco2: 'O guest spot', bloco3: 'A tattoo', bloco4: 'Enviar', intro: 'Conte a ideia, escolha a cidade do guest spot e eu respondo com o orçamento.',
+      destino: 'Onde será a tattoo', destEuropa: 'Guest spot na Europa', destBrasil: 'Projeto no Brasil', introBr: 'Conte a ideia e a cidade onde você está. A agenda no Brasil reabre por este formulário e eu respondo com o orçamento.', bloco2Br: 'No Brasil', cidadeBr: 'Sua cidade', cidadeBrPh: 'Brasília · DF', cidadeBrDica: 'Cidade e estado onde você está.',
+      cdTitulo: 'A agenda do Brasil abre em', cdFuso: 'horário de Brasília', cdTexto: 'O formulário para projetos no Brasil abre aqui, neste horário.', cdUn: ['dias', 'horas', 'min', 'seg'],
       offTitulo: 'Em preparação', offTexto: 'O formulário de orçamento volta em breve. Enquanto isso, fale comigo pelo Instagram.',
       nome: 'Nome', contato: 'Instagram ou e-mail', contatoDica: 'É por aqui que eu respondo.', contatoPh: '@seu.perfil · voce@email.com', cidade: 'Cidade do guest spot', parte: 'Parte do corpo',
       tamanho: 'Tamanho aproximado', estilo: 'Estilo', refs: 'Referências', opcional: '(opcional)', refsDica: 'Link de Pinterest, Drive ou post do Instagram.',
@@ -62,6 +64,8 @@
       erResumo: function (n) { return n + (n > 1 ? ' campos precisam de ajuste.' : ' campo precisa de ajuste.'); },
       faixa: 'MODO DEMONSTRAÇÃO · lead TESTE · nada é enviado', idioma: 'Idioma', meses: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'] },
     en: { voltar: '← Camilo Letter', kicker: 'Request a quote', bloco1: 'Who you are', bloco2: 'The guest spot', bloco3: 'The tattoo', bloco4: 'Send', intro: 'Tell me the idea, pick the guest spot city and I will reply with a quote.',
+      destino: 'Where the tattoo will be', destEuropa: 'Guest spot in Europe', destBrasil: 'Project in Brazil', introBr: 'Tell me the idea and the city you are in. Bookings in Brazil reopen through this form and I will reply with a quote.', bloco2Br: 'In Brazil', cidadeBr: 'Your city', cidadeBrPh: 'Brasília · DF', cidadeBrDica: 'City and state where you are.',
+      cdTitulo: 'Bookings for Brazil open in', cdFuso: 'Brasília time', cdTexto: 'The form for projects in Brazil opens here at that time.', cdUn: ['days', 'hours', 'min', 'sec'],
       offTitulo: 'Coming soon', offTexto: 'The quote form will be back soon. In the meantime, reach me on Instagram.',
       nome: 'Name', contato: 'Instagram or email', contatoDica: 'This is where I will reply.', contatoPh: '@your.handle · you@email.com', cidade: 'Guest spot city', parte: 'Body part',
       tamanho: 'Approximate size', estilo: 'Style', refs: 'References', opcional: '(optional)', refsDica: 'Pinterest, Drive or Instagram post link.',
@@ -73,6 +77,8 @@
       erResumo: function (n) { return n + (n > 1 ? ' fields need attention.' : ' field needs attention.'); },
       faixa: 'DEMO MODE · TEST lead · nothing is sent', idioma: 'Language', meses: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },
     de: { voltar: '← Camilo Letter', kicker: 'Angebot anfragen', bloco1: 'Wer du bist', bloco2: 'Der Guest Spot', bloco3: 'Das Tattoo', bloco4: 'Senden', intro: 'Erzähl mir deine Idee, wähl die Stadt des Guest Spots, und ich antworte mit einem Angebot.',
+      destino: 'Wo das Tattoo gestochen wird', destEuropa: 'Guest Spot in Europa', destBrasil: 'Projekt in Brasilien', introBr: 'Erzähl mir deine Idee und in welcher Stadt du bist. Termine in Brasilien laufen wieder über dieses Formular, und ich antworte mit einem Angebot.', bloco2Br: 'In Brasilien', cidadeBr: 'Deine Stadt', cidadeBrPh: 'Brasília · DF', cidadeBrDica: 'Stadt und Bundesstaat, in dem du bist.',
+      cdTitulo: 'Die Termine für Brasilien öffnen in', cdFuso: 'Brasília-Zeit', cdTexto: 'Das Formular für Projekte in Brasilien öffnet hier zu diesem Zeitpunkt.', cdUn: ['Tage', 'Std.', 'Min.', 'Sek.'],
       offTitulo: 'In Vorbereitung', offTexto: 'Das Anfrageformular ist bald wieder da. Bis dahin erreichst du mich auf Instagram.',
       nome: 'Name', contato: 'Instagram oder E-Mail', contatoDica: 'Hierüber antworte ich dir.', contatoPh: '@dein.profil · du@email.com', cidade: 'Stadt des Guest Spots', parte: 'Körperstelle',
       tamanho: 'Ungefähre Größe', estilo: 'Stil', refs: 'Referenzen', opcional: '(optional)', refsDica: 'Link zu Pinterest, Drive oder einem Instagram-Post.',
@@ -84,6 +90,8 @@
       erResumo: function (n) { return n + (n > 1 ? ' Felder müssen angepasst werden.' : ' Feld muss angepasst werden.'); },
       faixa: 'DEMO-MODUS · TEST-Lead · es wird nichts gesendet', idioma: 'Sprache', meses: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'] },
     es: { voltar: '← Camilo Letter', kicker: 'Pide tu presupuesto', bloco1: 'Quién eres', bloco2: 'El guest spot', bloco3: 'El tatuaje', bloco4: 'Enviar', intro: 'Cuéntame la idea, elige la ciudad del guest spot y te respondo con el presupuesto.',
+      destino: 'Dónde será el tatuaje', destEuropa: 'Guest spot en Europa', destBrasil: 'Proyecto en Brasil', introBr: 'Cuéntame la idea y la ciudad donde estás. La agenda en Brasil se reabre por este formulario y te respondo con el presupuesto.', bloco2Br: 'En Brasil', cidadeBr: 'Tu ciudad', cidadeBrPh: 'Brasília · DF', cidadeBrDica: 'Ciudad y estado donde estás.',
+      cdTitulo: 'La agenda de Brasil abre en', cdFuso: 'hora de Brasilia', cdTexto: 'El formulario para proyectos en Brasil se abre aquí a esa hora.', cdUn: ['días', 'horas', 'min', 's'],
       offTitulo: 'En preparación', offTexto: 'El formulario de presupuesto vuelve pronto. Mientras tanto, escríbeme por Instagram.',
       nome: 'Nombre', contato: 'Instagram o e-mail', contatoDica: 'Te respondo por aquí.', contatoPh: '@tu.perfil · tu@email.com', cidade: 'Ciudad del guest spot', parte: 'Parte del cuerpo',
       tamanho: 'Tamaño aproximado', estilo: 'Estilo', refs: 'Referencias', opcional: '(opcional)', refsDica: 'Enlace de Pinterest, Drive o una publicación de Instagram.',
@@ -95,6 +103,8 @@
       erResumo: function (n) { return n + (n > 1 ? ' campos necesitan ajustes.' : ' campo necesita ajustes.'); },
       faixa: 'MODO DEMO · lead de PRUEBA · no se envía nada', idioma: 'Idioma', meses: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] },
     nl: { voltar: '← Camilo Letter', kicker: 'Vraag je offerte aan', bloco1: 'Wie je bent', bloco2: 'De guest spot', bloco3: 'De tattoo', bloco4: 'Versturen', intro: 'Vertel je idee, kies de stad van de guest spot en ik antwoord met een offerte.',
+      destino: 'Waar de tattoo wordt gezet', destEuropa: 'Guest spot in Europa', destBrasil: 'Project in Brazilië', introBr: 'Vertel je idee en in welke stad je bent. Afspraken in Brazilië lopen weer via dit formulier en ik antwoord met een offerte.', bloco2Br: 'In Brazilië', cidadeBr: 'Jouw stad', cidadeBrPh: 'Brasília · DF', cidadeBrDica: 'Stad en deelstaat waar je bent.',
+      cdTitulo: 'De agenda voor Brazilië opent over', cdFuso: 'tijd in Brasília', cdTexto: 'Het formulier voor projecten in Brazilië opent hier op dat moment.', cdUn: ['dagen', 'uur', 'min', 'sec'],
       offTitulo: 'In voorbereiding', offTexto: 'Het offerteformulier is binnenkort terug. Neem in de tussentijd contact op via Instagram.',
       nome: 'Naam', contato: 'Instagram of e-mail', contatoDica: 'Hier antwoord ik je.', contatoPh: '@jouw.profiel · jij@email.com', cidade: 'Stad van de guest spot', parte: 'Plek op het lichaam',
       tamanho: 'Geschatte grootte', estilo: 'Stijl', refs: 'Referenties', opcional: '(optioneel)', refsDica: 'Link naar Pinterest, Drive of een Instagram-post.',
@@ -106,6 +116,8 @@
       erResumo: function (n) { return n + (n > 1 ? ' velden moeten worden aangepast.' : ' veld moet worden aangepast.'); },
       faixa: 'DEMOMODUS · TEST-lead · er wordt niets verstuurd', idioma: 'Taal', meses: ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'] },
     fr: { voltar: '← Camilo Letter', kicker: 'Demandez votre devis', bloco1: 'Qui vous êtes', bloco2: 'Le guest spot', bloco3: 'Le tatouage', bloco4: 'Envoyer', intro: 'Décrivez votre idée, choisissez la ville du guest spot et je vous réponds avec un devis.',
+      destino: 'Où sera réalisé le tatouage', destEuropa: 'Guest spot en Europe', destBrasil: 'Projet au Brésil', introBr: 'Décrivez votre idée et la ville où vous êtes. Les demandes pour le Brésil rouvrent via ce formulaire et je vous réponds avec un devis.', bloco2Br: 'Au Brésil', cidadeBr: 'Votre ville', cidadeBrPh: 'Brasília · DF', cidadeBrDica: 'Ville et État où vous êtes.',
+      cdTitulo: 'L’agenda pour le Brésil ouvre dans', cdFuso: 'heure de Brasília', cdTexto: 'Le formulaire pour les projets au Brésil ouvre ici à ce moment-là.', cdUn: ['jours', 'heures', 'min', 's'],
       offTitulo: 'En préparation', offTexto: 'Le formulaire de devis revient bientôt. En attendant, écrivez-moi sur Instagram.',
       nome: 'Nom', contato: 'Instagram ou e-mail', contatoDica: 'C’est par ici que je vous réponds.', contatoPh: '@votre.profil · vous@email.com', cidade: 'Ville du guest spot', parte: 'Endroit du corps',
       tamanho: 'Taille approximative', estilo: 'Style', refs: 'Références', opcional: '(facultatif)', refsDica: 'Lien Pinterest, Drive ou d’une publication Instagram.',
@@ -127,6 +139,25 @@
     for (var i = 0; i < nav.length; i++) { var p2 = String(nav[i]).slice(0, 2).toLowerCase(); if (LANGS.indexOf(p2) >= 0) return p2; }
     return 'en';
   })();
+  /* 11/11: destino = 'europa' (guest spot, padrão) ou 'brasil' (projeto no Brasil; cidade em texto livre). Link direto: ?destino=brasil */
+  var destino = q.get('destino') === 'brasil' ? 'brasil' : 'europa';
+  /* 11/11: abertura da agenda do Brasil. Antes de ABRE_BR o modo Brasil mostra a contagem no lugar do formulário. */
+  var ABRE_BR = Date.parse(C.BRASIL_ABRE_EM || '') || 0;
+  var enviado = false;
+  function brFechado() { return destino === 'brasil' && ABRE_BR > 0 && Date.now() < ABRE_BR; }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  var UN1 = { pt: ['dia', 'hora'], en: ['day', 'hour'], de: ['Tag', 'Std.'], es: ['día', 'hora'], nl: ['dag', 'uur'], fr: ['jour', 'heure'] };
+  function tique() {
+    if (!ATIVO || enviado) return;
+    var fechado = brFechado();
+    if (fechado !== !$('#cd-br').hidden) { render(); return; }
+    if (!fechado) return;
+    var s = Math.max(0, Math.floor((ABRE_BR - Date.now()) / 1000));
+    $('#cd-d').textContent = Math.floor(s / 86400); $('#cd-h').textContent = p2(Math.floor(s % 86400 / 3600));
+    var un1 = UN1[lang] || UN1.en, un = T[lang].cdUn, nd = Math.floor(s / 86400), nh = Math.floor(s % 86400 / 3600);
+    $('#cd-u0').textContent = nd === 1 ? un1[0] : un[0]; $('#cd-u1').textContent = nh === 1 ? un1[1] : un[1];
+    $('#cd-m').textContent = p2(Math.floor(s % 3600 / 60)); $('#cd-s').textContent = p2(s % 60);
+  }
   var hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
   function data(d) { var p = d.split('-'); return +p[2] + ' ' + T[lang].meses[+p[1] - 1]; }
@@ -152,6 +183,24 @@
     document.querySelectorAll('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'); if (typeof t[k] === 'string') el.textContent = t[k]; });
     document.querySelectorAll('[data-ph]').forEach(function (el) { var k = el.getAttribute('data-ph'); if (typeof t[k] === 'string') el.placeholder = t[k]; });
     $('#voltar').href = '/?lang=' + lang;
+    var br = destino === 'brasil';
+    $('#intro').textContent = br ? t.introBr : t.intro;
+    $('#t-bloco2').textContent = br ? t.bloco2Br : t.bloco2;
+    $('#destino').setAttribute('aria-label', t.destino);
+    document.querySelectorAll('#destino button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.destino === destino)); });
+    $('#c-cidade').hidden = br; $('#c-cidade-br').hidden = !br;
+    $('#f-cidade').required = !br; $('#f-cidade-br').required = br;
+    if (ATIVO && !enviado) {
+      var fechado = brFechado();
+      $('#form').hidden = fechado; $('#cd-br').hidden = !fechado;
+      if (fechado) {
+        for (var iu = 0; iu < 4; iu++) $('#cd-u' + iu).textContent = t.cdUn[iu];
+        var qd = '';
+        try { qd = new Intl.DateTimeFormat(HTML_LANG[lang], { timeZone: 'America/Sao_Paulo', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(ABRE_BR)); } catch (e) {}
+        $('#cd-quando').textContent = qd ? qd + ' (' + t.cdFuso + ')' : '';
+        tique();
+      }
+    }
     $('#idioma').setAttribute('aria-label', t.idioma);
     document.querySelectorAll('#idioma button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     var cid = DATAS.map(function (d) {
@@ -180,7 +229,8 @@
     campo('#f-nome', '#e-nome', nome.length < 2 ? t.erObrig : '');
     var ehEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contato), ehInsta = /^@?[A-Za-z0-9._]{2,30}$/.test(contato);
     campo('#f-contato', '#e-contato', !contato ? t.erObrig : (!ehEmail && !ehInsta ? t.erContato : ''));
-    campo('#f-cidade', '#e-cidade', $('#f-cidade').value ? '' : t.erEscolha);
+    if (destino === 'brasil') { marcar($('#f-cidade'), null, $('#e-cidade'), ''); campo('#f-cidade-br', '#e-cidade-br', $('#f-cidade-br').value.trim().length < 2 ? t.erObrig : ''); }
+    else { marcar($('#f-cidade-br'), null, $('#e-cidade-br'), ''); campo('#f-cidade', '#e-cidade', $('#f-cidade').value ? '' : t.erEscolha); }
     campo('#f-parte', '#e-parte', $('#f-parte').value ? '' : t.erEscolha);
     ['tamanho', 'estilo'].forEach(function (n) {
       var g = $('#g-' + n), ok = !!radio(n);
@@ -197,11 +247,14 @@
   function payload(v) {
     var d = DATAS.filter(function (x) { return x.id === $('#f-cidade').value; })[0];
     var c = v.contato;
+    var cbr = destino === 'brasil' ? $('#f-cidade-br').value.trim() : '';
+    if (cbr) d = null;
     return {
       versao: 'cl-form-2', origem: 'site-orcamento', teste: TESTE || DEMO, enviado_em: new Date().toISOString(), idioma: lang,
       nome: $('#f-nome').value.trim(),
       contato: { tipo: v.ehEmail ? 'email' : 'instagram', valor: v.ehEmail ? c.toLowerCase() : '@' + c.replace(/^@/, '') },
       guest_spot: d ? { id: d.id, cidade: d.pt.split(' · ')[0], cidade_en: d.en.split(' · ')[0], estudio: d.estudio, inicio: d.inicio, fim: d.fim || null }
+                    : cbr ? { id: 'brasil', cidade: cbr, cidade_en: cbr, estudio: null, inicio: null, fim: null }
                     : { id: 'nao_sei', cidade: null, cidade_en: null, estudio: null, inicio: null, fim: null },
       parte_corpo: $('#f-parte').value, tamanho: radio('tamanho'), estilo: radio('estilo'),
       referencias_url: $('#f-refs').value.trim() || null, mensagem: $('#f-msg').value.trim(),
@@ -212,7 +265,8 @@
   }
 
   function concluir(p) {
-    $('#form').hidden = true; $('.cab .intro').hidden = true; $('#fim').hidden = false;
+    enviado = true;
+    $('#form').hidden = true; $('#destino').hidden = true; $('.cab .intro').hidden = true; $('#fim').hidden = false;
     if (DEMO) { var b = $('#payload-box'); b.hidden = false; b.textContent = JSON.stringify(p, null, 2); }
     $('#h-fim').focus(); window.scrollTo(0, 0);
   }
@@ -221,6 +275,7 @@
     ev.preventDefault();
     var t = T[lang]; $('#e-envio').textContent = '';
     if ($('#f-hp').value) return; // robô
+    if (brFechado()) { render(); return; }
     var v = validar();
     if (v.inval.length) { $('#anuncio').textContent = t.erResumo(v.inval.length); v.inval[0].focus(); return; }
     var p = payload(v);
@@ -235,6 +290,15 @@
   document.querySelectorAll('#idioma button').forEach(function (b) {
     b.addEventListener('click', function () { lang = b.dataset.lang; try { localStorage.setItem('cl-lang', lang); } catch (e) {} render(); });
   });
-  if (ATIVO) { $('#aviso-off').hidden = true; $('#form').hidden = false; $('#form').addEventListener('submit', enviar); }
+  document.querySelectorAll('#destino button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (destino === b.dataset.destino) return;
+      destino = b.dataset.destino;
+      try { var u = new URL(location.href); if (destino === 'brasil') u.searchParams.set('destino', 'brasil'); else u.searchParams.delete('destino'); history.replaceState(null, '', u); } catch (e) {}
+      render();
+    });
+  });
+  if (ATIVO) { $('#destino').hidden = false; $('#aviso-off').hidden = true; $('#form').hidden = false; $('#form').addEventListener('submit', enviar); }
   render();
+  if (ATIVO && ABRE_BR > Date.now()) setInterval(tique, 1000);
 })();

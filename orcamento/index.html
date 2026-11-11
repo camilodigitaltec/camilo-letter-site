@@ -41,13 +41,29 @@
       <h1 class="marca">Camilo Letter</h1>
       <p class="sub"><span style="white-space:nowrap">Dark Ornamental ×</span> <span style="white-space:nowrap">Dark Letter</span></p>
       <svg class="filete" viewBox="0 0 400 30" aria-hidden="true"><path d="M0 15H178M222 15H400" stroke="currentColor" stroke-width="1.5"/><path d="M0-48C3-14 14-3 48 0 14 3 3 14 0 48-3 14-14 3-48 0-14-3-3-14 0-48Z" transform="translate(200 15) scale(.28)" fill="currentColor"/></svg>
-      <p class="intro" data-t="intro">Conte a ideia, escolha a cidade do guest spot e eu respondo com o orçamento.</p>
+      <p class="intro" id="intro" data-t="intro">Conte a ideia, escolha a cidade do guest spot e eu respondo com o orçamento.</p>
+      <div class="destino" id="destino" role="group" aria-label="Onde será a tattoo" hidden>
+        <button type="button" data-destino="europa" aria-pressed="true" data-t="destEuropa">Guest spot na Europa</button>
+        <button type="button" data-destino="brasil" aria-pressed="false" data-t="destBrasil">Projeto no Brasil</button>
+      </div>
     </div>
 
     <section class="aviso-off" id="aviso-off">
       <h2 data-t="offTitulo">Em preparação</h2>
       <p data-t="offTexto">O formulário de orçamento volta em breve. Enquanto isso, fale comigo pelo Instagram.</p>
       <p><a href="https://instagram.com/camilo.letter" target="_blank" rel="noopener">@camilo.letter</a></p>
+    </section>
+
+    <section class="fim cd" id="cd-br" hidden>
+      <p class="cd__k" data-t="cdTitulo">A agenda do Brasil abre em</p>
+      <div class="cd__n" id="cd-num" role="timer" aria-live="off">
+        <span><b id="cd-d">0</b><i id="cd-u0">dias</i></span>
+        <span><b id="cd-h">00</b><i id="cd-u1">horas</i></span>
+        <span><b id="cd-m">00</b><i id="cd-u2">min</i></span>
+        <span><b id="cd-s">00</b><i id="cd-u3">seg</i></span>
+      </div>
+      <p class="cd__q" id="cd-quando"></p>
+      <p class="cd__t" data-t="cdTexto">O formulário para projetos no Brasil abre aqui, neste horário.</p>
     </section>
 
     <form id="form" novalidate autocomplete="on" hidden>
@@ -71,12 +87,18 @@
       </section>
 
       <section class="cartao bloco" aria-labelledby="b2">
-        <h2 class="bloco__tit" id="b2"><span class="num" aria-hidden="true">II</span><span data-t="bloco2">O guest spot</span></h2>
+        <h2 class="bloco__tit" id="b2"><span class="num" aria-hidden="true">II</span><span id="t-bloco2" data-t="bloco2">O guest spot</span></h2>
         <div class="linha2">
-          <div class="campo">
+          <div class="campo" id="c-cidade">
             <label class="rot" for="f-cidade" data-t="cidade">Cidade do guest spot</label>
             <select id="f-cidade" name="cidade" required aria-describedby="e-cidade"></select>
             <p class="erro" id="e-cidade" aria-live="polite"></p>
+          </div>
+          <div class="campo" id="c-cidade-br" hidden>
+            <label class="rot" for="f-cidade-br" data-t="cidadeBr">Sua cidade</label>
+            <input id="f-cidade-br" name="cidade_br" type="text" autocomplete="address-level2" maxlength="80" aria-describedby="d-cidade-br e-cidade-br" placeholder="Brasília · DF" data-ph="cidadeBrPh">
+            <p class="erro" id="e-cidade-br" aria-live="polite"></p>
+            <p class="dica" id="d-cidade-br" data-t="cidadeBrDica">Cidade e estado onde você está.</p>
           </div>
           <div class="campo">
             <label class="rot" for="f-parte" data-t="parte">Parte do corpo</label>

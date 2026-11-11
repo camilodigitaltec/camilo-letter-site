@@ -12,6 +12,23 @@ import { videoFundo, videoTag } from '../../lib/videoFundo.js';
 // até a lista acabar, e aí a página segue. Sem canvas/quadrado (o placeholder flow-04 saiu). O vídeo do espinho
 // já começa cortado aos 2 s (arquivo re-encodado), por causa do piscar do início.
 
+// 11/11 (Camilo): contagem regressiva da abertura da agenda do Brasil na linha 05. Mesma data de assets/config.js (BRASIL_ABRE_EM).
+const BRASIL_ABRE_EM = Date.parse('2026-11-12T12:00:00-03:00');
+const p2 = (n) => String(n).padStart(2, '0');
+function cdBrasil() {
+  const falta = BRASIL_ABRE_EM - Date.now();
+  const s = Math.floor(falta / 1000);
+  const rot = falta > 0 ? t('datas.brazilAbre') : t('datas.brazilText');
+  const num = falta > 0 ? `${Math.floor(s / 86400)}d ${p2(Math.floor((s % 86400) / 3600))}h ${p2(Math.floor((s % 3600) / 60))}m ${p2(s % 60)}s` : '';
+  document.querySelectorAll('[data-br-cd]').forEach((e) => {
+    let a = e.querySelector('[data-br-l]'); let b = e.querySelector('[data-br-n]');
+    if (!a || !b) { e.innerHTML = '<span data-br-l></span><span class="row__cd" data-br-n></span>'; a = e.firstChild; b = e.lastChild; }
+    if (a.textContent !== rot) a.textContent = rot;
+    if (b.textContent !== num) b.textContent = num;
+  });
+}
+if (BRASIL_ABRE_EM > Date.now()) setInterval(cdBrasil, 1000);
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function mount() {
@@ -62,9 +79,10 @@ function render(el) {
   }).join('');
   const brasil = `<li class="row row--br">
       <div class="row__a"><p class="cap row__k"><span class="row__n">05</span></p><p class="gothic row__p"><span class="row__pt">${esc(t('datas.brazil'))}</span><span class="row__psh" aria-hidden="true">${esc(t('datas.brazil'))}</span></p></div>
-      <div class="row__mid"><p class="cap row__city">${esc(t('datas.brazilText'))}</p><a class="tlink" data-cta href="${ctaHref()}">${esc(t('datas.brazilLink'))}</a></div>
+      <div class="row__mid"><p class="cap row__city" data-br-cd>${esc(t('datas.brazilText'))}</p><a class="tlink" data-cta-br href="${ctaHref()}&destino=brasil">${esc(t('datas.brazilLink'))}</a></div>
     </li>`;
   el.querySelector('[data-dl]').innerHTML = linhas + brasil;
+  cdBrasil();
 }
 
 // Desktop: a dupla escultura + lista fica presa na tela e só o rolo da lista sobe (scrub), com cada linha entrando em
