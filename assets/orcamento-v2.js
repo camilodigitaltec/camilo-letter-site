@@ -117,7 +117,7 @@
       faixa: 'DEMOMODUS · TEST-lead · er wordt niets verstuurd', idioma: 'Taal', meses: ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'] },
     fr: { voltar: '← Camilo Letter', kicker: 'Demandez votre devis', bloco1: 'Qui vous êtes', bloco2: 'Le guest spot', bloco3: 'Le tatouage', bloco4: 'Envoyer', intro: 'Décrivez votre idée, choisissez la ville du guest spot et je vous réponds avec un devis.',
       destino: 'Où sera réalisé le tatouage', destEuropa: 'Guest spot en Europe', destBrasil: 'Projet au Brésil', introBr: 'Décrivez votre idée et la ville où vous êtes. Les demandes pour le Brésil rouvrent via ce formulaire et je vous réponds avec un devis.', bloco2Br: 'Au Brésil', cidadeBr: 'Votre ville', cidadeBrPh: 'Brasília · DF', cidadeBrDica: 'Ville et État où vous êtes.',
-      cdTitulo: 'L’agenda pour le Brésil ouvre dans', cdFuso: 'heure de Brasília', cdTexto: 'Le formulaire pour les projets au Brésil ouvre ici à ce moment-là.', cdUn: ['jours', 'heures', 'min', 's'],
+      cdTitulo: 'L’agenda pour le Brésil ouvre dans', cdFuso: 'heure de Brasilia', cdTexto: 'Le formulaire pour les projets au Brésil ouvre ici à ce moment-là.', cdUn: ['jours', 'heures', 'min', 's'],
       offTitulo: 'En préparation', offTexto: 'Le formulaire de devis revient bientôt. En attendant, écrivez-moi sur Instagram.',
       nome: 'Nom', contato: 'Instagram ou e-mail', contatoDica: 'C’est par ici que je vous réponds.', contatoPh: '@votre.profil · vous@email.com', cidade: 'Ville du guest spot', parte: 'Endroit du corps',
       tamanho: 'Taille approximative', estilo: 'Style', refs: 'Références', opcional: '(facultatif)', refsDica: 'Lien Pinterest, Drive ou d’une publication Instagram.',
